@@ -1,0 +1,93 @@
+<article>
+<h1>Inutilização</h1>
+<p class="subtitle">
+  Informa à SEFAZ que uma faixa de numeração não será usada. É assíncrona: o pedido é aceito
+  com 202 e o desfecho chega por webhook.
+</p>
+
+<h2 id="request">Pedir</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\InvalidationCreate\Dtos\FiscalNfeSdkInvalidationCreateDto;
+
+$result = FiscalNfeSdk::invalidationCreate(FiscalNfeSdkInvalidationCreateDto::from([
+    'issuer_id' => $issuerId,
+    'tp_amb' => '1',
+    'serie' => 1,
+    'n_nf_ini' => 1240,
+    'n_nf_fin' => 1242,
+    'x_just' => 'Numeracao pulada por falha no faturamento',
+]));
+
+$result->invalidation->status;  // PENDING
+$result->isAccepted();          // true; falso = 200, faixa idêntica já homologada</pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Regra</th><th>Detalhe</th></tr></thead>
+<tbody>
+<tr><td>Tamanho</td><td>Até 10.000 números, <code>n_nf_fin</code> ≥ <code>n_nf_ini</code>.</td></tr>
+<tr><td>Série</td><td>0–889: só emitente CNPJ (CPF → 409 <code>FNE-4001</code>).</td></tr>
+<tr><td>Justificativa</td><td>15 a 255 caracteres.</td></tr>
+<tr><td>Acima da numeração</td><td>Faixa que passa do próximo número → 422.</td></tr>
+<tr><td>Números em uso</td><td>Nota autorizada, denegada, cancelada, em contingência ou sem desfecho na faixa → 409 <code>FNE-5003</code>. Aceitas: <code>REJECTED</code>, <code>DISCARDED</code>, <code>INVALIDATED</code>.</td></tr>
+<tr><td>Prazo</td><td>Dia 10 do mês seguinte (o webservice da SEFAZ não valida).</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="outcome">Desfecho</h2>
+<p>
+  Webhook <code>invalidation.approved</code> / <code>invalidation.rejected</code> (e
+  <code>nfe.invalidated</code> para cada nota afetada), ou consulta:
+</p>
+<div class="code"><pre data-lang="php">$inv = FiscalNfeSdk::invalidationFind($publicId)->invalidation;
+
+$inv->statusEnum();   // PENDING → SENT → APPROVED | REJECTED
+$inv->c_stat;         // 102 = inutilização homologada
+$inv->n_prot;
+$inv->originEnum();   // API, AUTO_GAP, AUTO_REJECTED, AUTO_ORPHAN</pre>
+</div>
+
+<h2 id="xml">XML autorizado</h2>
+<p>
+  O <code>procInutNFe</code> (pedido assinado + retorno da SEFAZ), byte a byte como guardado,
+  com o nome sugerido <code>{Id sem o prefixo ID}-procInutNFe.xml</code>. Só existe para inutilização homologada.
+  Pendente, rejeitada ou sem protocolo devolvido → 409 <code>FNE-5001</code>.
+</p>
+<div class="code"><pre data-lang="php">$xml = FiscalNfeSdk::invalidationXml($publicId);
+
+if ($xml->isSuccess()) {
+    $xml->saveTo(storage_path("app/inutilizacoes/{$xml->filename}"));
+}</pre>
+</div>
+
+<h2 id="automatic">Inutilização automática</h2>
+<p>
+  A API também inutiliza sozinha lacunas na numeração e notas descartadas há mais de 24 h
+  (<code>origin</code> <code>AUTO_*</code>), quando configurada para isso. Elas aparecem na
+  mesma listagem:
+</p>
+<div class="code"><pre data-lang="php">$page = FiscalNfeSdk::invalidationList(FiscalNfeSdkInvalidationListFilterDto::from([
+    'issuer_id' => $issuerId,
+    'status' => 'APPROVED',
+    'from' => '2026-10-01T03:00:00Z',
+]));</pre>
+</div>
+<p>Filtros: <code>issuer_id</code>, <code>tp_amb</code>, <code>serie</code>, <code>status</code>, <code>origin</code>, <code>from</code>/<code>to</code> (data UTC de criação), <code>limit</code>, <code>page</code>.</p>
+<h2 id="import">Importar de outro sistema</h2>
+<p>
+  Na migração, a inutilização já homologada no sistema anterior entra com o <code>procInutNFe</code>.
+  A API confere e grava a faixa sem falar com a SEFAZ. Só produção. Importe as inutilizações antes das
+  notas.
+</p>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\InvalidationImport\Dtos\FiscalNfeSdkInvalidationImportDto;
+
+$result = FiscalNfeSdk::invalidationImport(FiscalNfeSdkInvalidationImportDto::from([
+    'issuer_id' => $issuerId,
+    'tp_amb' => '1',
+    'xml_proc' => $procInutNFe,   // byte a byte
+]));
+
+$result->invalidation->status;   // APPROVED</pre>
+</div>
+<p>201 para faixa nova e 200 para replay. A resposta é a mesma do <code>invalidationFind()</code>.</p>
+</article>

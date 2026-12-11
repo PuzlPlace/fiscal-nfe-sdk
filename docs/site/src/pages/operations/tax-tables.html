@@ -1,0 +1,108 @@
+<article>
+<h1>Tabelas fiscais</h1>
+<p class="subtitle">
+  Os dados da lei que o Fiscal-nfe mantém atualizados — alíquotas de ICMS por UF, TIPI, IBS/CBS,
+  classificações tributárias e cBenef — resolvidos item a item ou lidos
+  tabela por tabela.
+</p>
+
+<h2 id="versions">Versões das tabelas</h2>
+<div class="code"><pre data-lang="php">$result = FiscalNfeSdk::taxReferenceVersions();
+
+$result->datasets[0]->code;        // icms-uf-rates
+$result->datasets[0]->version;     // 3
+$result->datasets[0]->changed_at;  // 2026-11-02T10:00:00Z
+$result->versions();               // ['icms-uf-rates' => 3, 'ipi-ncm-rates' => 1, ...]</pre>
+</div>
+<p>
+  Toda alteração numa tabela (importação, sincronização) incrementa a versão. Compare com a versão
+  que você guardou para saber se um cache local ficou velho, sem baixar a tabela.
+</p>
+
+<h2 id="resolve">Resolver alíquotas</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\TaxReferenceResolve\Dtos\FiscalNfeSdkTaxReferenceResolveDto;
+
+$result = FiscalNfeSdk::taxReferenceResolve(FiscalNfeSdkTaxReferenceResolveDto::from(['items' => [[
+    'key' => '1',                   // volta igual no item da resposta
+    'date' => '2026-11-02',         // vigência
+    'uf_orig' => 'SP',
+    'uf_dest' => 'RJ',              // EX = exterior
+    'c_mun_dest' => '3304557',      // opcional: alíquota municipal do IBS
+    'product_origin' => 0,          // 0 a 8
+    'ncm' => '22030000',            // opcional
+    'extipi' => null,               // opcional
+    'c_class_trib' => '000001',     // opcional
+    'cst_csosn' => '20',            // opcional: CST do ICMS ou CSOSN
+    'c_benef' => 'SP000202',        // opcional: valida o cBenef da UF de origem
+]]]));
+
+$result->versions;                                   // versões usadas: grave junto do cálculo
+$item = $result->items[0];
+$item->icms->internal_rate_dest;                     // 20.0
+$item->icms->interstate_rate;                        // 12.0 (null na operação interna ou para EX)
+$item->ipi->rate;                                    // 0.0 — confira $item->ipi->found
+$item->ibs_cbs->cbs_rate;                            // 0.9
+$item->ibs_cbs->classification?->cst;                // 000
+$item->cbenef?->required;                            // true: a UF exige cBenef para o CST
+$item->cbenef?->valid;                               // false: código inexistente ou CST fora de allowed_csts
+$item->cbenef?->allowed_csts;                        // ['20', '40']
+$item->special_zone?->type;                          // ZFM ou ALC (null fora de zona incentivada)
+$item->parameters?->fcp_in_adjusted_mva;             // false
+$item->parameters?->simples_ibs_cbs_from;            // 2027-01-04
+$item->warnings;                                     // ['IPI_NCM_NOT_FOUND']</pre>
+</div>
+<p>
+  Até 500 itens por chamada. Percentuais vêm como <code>float</code> (18.0 = 18%). O DTO valida
+  localmente data <code>AAAA-MM-DD</code>, NCM com 8 dígitos, cClassTrib com 6, município com 7 e
+  origem de 0 a 8, <code>cst_csosn</code> com 2 ou 3 dígitos e <code>c_benef</code> com 8 ou 10
+  caracteres (ou <code>SEM CBENEF</code>). <code>cbenef</code> sai <code>null</code> quando a UF de
+  origem não exige a tabela. <code>Special_zone</code>, fora de ZFM/ALC.
+</p>
+
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Dado ausente não é erro</span>
+    <p>
+      UF sem alíquota vigente, NCM fora da TIPI ou cClassTrib inexistente não viram
+      <code>has_error</code>: o campo sai <code>null</code> (ou <code>found = false</code>) e o
+      motivo vai em <code>warnings</code>. Sempre leia os avisos antes de usar a alíquota.
+    </p>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Aviso</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><code>ICMS_UF_RATE_NOT_FOUND</code></td><td>UF sem alíquota interna vigente. <code>Internal_rate_*</code> sai <code>null</code>.</td></tr>
+<tr><td><code>IPI_NCM_NOT_FOUND</code></td><td>NCM (com EX) fora da TIPI. <code>Ipi.found = false</code>.</td></tr>
+<tr><td><code>IBS_CBS_RATE_NOT_FOUND</code></td><td>Sem alíquota de IBS/CBS vigente.</td></tr>
+<tr><td><code>IBS_CBS_RATE_SIMULATED</code></td><td>Alíquota marcada como simulada pela Calculadora RTC. <code>Is_simulated = true</code>.</td></tr>
+<tr><td><code>CCLASSTRIB_NOT_FOUND</code></td><td><code>c_class_trib</code> ausente ou inexistente. <code>Classification</code> sai <code>null</code>.</td></tr>
+<tr><td><code>CBENEF_REQUIRED</code></td><td>A UF de origem exige cBenef para o <code>cst_csosn</code> e nenhum foi informado (rejeição 930).</td></tr>
+<tr><td><code>CBENEF_INVALID</code></td><td><code>c_benef</code> inexistente na tabela da UF ou não aceita o CST (rejeição 931). <code>Cbenef.valid = false</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="listing">Listar uma tabela</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\TaxReferenceList\Dtos\FiscalNfeSdkTaxReferenceListFilterDto;
+
+$page = FiscalNfeSdk::taxReferenceList('icms-uf-rates', FiscalNfeSdkTaxReferenceListFilterDto::from([
+    'date' => '2026-11-02',                     // só as linhas vigentes
+    'updated_since' => '2026-10-01T00:00:00Z',  // só as alteradas (UTC)
+    'page' => 1,
+    'per_page' => 100,
+]));
+
+$page->items;           // linhas cruas (array), com as colunas da tabela
+$page->hasNextPage();</pre>
+</div>
+<p>
+  Tabelas: <code>icms-uf-rates</code>, <code>ipi-ncm-rates</code>, <code>ibs-cbs-rates</code>,
+  <code>ibs-cbs-csts</code>, <code>ibs-cbs-classifications</code>, <code>cbenef</code>,
+  <code>special-zones</code> e <code>parameters</code>. Cada uma tem colunas próprias,
+  por isso <code>items</code> não é tipado. Paginação numerada: veja <a href="#pagination">Paginação</a>.
+</p>
+</article>

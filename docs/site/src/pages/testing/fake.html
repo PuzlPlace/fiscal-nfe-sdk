@@ -1,0 +1,79 @@
+<article>
+<h1>FiscalNfeSdk::fake()</h1>
+<p class="subtitle">
+  Troca o SDK inteiro por um dublê em memória, no espírito do <code>Http::fake()</code>. Nenhuma
+  requisição sai, e o teste do seu produto não precisa conhecer o corpo que a API devolveria.
+</p>
+
+<h2 id="usage">Uso</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Laravel\FiscalNfeSdk;
+
+public function test_emite_a_nota_do_pedido(): void
+{
+    $fake = FiscalNfeSdk::fake();                    // nada sai para a rede
+    $fake->respondWithError('nfeCreate', 'FNE-2001', 409);
+    $fake->respond('nfeCreate', ['nfe' => ['public_id' => '01J...', 'status' => 'PENDING']]);
+
+    $this->post('/pedidos/10/emitir-nfe');        // 1ª tentativa: 409; 2ª: sucesso
+
+    $this->assertSame(2, $fake->callCount('nfeCreate'));
+    $this->assertSame('pedido-10', $fake->lastInput('nfeCreate')->reference);
+}</pre>
+</div>
+<p>
+  Seu código precisa pedir a <strong>interface</strong> (<code>FiscalNfeSdkClientInterface</code>) ou
+  usar a facade — a classe concreta não é trocada.
+</p>
+
+<h2 id="responses">Programando respostas</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>respond(string $method, DTO|array|Closure $response): self</code></td><td>Enfileira a resposta de uma operação. Chamadas sucessivas consomem a fila em ordem. A última se repete.</td></tr>
+<tr><td><code>respondWithError(string $method, string $errorCode, int $httpStatus, string $message = '', array $errors = []): self</code></td><td>Atalho para uma falha. O código pode ser um desconhecido, para testar esse caminho.</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+  <li><strong>Array:</strong> vira o DTO de retorno da operação. Sem <code>http_status</code>, ganha o status de sucesso real dela (202 na emissão, 204 no delete).</li>
+  <li><strong>DTO:</strong> tem de ser da classe que a operação devolve — senão <code>InvalidArgumentException</code> na hora.</li>
+  <li><strong>Closure:</strong> recebe os argumentos da chamada (<code>fn (string $id, FiscalNfeSdkNfeCancelDto $input) => [...]</code>).</li>
+  <li><strong>DTO inválido</strong> volta <code>FNE-3001</code> com os <code>errors</code>, como no client real — um teste não passa no fake com um dado que a produção recusaria.</li>
+  <li><strong>Sem nada programado,</strong> toda operação responde um sucesso plausível: a nota emitida volta com a <code>reference</code> e o <code>issuer_id</code> do DTO enviado, <code>nfeAuthorizedImport()</code> responde 201 <code>AUTHORIZED</code>, <code>invalidationImport()</code> 201 <code>APPROVED</code>, <code>nfeXml()</code>/<code>nfeDanfe()</code>/<code>nfePreview()</code> devolvem conteúdo de exemplo, as listas voltam vazias.</li>
+</ul>
+<div class="code"><pre data-lang="php">$fake->respond('nfeFind', fn (string $id) => ['nfe' => ['public_id' => $id, 'status' => 'REJECTED', 'last_error' => 'det.0.vItem é obrigatório']]);
+$fake->respondWithError('issuerCertificateUpsert', 'FNE-3001', 422, 'Certificado inválido', ['pfx_base64' => ['Senha incorreta.']]);
+</pre>
+</div>
+
+<h2 id="verify">Conferindo o que foi chamado</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>callCount(?string $method = null): int</code></td><td>Quantas chamadas, no total ou de uma operação.</td></tr>
+<tr><td><code>calls(?string $method = null): array</code></td><td>Histórico em ordem: <code>['method' => ..., 'args' => [...], 'actor' => ['id' => ..., 'name' => ...] | null]</code>.</td></tr>
+<tr><td><code>lastArgs(string $method): ?array</code></td><td>Argumentos da última chamada.</td></tr>
+<tr><td><code>lastInput(string $method): mixed</code></td><td>O DTO de entrada da última chamada (ou o primeiro argumento, em operações só com id).</td></tr>
+<tr><td><code>lastActor(string $method): ?array</code></td><td>O ator (<code>withActor()</code>) vigente na última chamada. No fake, <code>withActor()</code> devolve o próprio dublê.</td></tr>
+<tr><td><code>reset(): self</code></td><td>Zera fila, histórico e ator, para reaproveitar o dublê entre cenários.</td></tr>
+<tr><td><code>$fake->configured = false</code></td><td>Faz <code>isConfigured()</code> responder <code>false</code> — testa o produto sem a integração.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="webhook-in-fake">Webhooks nos testes</h2>
+<p>
+  No fake, <code>webhookEventVerify()</code> <strong>não confere assinatura</strong>: devolve o
+  evento do corpo enviado. Isso deixa o teste do seu controller montar qualquer evento:
+</p>
+<div class="code"><pre data-lang="php">FiscalNfeSdk::fake();
+
+$this->postJson('/webhooks/nfe', ['id' => '01J...', 'type' => 'nfe.authorized', 'tp_amb' => '2', 'data' => ['public_id' => '01J...', 'status' => 'AUTHORIZED']])
+    ->assertNoContent();</pre>
+</div>
+<p>
+  Para exercitar a verificação de verdade (assinatura, horário), use o cliente real com
+  <code>FiscalNfeSdkClientFactory::make([... 'webhook_secret' => 'whsec_...'])</code> e assine o corpo
+  como a API faz: <code>'v1,'.base64_encode(hash_hmac('sha256', "$id.$timestamp.$corpo", $chave, true))</code>.
+</p>
+</article>

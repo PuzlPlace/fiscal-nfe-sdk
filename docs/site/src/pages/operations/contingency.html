@@ -1,0 +1,66 @@
+<article>
+<h1>Contingência e SEFAZ</h1>
+<p class="subtitle">
+  Com a SEFAZ fora do ar a API emite em contingência SVC sozinha. A contingência
+  <strong>manual</strong> — SVC forçada, EPEC ou FS-DA — é aberta por você, por emitente e ambiente.
+</p>
+
+<h2 id="status">Estado da SEFAZ</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Enum\{FiscalNfeSdkTpAmbEnum, FiscalNfeSdkUfEnum};
+use Puzl\FiscalNfeSdk\Features\SefazStatus\Dtos\FiscalNfeSdkSefazStatusDto;
+
+$s = FiscalNfeSdk::sefazStatus(FiscalNfeSdkSefazStatusDto::make(FiscalNfeSdkUfEnum::SP, FiscalNfeSdkTpAmbEnum::PRODUCTION))->status;
+
+$s->circuitStatusEnum();       // CLOSED (normal) | OPEN (autorizador fora)
+$s->failures;                  // falhas seguidas
+$s->last_status->c_stat;       // último NfeStatusServico (107 = em operação)
+$s->svc->authorizer;           // SVC_AN ou SVC_RS, a que atende a UF
+$s->svc->circuit_status;</pre>
+</div>
+<p>
+  Só lê o estado guardado pela API (disjuntor por UF + ambiente), não aciona a SEFAZ. Aberto, as
+  novas notas saem em SVC (<code>tp_emis</code> 6/7).
+</p>
+
+<h2 id="open">Abrir contingência manual</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\ContingencyCreate\Dtos\FiscalNfeSdkContingencyCreateDto;
+
+$result = FiscalNfeSdk::contingencyCreate(FiscalNfeSdkContingencyCreateDto::from([
+    'issuer_id' => $issuerId,
+    'tp_amb' => '1',
+    'mode' => 'EPEC',                                  // SVC (padrão), EPEC ou FS_DA
+    'x_just' => 'SEFAZ SP em manutencao programada',   // 15 a 256
+]));
+
+$result->contingency->modeEnum();   // modalidade efetiva
+$result->contingency->is_usable;    // false: nenhuma modalidade serve agora</pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Modalidade</th><th><code>tp_emis</code></th><th>Como funciona</th></tr></thead>
+<tbody>
+<tr><td><code>SVC</code></td><td>6 (SVC-AN) · 7 (SVC-RS)</td><td>Autoriza de verdade, na SEFAZ Virtual de Contingência da UF.</td></tr>
+<tr><td><code>EPEC</code></td><td>4</td><td>Registra o evento prévio. A nota é transmitida depois, dentro de 168 h. Precisa estar habilitado na API e não vale para PR/PB (409 <code>FNE-4001</code>).</td></tr>
+<tr><td><code>FS_DA</code></td><td>5</td><td>DANFE impresso em formulário de segurança. Transmissão posterior, em 168 h.</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  <code>mode</code> pode vir diferente de <code>requested_mode</code>: pedindo SVC com a SVC
+  desativada (113/114), a API cai para EPEC se permitido. Se nada serve, <code>is_usable</code> é
+  <code>false</code>. Pedir a mesma modalidade de novo devolve o período aberto, com o mesmo
+  <code>dh_cont</code>.
+</p>
+
+<h2 id="close">Encerrar</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\ContingencyDelete\Dtos\FiscalNfeSdkContingencyDeleteDto;
+
+FiscalNfeSdk::contingencyDelete(FiscalNfeSdkContingencyDeleteDto::make($issuerId, FiscalNfeSdkTpAmbEnum::PRODUCTION)); // 204</pre>
+</div>
+<p>
+  Idempotente: sem período ativo, também responde sucesso. As próximas notas voltam ao modo
+  normal. As já emitidas em contingência seguem na fila de transmissão. Acompanhe as
+  pendentes com <code>nfeList()</code> filtrando <code>status = CONTINGENCY</code> e o webhook
+  <code>nfe.attention_required</code> (prazo vencendo).
+</p>
+</article>

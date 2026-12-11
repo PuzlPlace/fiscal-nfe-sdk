@@ -1,0 +1,89 @@
+{
+  "issuer_id": "01J0Q7V8K2M4N6P8R0S2T4V6X8",
+  "reference": "pedido-2026-004513",
+  "tp_amb": "2",
+  "serie": 1,
+  "nat_op": "VENDA DE MERCADORIA",
+  "tp_nf": "1",
+  "id_dest": "1",
+  "fin_nfe": "1",
+  "ind_final": "0",
+  "ind_pres": "1",
+  "c_mun_fg": "3550308",
+  "mod_frete": "9",
+  "nfe_dest": {
+    "cnpj_cpf": "11222333000181",
+    "x_nome": "CLIENTE LTDA",
+    "ind_iedest": "1",
+    "ie": "111111111119",
+    "x_lgr": "Rua Vergueiro",
+    "nro": "500",
+    "x_bairro": "Liberdade",
+    "c_mun": "3550308",
+    "x_mun": "Sao Paulo",
+    "uf": "SP",
+    "cep": "01504000",
+    "c_pais": "1058",
+    "x_pais": "BRASIL"
+  },
+  "nfe_det_pags": [
+    {
+      "ind_pag": "0",
+      "t_pag": "01",
+      "v_pag": 150
+    }
+  ],
+  "nfe_items": [
+    {
+      "c_prod": "0001",
+      "c_ean": "SEM GTIN",
+      "x_prod": "PRODUTO DE TESTE",
+      "ncm": "21069090",
+      "cfop": "5102",
+      "u_com": "UN",
+      "q_com": 10,
+      "v_un_com": 15,
+      "v_prod": 150,
+      "c_ean_trib": "SEM GTIN",
+      "u_trib": "UN",
+      "q_trib": 10,
+      "v_un_trib": 15,
+      "nfe_item_icms": {
+        "orig": "0",
+        "cst_csosn": "00",
+        "mod_bc": "3",
+        "v_bc": 150,
+        "p_icms": 18,
+        "v_icms": 27
+      },
+      "nfe_item_pis": {
+        "cst": "01",
+        "v_bc": 150,
+        "p_pis": 1.65,
+        "v_pis": 2.48
+      },
+      "nfe_item_cofins": {
+        "cst": "01",
+        "v_bc": 150,
+        "p_cofins": 7.6,
+        "v_cofins": 11.4
+      },
+      "ind_tot": "1",
+      "nfe_item_ibs_cbs": {
+        "cst": "000",
+        "c_class_trib": "000001",
+        "v_bc": 150,
+        "v_ibs": 0.15,
+        "g_ibs_uf_p_ibs_uf": 0.1,
+        "g_ibs_uf_v_ibs_uf": 0.15,
+        "g_ibs_mun_p_ibs_mun": 0,
+        "g_ibs_mun_v_ibs_mun": 0,
+        "g_cbs_p_cbs": 0.9,
+        "g_cbs_v_cbs": 1.35
+      },
+      "v_item": 150
+    }
+  ],
+  "ind_intermed": "0",
+  "tp_imp": "1"
+}

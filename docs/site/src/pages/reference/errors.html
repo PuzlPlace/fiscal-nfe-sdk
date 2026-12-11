@@ -1,0 +1,74 @@
+<article>
+<h1>Códigos de erro</h1>
+<p class="subtitle">
+  O catálogo de <code>error_code</code>, em <code>FiscalNfeSdkErrorCodeEnum</code>. Ramifique sempre
+  pelo enum e com um <code>default</code>: a API pode ganhar códigos novos, e
+  <code>getErrorCode()</code> devolve <code>null</code> para o que esta versão não conhece.
+</p>
+
+<h2 id="api">Da API</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Código</th><th>HTTP</th><th>Significa</th><th>Repetir?</th></tr></thead>
+<tbody>
+<tr><td><code>FNE-1001</code> <code>AUTH_MISSING</code></td><td>401</td><td>Sem <code>Authorization: Bearer</code> ou fora do formato.</td><td>não</td></tr>
+<tr><td><code>FNE-1002</code> <code>AUTH_INVALID</code></td><td>401</td><td>Token diferente do <code>NFE_API_TOKEN</code>.</td><td>não</td></tr>
+<tr><td><code>FNE-1006</code> <code>TOO_MANY_REQUESTS</code></td><td>429</td><td>Limite de requisições excedido.</td><td>sim, com espera</td></tr>
+<tr><td><code>FNE-2001</code> <code>REFERENCE_IN_PROGRESS</code></td><td>409</td><td>Mesma <code>reference</code> (ou recurso) em processamento.</td><td>sim</td></tr>
+<tr><td><code>FNE-2003</code> <code>REFERENCE_CONFLICT</code></td><td>422</td><td><code>reference</code> de nota finalizada com outro conteúdo.</td><td>não</td></tr>
+<tr><td><code>FNE-3001</code> <code>VALIDATION_ERROR</code></td><td>422</td><td>Dado inválido. Detalhes por campo em <code>errors</code>.</td><td>não</td></tr>
+<tr><td><code>FNE-3002</code> <code>FISCAL_RULE_VIOLATION</code></td><td>422</td><td>Regra fiscal violada antes da SEFAZ.</td><td>não</td></tr>
+<tr><td><code>FNE-4001</code> <code>ISSUER_NOT_READY</code></td><td>409</td><td>Sem certificado A1 ativo, sem série ativa, ou CPF na inutilização.</td><td>não</td></tr>
+<tr><td><code>FNE-4002</code> <code>CERTIFICATE_EXPIRED</code></td><td>409</td><td>Certificado vencido.</td><td>não</td></tr>
+<tr><td><code>FNE-4003</code> <code>CERTIFICATE_INVALID</code></td><td>422</td><td>PFX/senha inválidos, ou raiz do CNPJ diferente.</td><td>não</td></tr>
+<tr><td><code>FNE-4004</code> <code>SERIES_EXHAUSTED</code></td><td>409</td><td>Série esgotada.</td><td>não</td></tr>
+<tr><td><code>FNE-4005</code> / <code>FNE-4006</code></td><td>422</td><td>Série MANUAL sem <code>n_nf</code> / série AUTO com <code>n_nf</code>.</td><td>não</td></tr>
+<tr><td><code>FNE-5001</code> <code>OPERATION_NOT_ALLOWED</code></td><td>409</td><td>Operação não permitida no estado atual (XML ainda inexistente, cancelar nota não autorizada, webhook desligado...).</td><td>não*</td></tr>
+<tr><td><code>FNE-5003</code> <code>INVALIDATION_RANGE_IN_USE</code></td><td>409</td><td>Faixa de inutilização com número em uso.</td><td>não</td></tr>
+<tr><td><code>FNE-5004</code> <code>NUMBER_IN_USE</code></td><td>409</td><td><code>n_nf</code> já usado ou inutilizado.</td><td>não</td></tr>
+<tr><td><code>FNE-6001</code> <code>SEFAZ_UNAVAILABLE</code></td><td>503</td><td>SEFAZ indisponível (disjuntor aberto) ou emitente bloqueado (656).</td><td>sim, com espera</td></tr>
+<tr><td><code>FNE-9001</code> <code>INTERNAL_ERROR</code></td><td>500</td><td>Falha inesperada na API (ou token não configurado no servidor).</td><td>sim</td></tr>
+<tr><td><code>NOT_FOUND</code></td><td>404</td><td>Recurso inexistente (ou <code>public_id</code> fora do formato ULID).</td><td>não</td></tr>
+<tr><td><code>BUSINESS_ERROR</code></td><td>406</td><td>Regra de negócio sem código próprio (emitente com documento, numeração voltando...).</td><td>não</td></tr>
+<tr><td><code>TEMPORARILY_UNAVAILABLE</code></td><td>503</td><td>Conflito transitório no banco da API.</td><td>sim</td></tr>
+<tr><td><code>UNAUTHENTICATED</code> · <code>FORBIDDEN</code> · <code>PAYLOAD_TOO_LARGE</code></td><td>401 · 403 · 413</td><td>Sem autenticação válida · sem permissão · corpo grande demais.</td><td>não</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  *<code>FNE-5001</code> muda quando o estado muda (o XML aparece quando a nota é processada) —
+  mas repetir em laço não adianta. Espere o webhook.
+</p>
+
+<h2 id="sdk">Do SDK</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Código</th><th>Quando</th></tr></thead>
+<tbody>
+<tr><td><code>CONNECTION_FAILED</code> (504)</td><td>Sem resposta: DNS, conexão recusada, TLS, timeout. <strong>A operação pode ter sido feita.</strong> Repita — a emissão é idempotente.</td></tr>
+<tr><td><code>UNEXPECTED_RESPONSE</code> (502)</td><td>A API respondeu fora do contrato (página de proxy, corpo que não é o envelope). Nunca é sucesso.</td></tr>
+<tr><td><code>WEBHOOK_INVALID</code> (401)</td><td>O webhook não passou na verificação (assinatura, horário, id, corpo).</td></tr>
+<tr><td><code>FNE-3001</code> local</td><td>O SDK recusou o DTO antes de enviar. <code>Error_message</code> começa com "FiscalNfeSdk: dados inválidos. Nada foi enviado à API."</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="methods">Métodos do enum</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>httpStatus(): int</code></td><td>O status com que o código chega (ou que o SDK atribui).</td></tr>
+<tr><td><code>isRetryable(): bool</code></td><td>Repetir a mesma chamada daqui a pouco tende a funcionar.</td></tr>
+<tr><td><code>isClientFault(): bool</code></td><td>Culpa do dado ou do estado do documento (corrigir e reenviar), não de configuração ou infraestrutura — útil para decidir o que mostrar ao usuário.</td></tr>
+<tr><td><code>label(): string</code></td><td>Descrição em português.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="sefaz">E a rejeição da SEFAZ?</h2>
+<p>
+  Não é um código desta lista: nota rejeitada é uma chamada de sucesso cuja nota está
+  <code>REJECTED</code>, com o <code>cStat</code> em <code>$nfe->sefaz</code>. Ver
+  <a href="#results/rejection-is-not-an-error">Resultados e erros</a>.
+</p>
+</article>

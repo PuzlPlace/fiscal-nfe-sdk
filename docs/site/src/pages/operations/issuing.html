@@ -1,0 +1,168 @@
+<article>
+<h1>Emitir NF-e</h1>
+<p class="subtitle">
+  <code>nfeCreate()</code> envia a nota com os nomes das tags do leiaute em snake_case. A API
+  numera, calcula os totais, monta, assina, transmite e avisa por webhook.
+</p>
+
+<h2 id="structure">Estrutura do corpo</h2>
+<p>
+  A raiz são os campos da nota (grupo <code>ide</code> e afins). Cada grupo do XML é uma
+  propriedade com o nome da tabela — <strong>objeto</strong> quando ocorre uma vez,
+  <strong>lista</strong> quando se repete. Obrigatórios na raiz: <code>issuer_id</code>,
+  <code>reference</code>, <code>tp_amb</code>, <code>serie</code>, <code>nfe_dest</code>,
+  <code>nfe_det_pags</code> e <code>nfe_items</code>.
+</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Propriedade</th><th>Forma</th><th>DTO</th></tr></thead>
+<tbody>
+<tr><td><code>nfe_dest</code></td><td>objeto, <strong>obrigatório</strong></td><td><code>FiscalNfeSdkNfeDestCreateDto</code></td></tr>
+<tr><td><code>nfe_items</code></td><td>lista, <strong>1–990</strong></td><td><code>FiscalNfeSdkNfeItemCreateDto</code></td></tr>
+<tr><td><code>nfe_det_pags</code></td><td>lista, <strong>1–100</strong></td><td><code>FiscalNfeSdkNfeDetPagCreateDto</code></td></tr>
+<tr><td><code>nfe_retirada</code> · <code>nfe_entrega</code></td><td>objeto</td><td><code>...RetiradaCreateDto</code> · <code>...EntregaCreateDto</code></td></tr>
+<tr><td><code>nfe_transporta</code> · <code>nfe_ret_transp</code> · <code>nfe_veic_transp</code></td><td>objeto</td><td>transporte</td></tr>
+<tr><td><code>nfe_reboques</code> (até 5) · <code>nfe_vols</code> (até 5.000, com <code>nfe_lacres</code>)</td><td>lista</td><td>transporte</td></tr>
+<tr><td><code>nfe_fat</code> · <code>nfe_dups</code> (até 120)</td><td>objeto · lista</td><td>cobrança</td></tr>
+<tr><td><code>nfe_inf_adic</code> · <code>nfe_obs_conts</code> · <code>nfe_obs_fiscos</code> · <code>nfe_proc_refs</code></td><td>objeto · listas</td><td>informações adicionais</td></tr>
+<tr><td><code>nfe_nf_refs</code> (até 999) · <code>nfe_g_pag_antecipados</code></td><td>lista</td><td>documentos referenciados</td></tr>
+<tr><td><code>nfe_aut_xmls</code> (até 10)</td><td>lista</td><td>quem pode baixar o XML</td></tr>
+<tr><td><code>nfe_inf_intermed</code> · <code>nfe_exporta</code> · <code>nfe_compra</code></td><td>objeto</td><td>intermediador, exportação, compra</td></tr>
+<tr><td><code>nfe_g_compra_gov</code> · <code>nfe_issqn_tot</code> · <code>nfe_ret_trib</code></td><td>objeto</td><td>compra governamental, ISSQN, retenções</td></tr>
+<tr><td><code>nfe_cana</code> · <code>nfe_agro_guia</code> · <code>nfe_agro_defensivos</code></td><td>objeto · lista</td><td>cana-de-açúcar, agropecuária</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="item">O item</h3>
+<p>
+  Obrigatórios: <code>c_prod</code>, <code>c_ean</code>, <code>x_prod</code>, <code>ncm</code>,
+  <code>cfop</code>, <code>u_com</code>, <code>q_com</code>, <code>v_un_com</code>,
+  <code>v_prod</code>, <code>c_ean_trib</code>, <code>u_trib</code>, <code>q_trib</code>,
+  <code>v_un_trib</code> — e, pelas regras fiscais atuais, <code>v_item</code>. Os impostos são
+  grupos do item:
+</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Grupo</th><th>Conteúdo</th></tr></thead>
+<tbody>
+<tr><td><code>nfe_item_icms</code></td><td><code>cst_csosn</code> (CST ou CSOSN, conforme o CRT) e os campos do grupo ICMS</td></tr>
+<tr><td><code>nfe_item_pis</code> · <code>nfe_item_cofins</code> (+ <code>_st</code>)</td><td>PIS/COFINS</td></tr>
+<tr><td><code>nfe_item_ipi</code> · <code>nfe_item_ii</code> · <code>nfe_item_issqn</code></td><td>IPI, importação, ISSQN</td></tr>
+<tr><td><code>nfe_item_ibs_cbs</code> (com <code>nfe_item_ibs_cbs_mono</code>, <code>nfe_item_g_trib_regular</code>...)</td><td>IBS/CBS da reforma tributária</td></tr>
+<tr><td><code>nfe_item_is</code></td><td>Imposto Seletivo</td></tr>
+<tr><td><code>nfe_item_icms_uf_dest</code></td><td>DIFAL para consumidor final</td></tr>
+<tr><td><code>nfe_item_veic_prod</code> · <code>nfe_item_med</code> · <code>nfe_item_comb</code> · <code>nfe_item_armas</code></td><td>produtos específicos</td></tr>
+<tr><td><code>nfe_item_dis</code> · <code>nfe_item_det_exports</code> · <code>nfe_item_rastros</code> · <code>nfe_item_nves</code></td><td>importação, exportação, rastreabilidade, NVE</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  Cada propriedade dos DTOs traz no docblock a tag do leiaute e a regra (<code>[I02 cProd]
+  Código interno do produto (1-60).</code>) — o autocomplete do editor vira a referência dos
+  campos. A documentação da própria API (<code>fiscal-nfe/docs/site</code>) detalha campo a campo.
+</p>
+
+<h2 id="api-fills">O que a API preenche</h2>
+<p>
+  Não envie: chave de acesso, <code>c_nf</code>, <code>dh_emi</code>, <code>tp_emis</code>,
+  <code>n_item</code>, totais (<code>nfe_total</code>, <code>nfe_ibs_cbs_tot</code>), protocolo e
+  estado. O número também, salvo em série <code>MANUAL</code>. <code>nat_op</code> ausente vira
+  <code>VENDA</code>. <code>Ind_tot</code> ausente, 1.
+</p>
+
+<h2 id="manual-numbering">Numeração manual</h2>
+<div class="code"><pre data-lang="php">$dto = FiscalNfeSdkNfeCreateDto::from([...$dados, 'n_nf' => $proximoNumeroDoMeuSistema]);</pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situação</th><th>Resposta</th></tr></thead>
+<tbody>
+<tr><td>Série <code>MANUAL</code> sem <code>n_nf</code></td><td>422 <code>FNE-4005</code></td></tr>
+<tr><td>Série <code>AUTO</code> com <code>n_nf</code></td><td>422 <code>FNE-4006</code></td></tr>
+<tr><td>Número já usado ou inutilizado</td><td>409 <code>FNE-5004</code></td></tr>
+<tr><td>Série esgotada</td><td>409 <code>FNE-4004</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="rejection">Rejeição e reenvio corrigido</h2>
+<p>
+  Nota fora do leiaute ou recusada pela SEFAZ fica <code>REJECTED</code>, com webhook
+  <code>nfe.rejected</code>, e o número fica guardado. Corrija os dados e chame
+  <code>nfeCreate()</code> de novo com a <strong>mesma</strong> <code>reference</code>: a API
+  reaproveita a nota e o número.
+</p>
+<div class="code"><pre data-lang="php">$nfe = FiscalNfeSdk::nfeFind($nfeId)->nfe;
+
+if ($nfe->statusEnum() === FiscalNfeSdkNfeStatusEnum::REJECTED) {
+    $motivo = $nfe->sefaz->x_motivo ?? $nfe->last_error;
+    // ex.: "det.0.vItem: O campo ou grupo det.0.vItem é obrigatório nesta NF-e."
+}
+
+// corrigido o pedido:
+FiscalNfeSdk::nfeCreate(FiscalNfeSdkNfeCreateDto::from($dadosCorrigidos)); // mesma reference → 202</pre>
+</div>
+<p>Desistindo da nota, use <code>nfeDiscard()</code> (ver <a href="#events">Cancelar, CC-e, sync e descarte</a>).</p>
+
+<h2 id="issuing-errors">Respostas da emissão</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>HTTP</th><th>Código</th><th>Quando</th></tr></thead>
+<tbody>
+<tr><td>202</td><td>—</td><td>Aceita (nova, reenvio corrigido ou a mesma ainda em processamento)</td></tr>
+<tr><td>200</td><td>—</td><td>Replay: mesma <code>reference</code> e corpo de nota já finalizada</td></tr>
+<tr><td>422</td><td><code>FNE-3001</code></td><td>Formato inválido, emitente inexistente</td></tr>
+<tr><td>422</td><td><code>FNE-2003</code></td><td><code>reference</code> de nota finalizada com outro conteúdo</td></tr>
+<tr><td>409</td><td><code>FNE-2001</code></td><td>Mesma <code>reference</code> sendo gravada agora — repita</td></tr>
+<tr><td>409</td><td><code>FNE-4001</code> · <code>FNE-4002</code></td><td>Sem certificado / série ativa · certificado vencido</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="contingency-on-issue">Contingência</h2>
+<p>
+  Com a SEFAZ de origem fora do ar, a API emite em SVC sozinha, sem nada a fazer do seu lado.
+  EPEC e FS-DA só com um período aberto por <code>contingencyCreate()</code>: a nota sai
+  <code>CONTINGENCY</code>, com DANFE disponível, e é transmitida quando a SEFAZ voltar.
+</p>
+<h2 id="import-authorized">Importar nota já autorizada</h2>
+<p>
+  Para migrar de outro sistema: a nota já foi autorizada lá e você manda o <code>nfeProc</code> e os
+  eventos dela. A API confere assinatura, <code>digVal</code>, cStat, emitente, série e número e grava
+  os mesmos bytes. Não fala com a SEFAZ e não dispara webhook. Só produção.
+</p>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\NfeAuthorizedImport\Dtos\FiscalNfeSdkNfeAuthorizedImportDto;
+
+$result = FiscalNfeSdk::nfeAuthorizedImport(FiscalNfeSdkNfeAuthorizedImportDto::from([
+    'issuer_id' => $issuerId,
+    'tp_amb' => '1',
+    'reference' => 'migracao:102',      // idempotência como no nfeCreate()
+    'external_id' => null,               // opcional
+    'xml_proc' => $nfeProc,              // o nfeProc completo, byte a byte (até 1 MB)
+    'events' => [$procEventoCancelamento], // opcional, até 21
+]));
+
+$nfe = $result->nfe;
+$nfe->status;        // AUTHORIZED, CANCELED ou DENIED</pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>Regra</th></tr></thead>
+<tbody>
+<tr><td><code>issuer_id</code></td><td>Obrigatório. ULID do emitente.</td></tr>
+<tr><td><code>tp_amb</code></td><td>Obrigatório. Só <code>1</code> (produção).</td></tr>
+<tr><td><code>reference</code></td><td>Obrigatória, <code>^[A-Za-z0-9._:/-]{1,64}$</code>.</td></tr>
+<tr><td><code>external_id</code></td><td>Opcional, até 64.</td></tr>
+<tr><td><code>xml_proc</code></td><td>Obrigatório, até 1 MB. Enviado como está.</td></tr>
+<tr><td><code>events</code></td><td>Opcional, até 21 <code>procEventoNFe</code>. Cancelamento e CC-e, na ordem em que foram registrados.</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  201 para nota nova e 200 para replay (mesma chave e mesmo conteúdo, nada é duplicado). 409 quando o
+  número já foi usado ou inutilizado, ou quando a mesma chave chega com outro conteúdo. A resposta é a
+  mesma do <code>nfeFind()</code>.
+</p>
+
+</article>

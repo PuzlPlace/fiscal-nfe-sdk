@@ -1,0 +1,5249 @@
+{
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeCreateDto": {
+        "doc": "/**\n * Payload de emissao da NF-e modelo 55 (`POST /api/fiscal/nfes`) — a nota como ela fica no\n * banco: raiz = colunas de `nfes` que o integrador envia; cada filha com o nome da tabela\n * (objeto 1:1, array 1:N), na mesma arvore da `NfeEntity`.\n *\n * `issuer_id` e o `public_id` (ULID) do emitente. `n_nf` so vem na serie de numeracao `MANUAL`\n * (obrigatorio la, vedado na `AUTO`, em que a API numera). O que a API decide ou calcula NAO esta\n * aqui: chave, `c_nf`, `dh_emi`, `tp_emis` (normal ou contingencia — decidido no Job),\n * `dh_cont`/`x_just`, `ver_proc`, totais (`nfe_total`, `nfe_ibs_cbs_tot` e os valores de\n * `nfe_issqn_tot`), protocolo e estado. Opcionais com padrao (`nat_op`, `tp_nf`, `id_dest`,\n * `fin_nfe`, `ind_final`, `ind_pres`, `tp_imp`, `mod_frete`, `c_mun_fg`) chegam nulos quando\n * omitidos e o `NfeCreateEntityMakeService` aplica o padrao.\n */",
+        "props": [
+            {
+                "name": "issuer_id",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "reference",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "external_id",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_amb",
+                "type": "App\\Shared\\Enums\\TpAmbEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\TpAmbEnum",
+                "doc": null
+            },
+            {
+                "name": "mod",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModEnum",
+                "doc": null
+            },
+            {
+                "name": "serie",
+                "type": "int",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_nf",
+                "type": "int",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nat_op",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_nf",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfEnum",
+                "doc": null
+            },
+            {
+                "name": "id_dest",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIdDestEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIdDestEnum",
+                "doc": null
+            },
+            {
+                "name": "fin_nfe",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeFinNfeEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeFinNfeEnum",
+                "doc": null
+            },
+            {
+                "name": "tp_nf_debito",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfDebitoEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfDebitoEnum",
+                "doc": null
+            },
+            {
+                "name": "tp_nf_credito",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfCreditoEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfCreditoEnum",
+                "doc": null
+            },
+            {
+                "name": "ind_final",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndFinalEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndFinalEnum",
+                "doc": null
+            },
+            {
+                "name": "ind_pres",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndPresEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndPresEnum",
+                "doc": null
+            },
+            {
+                "name": "tp_imp",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpImpEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpImpEnum",
+                "doc": null
+            },
+            {
+                "name": "ind_intermed",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIntermedEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIntermedEnum",
+                "doc": null
+            },
+            {
+                "name": "dh_sai_ent",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": "/** UTC `Y-m-d\\TH:i:s\\Z`, gravado como veio; o XML leva a hora local da UF da nota. */"
+            },
+            {
+                "name": "d_prev_entrega",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_mun_fg",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_mun_fg_ibs",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_ind_op",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "mod_frete",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModFreteEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModFreteEnum",
+                "doc": null
+            },
+            {
+                "name": "vagao",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "balsa",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_troco",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_dest",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDestCreateDto",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDestCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_retirada",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetiradaCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetiradaCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_entrega",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeEntregaCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeEntregaCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_g_compra_gov",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeGCompraGovCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeGCompraGovCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_issqn_tot",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeIssqnTotCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeIssqnTotCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_ret_trib",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetTribCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetTribCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_transporta",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeTransportaCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeTransportaCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_ret_transp",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetTranspCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetTranspCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_veic_transp",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeVeicTranspCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeVeicTranspCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_fat",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeFatCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeFatCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_inf_intermed",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeInfIntermedCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeInfIntermedCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_inf_adic",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeInfAdicCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeInfAdicCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_exporta",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeExportaCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeExportaCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_compra",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeCompraCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeCompraCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_cana",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeCanaCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeCanaCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_agro_guia",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeAgroGuiaCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeAgroGuiaCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_aut_xmls",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeAutXmlCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeAutXmlCreateDto> */"
+            },
+            {
+                "name": "nfe_nf_refs",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeNfRefCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeNfRefCreateDto> */"
+            },
+            {
+                "name": "nfe_g_pag_antecipados",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeGPagAntecipadoCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeGPagAntecipadoCreateDto> */"
+            },
+            {
+                "name": "nfe_reboques",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeReboqueCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeReboqueCreateDto> */"
+            },
+            {
+                "name": "nfe_vols",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeVolCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeVolCreateDto> */"
+            },
+            {
+                "name": "nfe_dups",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDupCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeDupCreateDto> */"
+            },
+            {
+                "name": "nfe_det_pags",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDetPagCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeDetPagCreateDto> */"
+            },
+            {
+                "name": "nfe_obs_conts",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeObsContCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeObsContCreateDto> */"
+            },
+            {
+                "name": "nfe_obs_fiscos",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeObsFiscoCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeObsFiscoCreateDto> */"
+            },
+            {
+                "name": "nfe_proc_refs",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeProcRefCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeProcRefCreateDto> */"
+            },
+            {
+                "name": "nfe_agro_defensivos",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeAgroDefensivoCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeAgroDefensivoCreateDto> */"
+            },
+            {
+                "name": "nfe_items",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemCreateDto> */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDestCreateDto": {
+        "doc": "/**\n * Destinatario (`nfe_dest`, grupo E) — obrigatorio no modelo 55.\n *\n * Gerado a partir de `NfeDestEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "customer_id",
+                "type": "int",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cnpj_cpf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "id_estrangeiro",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_nome",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_iedest",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIeDestEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIeDestEnum",
+                "doc": null
+            },
+            {
+                "name": "ie",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "isuf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "im",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "email",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_lgr",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nro",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_cpl",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_bairro",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_mun",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_mun",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "cep",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_pais",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_pais",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "fone",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetiradaCreateDto": {
+        "doc": "/**\n * Grupo `nfe_retirada` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeRetiradaEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cnpj_cpf",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_nome",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_lgr",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nro",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_cpl",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_bairro",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_mun",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_mun",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "cep",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_pais",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_pais",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "fone",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "email",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ie",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeEntregaCreateDto": {
+        "doc": "/**\n * Grupo `nfe_retirada` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeEntregaEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cnpj_cpf",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_nome",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_lgr",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nro",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_cpl",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_bairro",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_mun",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_mun",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "cep",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_pais",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_pais",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "fone",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "email",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ie",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeGCompraGovCreateDto": {
+        "doc": "/**\n * Grupo `nfe_g_compra_gov` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeGCompraGovEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "tp_ente_gov",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpEnteGovEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpEnteGovEnum",
+                "doc": null
+            },
+            {
+                "name": "p_redutor",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_oper_gov",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpOperGovEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpOperGovEnum",
+                "doc": null
+            },
+            {
+                "name": "nfe_ref_dfe_ants",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRefDfeAntCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeRefDfeAntCreateDto> */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeIssqnTotCreateDto": {
+        "doc": "/**\n * Total do ISSQN (`nfe_issqn_tot`, W17): o integrador informa so `d_compet` e `c_reg_trib`; os valores sao calculados.\n *\n * Gerado a partir de `NfeIssqnTotEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "d_compet",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_reg_trib",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCRegTribEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCRegTribEnum",
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetTribCreateDto": {
+        "doc": "/**\n * Grupo `nfe_ret_trib` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeRetTribEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_ret_pis",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ret_cofins",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ret_csll",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_irrf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_irrf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_ret_prev",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ret_prev",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeTransportaCreateDto": {
+        "doc": "/**\n * Grupo `nfe_transporta` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeTransportaEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cnpj_cpf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_nome",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ie",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_ender",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_mun",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRetTranspCreateDto": {
+        "doc": "/**\n * Grupo `nfe_ret_transp` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeRetTranspEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_serv",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_ret",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_icms_ret",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_ret",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cfop",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_mun_fg",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeVeicTranspCreateDto": {
+        "doc": "/**\n * Grupo `nfe_reboques` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeVeicTranspEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "placa",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "rntc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeFatCreateDto": {
+        "doc": "/**\n * Grupo `nfe_fat` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeFatEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_fat",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_orig",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_desc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_liq",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeInfIntermedCreateDto": {
+        "doc": "/**\n * Grupo `nfe_inf_intermed` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeInfIntermedEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cnpj",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "id_cad_int_tran",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeInfAdicCreateDto": {
+        "doc": "/**\n * Grupo `nfe_inf_adic` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeInfAdicEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "inf_ad_fisco",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "inf_cpl",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeExportaCreateDto": {
+        "doc": "/**\n * Grupo `nfe_exporta` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeExportaEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "uf_saida_pais",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "x_loc_exporta",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_loc_despacho",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeCompraCreateDto": {
+        "doc": "/**\n * Grupo `nfe_compra` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeCompraEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "x_n_emp",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_ped",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_cont",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeCanaCreateDto": {
+        "doc": "/**\n * Grupo `nfe_cana` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeCanaEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "safra",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ref",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_tot_mes",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_tot_ant",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_tot_ger",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_for",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_tot_ded",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_liq_for",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_for_dias",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeForDiaCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeForDiaCreateDto> */"
+            },
+            {
+                "name": "nfe_deducs",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDeducCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeDeducCreateDto> */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeAgroGuiaCreateDto": {
+        "doc": "/**\n * Grupo `nfe_agro_guia` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeAgroGuiaEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "tp_guia",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpGuiaEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpGuiaEnum",
+                "doc": null
+            },
+            {
+                "name": "uf_guia",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "serie_guia",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_guia",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeAutXmlCreateDto": {
+        "doc": "/**\n * Grupo `nfe_aut_xmls` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeAutXmlEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cnpj_cpf",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeNfRefCreateDto": {
+        "doc": "/**\n * Grupo `nfe_nf_refs` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeNfRefEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "ref_type",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeNfRefTypeEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeNfRefTypeEnum",
+                "doc": null
+            },
+            {
+                "name": "ref_nfe",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ref_nfe_sig",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_uf",
+                "type": "App\\Shared\\Enums\\CUfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\CUfEnum",
+                "doc": null
+            },
+            {
+                "name": "aamm",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cnpj_cpf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ie",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "mod",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeNfRefModEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeNfRefModEnum",
+                "doc": null
+            },
+            {
+                "name": "serie",
+                "type": "int",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_nf",
+                "type": "int",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ref_cte",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_ecf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_coo",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeGPagAntecipadoCreateDto": {
+        "doc": "/**\n * Grupo `nfe_g_pag_antecipados` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeGPagAntecipadoEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "ref_nfe",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeReboqueCreateDto": {
+        "doc": "/**\n * Grupo `nfe_reboques` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeReboqueEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "placa",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "rntc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeVolCreateDto": {
+        "doc": "/**\n * Grupo `nfe_vols` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeVolEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "q_vol",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "esp",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "marca",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_vol",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "peso_l",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "peso_b",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_lacres",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeLacreCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeLacreCreateDto> */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDupCreateDto": {
+        "doc": "/**\n * Grupo `nfe_dups` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeDupEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_dup",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "d_venc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_dup",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDetPagCreateDto": {
+        "doc": "/**\n * Grupo `nfe_det_pags` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeDetPagEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "ind_pag",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndPagEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndPagEnum",
+                "doc": null
+            },
+            {
+                "name": "t_pag",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTPagEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTPagEnum",
+                "doc": null
+            },
+            {
+                "name": "x_pag",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_pag",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "d_pag",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cnpj_pag",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf_pag",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "tp_integra",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpIntegraEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpIntegraEnum",
+                "doc": null
+            },
+            {
+                "name": "cnpj",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "t_band",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTBandEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTBandEnum",
+                "doc": null
+            },
+            {
+                "name": "c_aut",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cnpj_receb",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "id_term_pag",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeObsContCreateDto": {
+        "doc": "/**\n * Grupo `nfe_obs_conts` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeObsContEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "x_campo",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_texto",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeObsFiscoCreateDto": {
+        "doc": "/**\n * Grupo `nfe_obs_conts` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeObsFiscoEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "x_campo",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_texto",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeProcRefCreateDto": {
+        "doc": "/**\n * Grupo `nfe_proc_refs` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeProcRefEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_proc",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_proc",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndProcEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndProcEnum",
+                "doc": null
+            },
+            {
+                "name": "tp_ato",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpAtoEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpAtoEnum",
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeAgroDefensivoCreateDto": {
+        "doc": "/**\n * Grupo `nfe_agro_defensivos` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeAgroDefensivoEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_receituario",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cpf_resp_tec",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCreateDto": {
+        "doc": "/**\n * Item da nota (`nfe_items`, grupo H/I): `n_item` (ordem do array) e `specific_product` sao da API; `ind_tot` padrao 1.\n *\n * Gerado a partir de `NfeItemEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "product_id",
+                "type": "int",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_prod",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_ean",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_barra",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_prod",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ncm",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cest",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_escala",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndEscalaEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndEscalaEnum",
+                "doc": null
+            },
+            {
+                "name": "cnpj_fab",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_benef",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_cred_pres_ibs_zfm",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpCredPresIbsZfmEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpCredPresIbsZfmEnum",
+                "doc": null
+            },
+            {
+                "name": "extipi",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cfop",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "u_com",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_com",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_un_com",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_prod",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_ean_trib",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_barra_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "u_trib",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_trib",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_un_trib",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_frete",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_seg",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_desc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_outro",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_tot",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndTotEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndTotEnum",
+                "doc": null
+            },
+            {
+                "name": "ind_bem_movel_usado",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_ped",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_item_ped",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_fci",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_recopi",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_tot_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "inf_ad_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "obs_cont_x_campo",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "obs_cont_x_texto",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "obs_fisco_x_campo",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "obs_fisco_x_texto",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_item",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_veic_prod",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemVeicProdCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemVeicProdCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_med",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemMedCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemMedCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_comb",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCombCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCombCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_dfe_referenciado",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemDfeReferenciadoCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemDfeReferenciadoCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_imposto_devol",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemImpostoDevolCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemImpostoDevolCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_icms",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIcmsCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIcmsCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_icms_uf_dest",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIcmsUfDestCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIcmsUfDestCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_ipi",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIpiCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIpiCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_ii",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIiCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIiCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_pis",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemPisCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemPisCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_cofins",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCofinsCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCofinsCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_pis_st",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemPisStCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemPisStCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_cofins_st",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCofinsStCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCofinsStCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_issqn",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIssqnCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIssqnCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_is",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIsCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIsCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_ibs_cbs",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIbsCbsCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIbsCbsCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_nves",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemNveCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemNveCreateDto> */"
+            },
+            {
+                "name": "nfe_item_g_creds",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemGCredCreateDto> */"
+            },
+            {
+                "name": "nfe_item_dis",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemDiCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemDiCreateDto> */"
+            },
+            {
+                "name": "nfe_item_det_exports",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemDetExportCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemDetExportCreateDto> */"
+            },
+            {
+                "name": "nfe_item_rastros",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemRastroCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemRastroCreateDto> */"
+            },
+            {
+                "name": "nfe_item_armas",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemArmaCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemArmaCreateDto> */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeRefDfeAntCreateDto": {
+        "doc": "/**\n * Grupo `nfe_ref_dfe_ants` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeRefDfeAntEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "ref_dfe_ant",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeForDiaCreateDto": {
+        "doc": "/**\n * Grupo `nfe_for_dias` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeForDiaEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "dia",
+                "type": "int",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "qtde",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeDeducCreateDto": {
+        "doc": "/**\n * Grupo `nfe_deducs` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeDeducEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "x_ded",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ded",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeLacreCreateDto": {
+        "doc": "/**\n * Grupo `nfe_lacres` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeLacreEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_lacre",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemVeicProdCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_veic_prod` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemVeicProdEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "tp_op",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpOpVeicEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpOpVeicEnum",
+                "doc": null
+            },
+            {
+                "name": "chassi",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_cor",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_cor",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "pot",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cilin",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "peso_l",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "peso_b",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_serie",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_comb",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_motor",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cmt",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "dist",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ano_mod",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ano_fab",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_pint",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_veic",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "esp_veic",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeEspVeicEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeEspVeicEnum",
+                "doc": null
+            },
+            {
+                "name": "vin",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeVinEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeVinEnum",
+                "doc": null
+            },
+            {
+                "name": "cond_veic",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCondVeicEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCondVeicEnum",
+                "doc": null
+            },
+            {
+                "name": "c_mod",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_cor_denatran",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCCorDenatranEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCCorDenatranEnum",
+                "doc": null
+            },
+            {
+                "name": "lota",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_rest",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpRestEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpRestEnum",
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemMedCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_med` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemMedEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "c_prod_anvisa",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_motivo_isencao",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_pmc",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCombCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_comb` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemCombEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "c_prod_anp",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "desc_anp",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_glp",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_gnn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_gni",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_part",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "codif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_temp",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf_cons",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "q_bc_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_aliq_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cide",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_bio",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_encerrante",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemEncerranteCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemEncerranteCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_orig_combs",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemOrigCombCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemOrigCombCreateDto> */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemDfeReferenciadoCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_dfe_referenciado` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemDfeReferenciadoEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "chave_acesso",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_item",
+                "type": "int",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemImpostoDevolCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_imposto_devol` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemImpostoDevolEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "p_devol",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ipi_devol",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIcmsCreateDto": {
+        "doc": "/**\n * ICMS do item (`nfe_item_icms`, grupo N): a variante (`icms_group`) e escolhida pela API a partir do `cst_csosn`.\n *\n * Gerado a partir de `NfeItemIcmsEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "orig",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeOrigEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeOrigEnum",
+                "doc": null
+            },
+            {
+                "name": "cst_csosn",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstCsosnEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstCsosnEnum",
+                "doc": null
+            },
+            {
+                "name": "mod_bc",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModBcEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModBcEnum",
+                "doc": null
+            },
+            {
+                "name": "p_red_bc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_benef_rbc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_icms",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_op",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_fcp",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_fcp",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_fcp",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_fcp_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_fcp_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_fcp_efet",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "mod_bc_st",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModBcStEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModBcStEnum",
+                "doc": null
+            },
+            {
+                "name": "p_mva_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_red_bc_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_icms_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_fcp_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_fcp_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_fcp_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_st_deson",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "mot_des_icms_st",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotDesIcmsEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotDesIcmsEnum",
+                "doc": null
+            },
+            {
+                "name": "v_icms_deson",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "mot_des_icms",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotDesIcmsEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotDesIcmsEnum",
+                "doc": null
+            },
+            {
+                "name": "ind_deduz_deson",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndDeduzDesonEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndDeduzDesonEnum",
+                "doc": null
+            },
+            {
+                "name": "q_bc_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ad_rem_icms",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_bc_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ad_rem_icms_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_red_ad_rem",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "mot_red_ad_rem",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotRedAdRemEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotRedAdRemEnum",
+                "doc": null
+            },
+            {
+                "name": "v_icms_mono_op",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_mono_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_bc_mono_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ad_rem_icms_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_bc_mono_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ad_rem_icms_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_mono_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_st_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_st",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_substituto",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_st_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_fcp_st_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_fcp_st_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_fcp_st_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_red_bc_efet",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_efet",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_icms_efet",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_efet",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_bc_op",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf_st",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "v_bc_st_dest",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_st_dest",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_cred_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cred_icms_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIcmsUfDestCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_icms_uf_dest` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemIcmsUfDestEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_bc_uf_dest",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_fcp_uf_dest",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_fcp_uf_dest",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_icms_uf_dest",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_icms_inter",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_icms_inter_part",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_fcp_uf_dest",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_uf_dest",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_icms_uf_remet",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIpiCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_ipi` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemIpiEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cnpj_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_selo",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_selo",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_enq",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cst",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIpiEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIpiEnum",
+                "doc": null
+            },
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_ipi",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_unid",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_unid",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ipi",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIiCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_ii` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemIiEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_desp_adu",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ii",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_iof",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemPisCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_pis` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemPisEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cst",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstPisCofinsEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstPisCofinsEnum",
+                "doc": null
+            },
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_pis",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_bc_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_aliq_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_pis",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCofinsCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_cofins` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemCofinsEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cst",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstPisCofinsEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstPisCofinsEnum",
+                "doc": null
+            },
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_cofins",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_bc_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_aliq_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cofins",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemPisStCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_pis_st` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemPisStEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_pis",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_bc_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_aliq_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_pis",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_soma_pis_st",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndSomaStEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndSomaStEnum",
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemCofinsStCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_cofins_st` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemCofinsStEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_cofins",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_bc_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_aliq_prod",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cofins",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_soma_cofins_st",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndSomaStEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndSomaStEnum",
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIssqnCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_issqn` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemIssqnEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_aliq",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_issqn",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_mun_fg",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_list_serv",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_deducao",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_outro",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_desc_incond",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_desc_cond",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_iss_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_iss",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIssEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIssEnum",
+                "doc": null
+            },
+            {
+                "name": "c_servico",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_mun",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_pais",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_processo",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_incentivo",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIncentivoEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIncentivoEnum",
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIsCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_is` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemIsEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cst_is",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_class_trib_is",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_bc_is",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_is",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ad_rem_is",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "u_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_is",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIbsCbsCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_ibs_cbs` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemIbsCbsEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cst",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIbsCbsEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIbsCbsEnum",
+                "doc": null
+            },
+            {
+                "name": "c_class_trib",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ind_doacao",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndDoacaoEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndDoacaoEnum",
+                "doc": null
+            },
+            {
+                "name": "v_bc",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_uf_p_ibs_uf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_uf_p_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_uf_v_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_uf_p_dev_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_uf_v_dev_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_uf_p_red_aliq",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_uf_p_aliq_efet",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_uf_v_ibs_uf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mun_p_ibs_mun",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mun_p_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mun_v_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mun_p_dev_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mun_v_dev_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mun_p_red_aliq",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mun_p_aliq_efet",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mun_v_ibs_mun",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ibs",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_p_cbs",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_p_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_v_dif",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_p_dev_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_v_dev_trib",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_p_red_aliq",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_p_aliq_efet",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_v_cbs",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_g_trib_regular",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribRegularCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribRegularCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_g_trib_compra_gov",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribCompraGovCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribCompraGovCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_g_alczfm_cbs",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGAlczfmCbsCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGAlczfmCbsCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_ibs_cbs_mono",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIbsCbsMonoCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIbsCbsMonoCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_g_transf_cred",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTransfCredCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTransfCredCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_g_ajuste_compet",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGAjusteCompetCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGAjusteCompetCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_g_estorno_cred",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGEstornoCredCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGEstornoCredCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_g_cred_pres_oper",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredPresOperCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredPresOperCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_g_cred_pres_ibs_zfm",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredPresIbsZfmCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredPresIbsZfmCreateDto",
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemNveCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_nves` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemNveEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "nve",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_creds` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGCredEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "c_cred_presumido",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_cred_presumido",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cred_presumido",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemDiCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_dis` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemDiEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_di",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "d_di",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "x_loc_desemb",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf_desemb",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "d_desemb",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_via_transp",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpViaTranspEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpViaTranspEnum",
+                "doc": null
+            },
+            {
+                "name": "v_afrmm",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_intermedio",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpIntermedioEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpIntermedioEnum",
+                "doc": null
+            },
+            {
+                "name": "cnpj_cpf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "uf_terceiro",
+                "type": "App\\Shared\\Enums\\UfEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Shared\\Enums\\UfEnum",
+                "doc": null
+            },
+            {
+                "name": "c_exportador",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "nfe_item_adis",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemAdiCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemAdiCreateDto> */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemDetExportCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_det_exports` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemDetExportEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_draw",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_re",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ch_nfe",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_export",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemRastroCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_rastros` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemRastroEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_lote",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "q_lote",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "d_fab",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "d_val",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_agreg",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemArmaCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_armas` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemArmaEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "tp_arma",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpArmaEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpArmaEnum",
+                "doc": null
+            },
+            {
+                "name": "n_serie",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_cano",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "descr",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemEncerranteCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_encerrante` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemEncerranteEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_bico",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_bomba",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_tanque",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_enc_ini",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_enc_fin",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemOrigCombCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_orig_combs` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemOrigCombEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "ind_import",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndImportEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndImportEnum",
+                "doc": null
+            },
+            {
+                "name": "c_uf_orig",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_orig",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribRegularCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_trib_regular` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGTribRegularEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "cst_reg",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIbsCbsEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIbsCbsEnum",
+                "doc": null
+            },
+            {
+                "name": "c_class_trib_reg",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_aliq_efet_reg_ibs_uf",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_trib_reg_ibs_uf",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_aliq_efet_reg_ibs_mun",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_trib_reg_ibs_mun",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_aliq_efet_reg_cbs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_trib_reg_cbs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribCompraGovCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_trib_compra_gov` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGTribCompraGovEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "p_aliq_ibs_uf",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_trib_ibs_uf",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_aliq_ibs_mun",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_trib_ibs_mun",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_aliq_cbs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_trib_cbs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGAlczfmCbsCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_alczfm_cbs` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGAlczfmCbsEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "tp_alczfm_cbs",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpAlczfmCbsEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpAlczfmCbsEnum",
+                "doc": null
+            },
+            {
+                "name": "n_proc_suframa",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_aliq_efet_reg_cbs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_trib_reg_cbs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemIbsCbsMonoCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_ibs_cbs_mono` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemIbsCbsMonoEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "g_ibs_mono_ad_rem_q_bc_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_rem_ad_rem_ibs",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_rem_v_ibs_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_rem_q_bc_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_rem_ad_rem_ibs_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_rem_v_ibs_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_rem_v_ibs_mono_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_rem_q_bc_bio_comb",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_rem_v_ibs_diferenca",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_v_bc_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_p_aliq_mono_uf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_v_ibs_mono_uf",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_p_aliq_mono_mun",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_v_ibs_mono_mun",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_v_ibs_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_v_bc_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_p_aliq_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_v_ibs_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_v_ibs_mono_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_q_bc_bio_comb",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_ibs_mono_ad_valorem_v_ibs_diferenca",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_q_bc_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_ad_rem_cbs",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_v_cbs_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_q_bc_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_ad_rem_cbs_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_v_cbs_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_v_cbs_mono_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_q_bc_bio_comb",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_rem_v_cbs_diferenca",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_v_bc_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_p_aliq_mono_cbs",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_v_cbs_mono",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_v_bc_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_p_aliq_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_v_cbs_mono_reten",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_v_cbs_mono_ret",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_q_bc_bio_comb",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "g_cbs_mono_ad_valorem_v_cbs_diferenca",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_tot_ibs_mono_item",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_tot_cbs_mono_item",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTransfCredCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_transf_cred` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGTransfCredEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_ibs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cbs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGAjusteCompetCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_ajuste_compet` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGAjusteCompetEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "compet_apur",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ibs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cbs",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGEstornoCredCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_estorno_cred` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGEstornoCredEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_ibs_est_cred",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cbs_est_cred",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredPresOperCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_cred_pres_oper` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGCredPresOperEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "v_bc_cred_pres",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_cred_pres",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCCredPresEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCCredPresEnum",
+                "doc": null
+            },
+            {
+                "name": "ibs_p_cred_pres",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ibs_v_cred_pres",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "ibs_v_cred_pres_cond_sus",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cbs_p_cred_pres",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cbs_v_cred_pres",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "cbs_v_cred_pres_cond_sus",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredPresIbsZfmCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_cred_pres_ibs_zfm` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGCredPresIbsZfmEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "compet_apur",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "tp_cred_pres_ibs_zfm",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpCredPresIbsZfmEnum",
+                "nullable": false,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpCredPresIbsZfmEnum",
+                "doc": null
+            },
+            {
+                "name": "v_cred_pres_ibs_zfm",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemAdiCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_adis` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemAdiEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "n_adicao",
+                "type": "int",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_seq_adic",
+                "type": "int",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_fabricante",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_desc_di",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "n_draw",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    }
+}

@@ -1,0 +1,112 @@
+<article>
+<h1>Recebendo webhooks</h1>
+<p class="subtitle">
+  O Fiscal-nfe avisa o seu sistema por <code>POST</code> assinado (padrão Standard Webhooks). O SDK
+  verifica a assinatura, o horário e o <code>id</code>, e devolve o evento já tipado.
+</p>
+
+<h2 id="configure">Configurar</h2>
+<p>
+  O endereço e o segredo são do <strong>Fiscal-nfe</strong> (<code>NFE_WEBHOOK_URL</code>,
+  <code>NFE_WEBHOOK_SECRET</code> no <code>.env</code> dele — o webhook é único, sem rota de
+  cadastro). No seu sistema, o mesmo segredo vai em <code>FISCAL_NFE_WEBHOOK_SECRET</code>.
+  Valide a ponta com <a href="#managing-webhooks">webhookEventTest()</a>.
+</p>
+
+<h2 id="verify">Verificar e despachar</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkWebhookEventTypeEnum as Type;
+use Puzl\FiscalNfeSdk\Features\WebhookEventVerify\Dtos\FiscalNfeSdkWebhookEventVerifyDto;
+use Puzl\FiscalNfeSdk\Laravel\FiscalNfeSdk;
+
+public function __invoke(Request $request): Response
+{
+    $event = FiscalNfeSdk::webhookEventVerify(
+        FiscalNfeSdkWebhookEventVerifyDto::fromHeaders($request->getContent(), $request->headers->all()),
+    );
+
+    if ($event->has_error) {
+        Log::warning('Webhook de NF-e recusado', ['motivo' => $event->error_message]);
+
+        return response('', 401);
+    }
+
+    // At-least-once: o mesmo aviso pode chegar de novo.
+    if (! Cache::add('nfe-webhook:'.$event->id, 1, now()->addDays(3))) {
+        return response('', 204);
+    }
+
+    match ($event->typeEnum()) {
+        Type::NFE_AUTHORIZED => $this->autorizada($event->nfe()),
+        Type::NFE_REJECTED => $this->rejeitada($event->nfe()),
+        Type::NFE_CANCELED => $this->cancelada($event->nfe()),
+        Type::INVALIDATION_APPROVED => $this->inutilizada($event->invalidation()),
+        Type::CERTIFICATE_EXPIRING => $this->avisarCertificado($event->certificate()),
+        default => null, // tipo novo: responda 2xx e ignore
+    };
+
+    return response('', 204);
+}</pre>
+</div>
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Use o corpo bruto</span>
+    <p>
+      A assinatura é calculada sobre os bytes enviados. <code>json_encode($request->all())</code>
+      muda espaços, ordem e escapes e derruba a verificação. Passe sempre
+      <code>$request->getContent()</code>. Em Laravel, exclua a rota do CSRF
+      (<code>VerifyCsrfToken::$except</code>).
+    </p>
+  </div>
+</div>
+
+<h2 id="how-it-verifies">O que é verificado</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Etapa</th><th>Detalhe</th></tr></thead>
+<tbody>
+<tr><td>Headers</td><td><code>webhook-id</code>, <code>webhook-timestamp</code> e <code>webhook-signature</code> presentes (qualquer caixa, valor ou lista).</td></tr>
+<tr><td>Horário</td><td><code>webhook-timestamp</code> dentro de <code>FISCAL_NFE_WEBHOOK_TOLERANCE</code> (300 s) do relógio local — contra replay.</td></tr>
+<tr><td>Assinatura</td><td><code>v1,</code> + base64(HMAC-SHA256(chave, <code>{id}.{timestamp}.{corpo}</code>)), com a chave = segredo sem <code>whsec_</code> decodificado. Várias assinaturas separadas por espaço (rotação de segredo): basta uma conferir. Comparação em tempo constante.</td></tr>
+<tr><td>Corpo</td><td>JSON com <code>id</code> igual ao <code>webhook-id</code> e um <code>type</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  O motivo da recusa fica em <code>error_message</code> (para log). O código é sempre
+  <code>WEBHOOK_INVALID</code>. Segredo ausente ou malformado lança
+  <code>FiscalNfeSdkConfigurationException</code> — erro seu, não do remetente.
+</p>
+
+<h2 id="data">O evento tipado</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tipo</th><th>Acessor</th><th>Quando</th></tr></thead>
+<tbody>
+<tr><td><code>nfe.authorized</code> · <code>nfe.rejected</code> · <code>nfe.denied</code></td><td><code>nfe()</code></td><td>Desfecho da emissão.</td></tr>
+<tr><td><code>nfe.contingency</code> · <code>nfe.contingency_rejected</code> · <code>nfe.epec_registered</code></td><td><code>nfe()</code> (+ <code>event()</code> no EPEC)</td><td>Contingência EPEC/FS-DA.</td></tr>
+<tr><td><code>nfe.canceled</code> · <code>nfe.cancellation_rejected</code></td><td><code>nfe()</code> + <code>event()</code></td><td>Cancelamento.</td></tr>
+<tr><td><code>nfe.correction_letter</code> · <code>nfe.correction_letter_rejected</code></td><td><code>nfe()</code> + <code>event()</code></td><td>Carta de correção.</td></tr>
+<tr><td><code>nfe.attention_required</code></td><td><code>nfe()</code> (<code>->attention</code>)</td><td>Situação que exige uma pessoa.</td></tr>
+<tr><td><code>nfe.invalidated</code> · <code>nfe.discarded</code></td><td><code>nfe()</code></td><td>Número inutilizado / nota descartada.</td></tr>
+<tr><td><code>invalidation.approved</code> · <code>invalidation.rejected</code></td><td><code>invalidation()</code></td><td>Inutilização de faixa.</td></tr>
+<tr><td><code>certificate.expiring</code> · <code>certificate.expired</code></td><td><code>certificate()</code></td><td>30/15/7/1 dia antes. Vencido.</td></tr>
+<tr><td><code>sefaz.circuit_opened</code> · <code>sefaz.circuit_closed</code></td><td><code>sefazCircuit()</code></td><td>SEFAZ da UF caiu / voltou.</td></tr>
+<tr><td><code>sefaz.consumption_blocked</code></td><td><code>consumptionBlocked()</code></td><td>656: emitente bloqueado por 1 h.</td></tr>
+<tr><td><code>webhook.test</code></td><td><code>$event->data['message']</code></td><td>Seu <code>webhookEventTest()</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  O <code>nfe()</code> é o mesmo objeto de <code>nfeFind()</code>. Os campos do envelope são
+  <code>id</code>, <code>type</code>, <code>created_at</code> (momento do fato, UTC
+  <code>AAAA-MM-DDThh:mm:ssZ</code>), <code>tp_amb</code> e <code>data</code> (array cru, se preferir).
+</p>
+
+<h2 id="guarantees">At-least-once e sem ordem</h2>
+<ul>
+  <li><strong>Repetidos:</strong> o mesmo aviso pode chegar mais de uma vez (reentrega após timeout, <code>webhookEventRedeliver()</code>). Descarte pelo <code>$event->id</code> (= <code>webhook-id</code>, igual em toda reentrega), como no exemplo.</li>
+  <li><strong>Fora de ordem:</strong> <code>nfe.canceled</code> pode chegar antes de <code>nfe.authorized</code> numa reentrega. Ordene por <code>created_at</code> ou, na dúvida, consulte <code>nfeFind()</code> — o GET é sempre a fonte da verdade.</li>
+  <li><strong>Responda rápido:</strong> o timeout da API é de 10 s e redirecionamentos não são seguidos. Resposta não-2xx dispara reentrega com recuo (~72 h em 16 tentativas). Faça o trabalho pesado em fila.</li>
+</ul>
+</article>

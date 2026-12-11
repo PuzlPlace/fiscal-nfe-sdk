@@ -1,0 +1,3884 @@
+{
+    "issuer_id": [
+        "required",
+        "string",
+        "size:26",
+        "regex:/^[0-9A-HJKMNP-TV-Z]{26}$/"
+    ],
+    "reference": [
+        "required",
+        "string",
+        "max:64",
+        "regex:/^[A-Za-z0-9._:\\/-]{1,64}$/"
+    ],
+    "external_id": [
+        "nullable",
+        "string",
+        "max:64"
+    ],
+    "tp_amb": [
+        "required",
+        {
+            "enum": "App\\Shared\\Enums\\TpAmbEnum",
+            "except": []
+        }
+    ],
+    "mod": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModEnum",
+            "except": []
+        }
+    ],
+    "serie": [
+        "required",
+        "integer",
+        "min:0",
+        "max:969"
+    ],
+    "n_nf": [
+        "nullable",
+        "integer",
+        "min:1",
+        "max:999999999"
+    ],
+    "nat_op": [
+        "nullable",
+        "string",
+        "min:1",
+        "max:60"
+    ],
+    "tp_nf": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfEnum",
+            "except": []
+        }
+    ],
+    "id_dest": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIdDestEnum",
+            "except": []
+        }
+    ],
+    "fin_nfe": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeFinNfeEnum",
+            "except": []
+        }
+    ],
+    "tp_nf_debito": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfDebitoEnum",
+            "except": []
+        }
+    ],
+    "tp_nf_credito": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfCreditoEnum",
+            "except": []
+        }
+    ],
+    "ind_final": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndFinalEnum",
+            "except": []
+        }
+    ],
+    "ind_pres": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndPresEnum",
+            "except": []
+        }
+    ],
+    "tp_imp": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpImpEnum",
+            "except": []
+        }
+    ],
+    "ind_intermed": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIntermedEnum",
+            "except": []
+        }
+    ],
+    "dh_sai_ent": [
+        "nullable",
+        "string",
+        "date_format:Y-m-d\\TH:i:s\\Z"
+    ],
+    "d_prev_entrega": [
+        "nullable",
+        "string",
+        "date_format:Y-m-d"
+    ],
+    "c_mun_fg": [
+        "nullable",
+        "string",
+        "size:7",
+        "regex:/^[0-9]{7}$/"
+    ],
+    "c_mun_fg_ibs": [
+        "nullable",
+        "string",
+        "size:7",
+        "regex:/^[0-9]{7}$/"
+    ],
+    "c_ind_op": [
+        "nullable",
+        "string",
+        "size:6",
+        "regex:/^[0-9]{6}$/"
+    ],
+    "mod_frete": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModFreteEnum",
+            "except": []
+        }
+    ],
+    "vagao": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "balsa": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "v_troco": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_dest": [
+        "required",
+        "array"
+    ],
+    "nfe_dest.customer_id": [
+        "nullable",
+        "integer"
+    ],
+    "nfe_dest.cnpj_cpf": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^([0-9A-Z]{12}[0-9]{2}|[0-9]{11})$/u"
+    ],
+    "nfe_dest.id_estrangeiro": [
+        "nullable",
+        "string",
+        "max:20",
+        "regex:/^(|[!-ÿ]{5,20})$/u"
+    ],
+    "nfe_dest.x_nome": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_dest.ind_iedest": [
+        "required",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIeDestEnum",
+            "except": []
+        }
+    ],
+    "nfe_dest.ie": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^[0-9]{2,14}$/u"
+    ],
+    "nfe_dest.isuf": [
+        "nullable",
+        "string",
+        "max:9",
+        "regex:/^[0-9]{8,9}$/u"
+    ],
+    "nfe_dest.im": [
+        "nullable",
+        "string",
+        "max:15"
+    ],
+    "nfe_dest.email": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_dest.x_lgr": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_dest.nro": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_dest.x_cpl": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_dest.x_bairro": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_dest.c_mun": [
+        "nullable",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^[0-9]{7}$/u"
+    ],
+    "nfe_dest.x_mun": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_dest.uf": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_dest.cep": [
+        "nullable",
+        "string",
+        "min:8",
+        "max:8",
+        "regex:/^[0-9]{8}$/u"
+    ],
+    "nfe_dest.c_pais": [
+        "nullable",
+        "string",
+        "max:4",
+        "regex:/^[0-9]{1,4}$/u"
+    ],
+    "nfe_dest.x_pais": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_dest.fone": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^[0-9]{6,14}$/u"
+    ],
+    "nfe_retirada": [
+        "nullable",
+        "array"
+    ],
+    "nfe_retirada.cnpj_cpf": [
+        "required_with:nfe_retirada",
+        "string",
+        "max:14",
+        "regex:/^([0-9A-Z]{12}[0-9]{2}|[0-9]{11})$/u"
+    ],
+    "nfe_retirada.x_nome": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_retirada.x_lgr": [
+        "required_with:nfe_retirada",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_retirada.nro": [
+        "required_with:nfe_retirada",
+        "string",
+        "max:60"
+    ],
+    "nfe_retirada.x_cpl": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_retirada.x_bairro": [
+        "required_with:nfe_retirada",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_retirada.c_mun": [
+        "required_with:nfe_retirada",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^[0-9]{7}$/u"
+    ],
+    "nfe_retirada.x_mun": [
+        "required_with:nfe_retirada",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_retirada.uf": [
+        "required_with:nfe_retirada",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_retirada.cep": [
+        "nullable",
+        "string",
+        "min:8",
+        "max:8",
+        "regex:/^[0-9]{8}$/u"
+    ],
+    "nfe_retirada.c_pais": [
+        "nullable",
+        "string",
+        "max:4",
+        "regex:/^[0-9]{1,4}$/u"
+    ],
+    "nfe_retirada.x_pais": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_retirada.fone": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^[0-9]{6,14}$/u"
+    ],
+    "nfe_retirada.email": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_retirada.ie": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^([0-9]{2,14}|ISENTO)$/u"
+    ],
+    "nfe_entrega": [
+        "nullable",
+        "array"
+    ],
+    "nfe_entrega.cnpj_cpf": [
+        "required_with:nfe_entrega",
+        "string",
+        "max:14",
+        "regex:/^([0-9A-Z]{12}[0-9]{2}|[0-9]{11})$/u"
+    ],
+    "nfe_entrega.x_nome": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_entrega.x_lgr": [
+        "required_with:nfe_entrega",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_entrega.nro": [
+        "required_with:nfe_entrega",
+        "string",
+        "max:60"
+    ],
+    "nfe_entrega.x_cpl": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_entrega.x_bairro": [
+        "required_with:nfe_entrega",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_entrega.c_mun": [
+        "required_with:nfe_entrega",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^[0-9]{7}$/u"
+    ],
+    "nfe_entrega.x_mun": [
+        "required_with:nfe_entrega",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_entrega.uf": [
+        "required_with:nfe_entrega",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_entrega.cep": [
+        "nullable",
+        "string",
+        "min:8",
+        "max:8",
+        "regex:/^[0-9]{8}$/u"
+    ],
+    "nfe_entrega.c_pais": [
+        "nullable",
+        "string",
+        "max:4",
+        "regex:/^[0-9]{1,4}$/u"
+    ],
+    "nfe_entrega.x_pais": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_entrega.fone": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^[0-9]{6,14}$/u"
+    ],
+    "nfe_entrega.email": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_entrega.ie": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^([0-9]{2,14}|ISENTO)$/u"
+    ],
+    "nfe_g_compra_gov": [
+        "nullable",
+        "array"
+    ],
+    "nfe_g_compra_gov.tp_ente_gov": [
+        "required_with:nfe_g_compra_gov",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpEnteGovEnum",
+            "except": []
+        }
+    ],
+    "nfe_g_compra_gov.p_redutor": [
+        "required_with:nfe_g_compra_gov",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_g_compra_gov.tp_oper_gov": [
+        "required_with:nfe_g_compra_gov",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpOperGovEnum",
+            "except": []
+        }
+    ],
+    "nfe_g_compra_gov.nfe_ref_dfe_ants": [
+        "nullable",
+        "array",
+        "max:99"
+    ],
+    "nfe_g_compra_gov.nfe_ref_dfe_ants.*.ref_dfe_ant": [
+        "required",
+        "string",
+        "min:44",
+        "max:44",
+        "regex:/^[0-9]{6}[0-9A-Z]{12}[0-9]{26}$/u"
+    ],
+    "nfe_issqn_tot": [
+        "nullable",
+        "array"
+    ],
+    "nfe_issqn_tot.d_compet": [
+        "required_with:nfe_issqn_tot",
+        "string",
+        "date_format:Y-m-d"
+    ],
+    "nfe_issqn_tot.c_reg_trib": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCRegTribEnum",
+            "except": []
+        }
+    ],
+    "nfe_ret_trib": [
+        "nullable",
+        "array"
+    ],
+    "nfe_ret_trib.v_ret_pis": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_ret_trib.v_ret_cofins": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_ret_trib.v_ret_csll": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_ret_trib.v_bc_irrf": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_ret_trib.v_irrf": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_ret_trib.v_bc_ret_prev": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_ret_trib.v_ret_prev": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_transporta": [
+        "nullable",
+        "array"
+    ],
+    "nfe_transporta.cnpj_cpf": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^([0-9A-Z]{12}[0-9]{2}|[0-9]{11})$/u"
+    ],
+    "nfe_transporta.x_nome": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_transporta.ie": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^([0-9]{2,14}|ISENTO)$/u"
+    ],
+    "nfe_transporta.x_ender": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_transporta.x_mun": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_transporta.uf": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_ret_transp": [
+        "nullable",
+        "array"
+    ],
+    "nfe_ret_transp.v_serv": [
+        "required_with:nfe_ret_transp",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_ret_transp.v_bc_ret": [
+        "required_with:nfe_ret_transp",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_ret_transp.p_icms_ret": [
+        "required_with:nfe_ret_transp",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_ret_transp.v_icms_ret": [
+        "required_with:nfe_ret_transp",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_ret_transp.cfop": [
+        "required_with:nfe_ret_transp",
+        "string",
+        "min:4",
+        "max:4",
+        "regex:/^[123567][0-9]{3}$/u"
+    ],
+    "nfe_ret_transp.c_mun_fg": [
+        "required_with:nfe_ret_transp",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^[0-9]{7}$/u"
+    ],
+    "nfe_veic_transp": [
+        "nullable",
+        "array"
+    ],
+    "nfe_veic_transp.placa": [
+        "required_with:nfe_veic_transp",
+        "string",
+        "max:7",
+        "regex:/^([A-Z]{2,3}[0-9]{4}|[A-Z]{3,4}[0-9]{3}|[A-Z0-9]{7})$/u"
+    ],
+    "nfe_veic_transp.uf": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_veic_transp.rntc": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "nfe_fat": [
+        "nullable",
+        "array"
+    ],
+    "nfe_fat.n_fat": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_fat.v_orig": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_fat.v_desc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_fat.v_liq": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_inf_intermed": [
+        "nullable",
+        "array"
+    ],
+    "nfe_inf_intermed.cnpj": [
+        "required_with:nfe_inf_intermed",
+        "string",
+        "min:14",
+        "max:14",
+        "regex:/^[0-9A-Z]{12}[0-9]{2}$/u"
+    ],
+    "nfe_inf_intermed.id_cad_int_tran": [
+        "required_with:nfe_inf_intermed",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_inf_adic": [
+        "nullable",
+        "array"
+    ],
+    "nfe_inf_adic.inf_ad_fisco": [
+        "nullable",
+        "string",
+        "max:2000"
+    ],
+    "nfe_inf_adic.inf_cpl": [
+        "nullable",
+        "string",
+        "max:5000"
+    ],
+    "nfe_exporta": [
+        "nullable",
+        "array"
+    ],
+    "nfe_exporta.uf_saida_pais": [
+        "required_with:nfe_exporta",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_exporta.x_loc_exporta": [
+        "required_with:nfe_exporta",
+        "string",
+        "max:60"
+    ],
+    "nfe_exporta.x_loc_despacho": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_compra": [
+        "nullable",
+        "array"
+    ],
+    "nfe_compra.x_n_emp": [
+        "nullable",
+        "string",
+        "max:22"
+    ],
+    "nfe_compra.x_ped": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_compra.x_cont": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_cana": [
+        "nullable",
+        "array"
+    ],
+    "nfe_cana.safra": [
+        "required_with:nfe_cana",
+        "string",
+        "min:4",
+        "max:9"
+    ],
+    "nfe_cana.ref": [
+        "required_with:nfe_cana",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^(0[1-9]|1[0-2])\\/2[0-9]{3}$/u"
+    ],
+    "nfe_cana.q_tot_mes": [
+        "required_with:nfe_cana",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,10})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_cana.q_tot_ant": [
+        "required_with:nfe_cana",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,10})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_cana.q_tot_ger": [
+        "required_with:nfe_cana",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,10})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_cana.v_for": [
+        "required_with:nfe_cana",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_cana.v_tot_ded": [
+        "required_with:nfe_cana",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_cana.v_liq_for": [
+        "required_with:nfe_cana",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_cana.nfe_for_dias": [
+        "nullable",
+        "array",
+        "max:31"
+    ],
+    "nfe_cana.nfe_for_dias.*.dia": [
+        "required",
+        "integer",
+        "min:1",
+        "max:31"
+    ],
+    "nfe_cana.nfe_for_dias.*.qtde": [
+        "required",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,10})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_cana.nfe_deducs": [
+        "nullable",
+        "array",
+        "max:10"
+    ],
+    "nfe_cana.nfe_deducs.*.x_ded": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_cana.nfe_deducs.*.v_ded": [
+        "required",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_agro_guia": [
+        "nullable",
+        "array"
+    ],
+    "nfe_agro_guia.tp_guia": [
+        "required_with:nfe_agro_guia",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpGuiaEnum",
+            "except": []
+        }
+    ],
+    "nfe_agro_guia.uf_guia": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_agro_guia.serie_guia": [
+        "nullable",
+        "string",
+        "max:9"
+    ],
+    "nfe_agro_guia.n_guia": [
+        "required_with:nfe_agro_guia",
+        "string",
+        "max:9",
+        "regex:/^[0-9]{1,9}$/u"
+    ],
+    "nfe_aut_xmls": [
+        "nullable",
+        "array",
+        "max:10"
+    ],
+    "nfe_aut_xmls.*.cnpj_cpf": [
+        "required",
+        "string",
+        "max:14",
+        "regex:/^([0-9A-Z]{12}[0-9]{2}|[0-9]{11})$/u"
+    ],
+    "nfe_nf_refs": [
+        "nullable",
+        "array",
+        "max:999"
+    ],
+    "nfe_nf_refs.*.ref_type": [
+        "required",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeNfRefTypeEnum",
+            "except": []
+        }
+    ],
+    "nfe_nf_refs.*.ref_nfe": [
+        "nullable",
+        "string",
+        "min:44",
+        "max:44",
+        "regex:/^[0-9]{6}[0-9A-Z]{12}[0-9]{26}$/u"
+    ],
+    "nfe_nf_refs.*.ref_nfe_sig": [
+        "nullable",
+        "string",
+        "min:44",
+        "max:44",
+        "regex:/^[0-9]{6}[0-9A-Z]{12}[0-9]{26}$/u"
+    ],
+    "nfe_nf_refs.*.c_uf": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\CUfEnum",
+            "except": []
+        }
+    ],
+    "nfe_nf_refs.*.aamm": [
+        "nullable",
+        "string",
+        "min:4",
+        "max:4",
+        "regex:/^[0-9]{2}(0[1-9]|1[0-2])$/u"
+    ],
+    "nfe_nf_refs.*.cnpj_cpf": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^([0-9A-Z]{12}[0-9]{2}|[0-9]{11})$/u"
+    ],
+    "nfe_nf_refs.*.ie": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^([0-9]{2,14}|ISENTO)$/u"
+    ],
+    "nfe_nf_refs.*.mod": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeNfRefModEnum",
+            "except": []
+        }
+    ],
+    "nfe_nf_refs.*.serie": [
+        "nullable",
+        "integer",
+        "min:0",
+        "max:999"
+    ],
+    "nfe_nf_refs.*.n_nf": [
+        "nullable",
+        "integer",
+        "min:1",
+        "max:999999999"
+    ],
+    "nfe_nf_refs.*.ref_cte": [
+        "nullable",
+        "string",
+        "min:44",
+        "max:44",
+        "regex:/^[0-9]{6}[0-9A-Z]{12}[0-9]{26}$/u"
+    ],
+    "nfe_nf_refs.*.n_ecf": [
+        "nullable",
+        "string",
+        "max:3",
+        "regex:/^[0-9]{1,3}$/u"
+    ],
+    "nfe_nf_refs.*.n_coo": [
+        "nullable",
+        "string",
+        "max:6",
+        "regex:/^[0-9]{1,6}$/u"
+    ],
+    "nfe_g_pag_antecipados": [
+        "nullable",
+        "array",
+        "max:99"
+    ],
+    "nfe_g_pag_antecipados.*.ref_nfe": [
+        "required",
+        "string",
+        "min:44",
+        "max:44",
+        "regex:/^[0-9]{6}[0-9A-Z]{12}[0-9]{26}$/u"
+    ],
+    "nfe_reboques": [
+        "nullable",
+        "array",
+        "max:5"
+    ],
+    "nfe_reboques.*.placa": [
+        "required",
+        "string",
+        "max:7",
+        "regex:/^([A-Z]{2,3}[0-9]{4}|[A-Z]{3,4}[0-9]{3}|[A-Z0-9]{7})$/u"
+    ],
+    "nfe_reboques.*.uf": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_reboques.*.rntc": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "nfe_vols": [
+        "nullable",
+        "array",
+        "max:5000"
+    ],
+    "nfe_vols.*.q_vol": [
+        "nullable",
+        "string",
+        "max:15",
+        "regex:/^[0-9]{1,15}$/u"
+    ],
+    "nfe_vols.*.esp": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_vols.*.marca": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_vols.*.n_vol": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_vols.*.peso_l": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,3})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_vols.*.peso_b": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,3})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_vols.*.nfe_lacres": [
+        "nullable",
+        "array",
+        "max:5000"
+    ],
+    "nfe_vols.*.nfe_lacres.*.n_lacre": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_dups": [
+        "nullable",
+        "array",
+        "max:120"
+    ],
+    "nfe_dups.*.n_dup": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_dups.*.d_venc": [
+        "nullable",
+        "string",
+        "date_format:Y-m-d"
+    ],
+    "nfe_dups.*.v_dup": [
+        "required",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_obs_conts": [
+        "nullable",
+        "array",
+        "max:10"
+    ],
+    "nfe_obs_conts.*.x_campo": [
+        "required",
+        "string",
+        "max:20"
+    ],
+    "nfe_obs_conts.*.x_texto": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_obs_fiscos": [
+        "nullable",
+        "array",
+        "max:10"
+    ],
+    "nfe_obs_fiscos.*.x_campo": [
+        "required",
+        "string",
+        "max:20"
+    ],
+    "nfe_obs_fiscos.*.x_texto": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_proc_refs": [
+        "nullable",
+        "array",
+        "max:100"
+    ],
+    "nfe_proc_refs.*.n_proc": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_proc_refs.*.ind_proc": [
+        "required",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndProcEnum",
+            "except": []
+        }
+    ],
+    "nfe_proc_refs.*.tp_ato": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpAtoEnum",
+            "except": []
+        }
+    ],
+    "nfe_agro_defensivos": [
+        "nullable",
+        "array",
+        "max:20"
+    ],
+    "nfe_agro_defensivos.*.n_receituario": [
+        "required",
+        "string",
+        "max:20"
+    ],
+    "nfe_agro_defensivos.*.cpf_resp_tec": [
+        "required",
+        "string",
+        "min:11",
+        "max:11",
+        "regex:/^[0-9]{11}$/u"
+    ],
+    "nfe_det_pags": [
+        "required",
+        "array",
+        "min:1",
+        "max:100"
+    ],
+    "nfe_det_pags.*.ind_pag": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndPagEnum",
+            "except": []
+        }
+    ],
+    "nfe_det_pags.*.t_pag": [
+        "required",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTPagEnum",
+            "except": []
+        }
+    ],
+    "nfe_det_pags.*.x_pag": [
+        "nullable",
+        "string",
+        "min:2",
+        "max:60"
+    ],
+    "nfe_det_pags.*.v_pag": [
+        "required",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_det_pags.*.d_pag": [
+        "nullable",
+        "string",
+        "date_format:Y-m-d"
+    ],
+    "nfe_det_pags.*.cnpj_pag": [
+        "nullable",
+        "string",
+        "min:14",
+        "max:14",
+        "regex:/^[0-9A-Z]{12}[0-9]{2}$/u"
+    ],
+    "nfe_det_pags.*.uf_pag": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_det_pags.*.tp_integra": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpIntegraEnum",
+            "except": []
+        }
+    ],
+    "nfe_det_pags.*.cnpj": [
+        "nullable",
+        "string",
+        "min:14",
+        "max:14",
+        "regex:/^[0-9A-Z]{12}[0-9]{2}$/u"
+    ],
+    "nfe_det_pags.*.t_band": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTBandEnum",
+            "except": []
+        }
+    ],
+    "nfe_det_pags.*.c_aut": [
+        "nullable",
+        "string",
+        "max:128"
+    ],
+    "nfe_det_pags.*.cnpj_receb": [
+        "nullable",
+        "string",
+        "min:14",
+        "max:14",
+        "regex:/^[0-9A-Z]{12}[0-9]{2}$/u"
+    ],
+    "nfe_det_pags.*.id_term_pag": [
+        "nullable",
+        "string",
+        "max:40"
+    ],
+    "nfe_items": [
+        "required",
+        "array",
+        "min:1",
+        "max:990"
+    ],
+    "nfe_items.*.product_id": [
+        "nullable",
+        "integer"
+    ],
+    "nfe_items.*.c_prod": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_items.*.c_ean": [
+        "required",
+        "string",
+        "max:14",
+        "regex:/^(SEM GTIN|[0-9]{8}|[0-9]{12,14})?$/u"
+    ],
+    "nfe_items.*.c_barra": [
+        "nullable",
+        "string",
+        "min:3",
+        "max:30"
+    ],
+    "nfe_items.*.x_prod": [
+        "required",
+        "string",
+        "max:120"
+    ],
+    "nfe_items.*.ncm": [
+        "required",
+        "string",
+        "min:2",
+        "max:8",
+        "regex:/^([0-9]{2}|[0-9]{8})$/u"
+    ],
+    "nfe_items.*.cest": [
+        "nullable",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^[0-9]{7}$/u"
+    ],
+    "nfe_items.*.ind_escala": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndEscalaEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.cnpj_fab": [
+        "nullable",
+        "string",
+        "min:14",
+        "max:14",
+        "regex:/^[0-9A-Z]{12}[0-9]{2}$/u"
+    ],
+    "nfe_items.*.c_benef": [
+        "nullable",
+        "string",
+        "max:10",
+        "regex:/^([!-~]{8}|[!-~]{10}|SEM CBENEF)$/u"
+    ],
+    "nfe_items.*.tp_cred_pres_ibs_zfm": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpCredPresIbsZfmEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.extipi": [
+        "nullable",
+        "string",
+        "max:3",
+        "regex:/^[0-9]{2,3}$/u"
+    ],
+    "nfe_items.*.cfop": [
+        "required",
+        "string",
+        "min:4",
+        "max:4",
+        "regex:/^[123567][0-9]{3}$/u"
+    ],
+    "nfe_items.*.u_com": [
+        "required",
+        "string",
+        "max:6"
+    ],
+    "nfe_items.*.q_com": [
+        "required",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.v_un_com": [
+        "required",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,10})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.v_prod": [
+        "required",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.c_ean_trib": [
+        "required",
+        "string",
+        "max:14",
+        "regex:/^(SEM GTIN|[0-9]{8}|[0-9]{12,14})?$/u"
+    ],
+    "nfe_items.*.c_barra_trib": [
+        "nullable",
+        "string",
+        "min:3",
+        "max:30"
+    ],
+    "nfe_items.*.u_trib": [
+        "required",
+        "string",
+        "max:6"
+    ],
+    "nfe_items.*.q_trib": [
+        "required",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.v_un_trib": [
+        "required",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,10})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.v_frete": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.v_seg": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.v_desc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.v_outro": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.ind_tot": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndTotEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.ind_bem_movel_usado": [
+        "nullable",
+        "string",
+        "min:1",
+        "max:1"
+    ],
+    "nfe_items.*.x_ped": [
+        "nullable",
+        "string",
+        "max:15"
+    ],
+    "nfe_items.*.n_item_ped": [
+        "nullable",
+        "string",
+        "max:6",
+        "regex:/^[0-9]{1,6}$/u"
+    ],
+    "nfe_items.*.n_fci": [
+        "nullable",
+        "string",
+        "min:36",
+        "max:36",
+        "regex:/^[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}$/u"
+    ],
+    "nfe_items.*.n_recopi": [
+        "nullable",
+        "string",
+        "min:20",
+        "max:20",
+        "regex:/^[0-9]{20}$/u"
+    ],
+    "nfe_items.*.v_tot_trib": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.inf_ad_prod": [
+        "nullable",
+        "string",
+        "max:500"
+    ],
+    "nfe_items.*.obs_cont_x_campo": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "nfe_items.*.obs_cont_x_texto": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_items.*.obs_fisco_x_campo": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "nfe_items.*.obs_fisco_x_texto": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_items.*.v_item": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_veic_prod": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.tp_op": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpOpVeicEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_veic_prod.chassi": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "min:17",
+        "max:17",
+        "regex:/^[A-Z0-9]{17}$/u"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.c_cor": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:4"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.x_cor": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:40"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.pot": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:4"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.cilin": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:4"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.peso_l": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:9"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.peso_b": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:9"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.n_serie": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:9"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.tp_comb": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:2"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.n_motor": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:21"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.cmt": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:9"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.dist": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:4"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.ano_mod": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "min:4",
+        "max:4",
+        "regex:/^[0-9]{4}$/u"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.ano_fab": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "min:4",
+        "max:4",
+        "regex:/^[0-9]{4}$/u"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.tp_pint": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "min:1",
+        "max:1"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.tp_veic": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:2",
+        "regex:/^[0-9]{1,2}$/u"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.esp_veic": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeEspVeicEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_veic_prod.vin": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeVinEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_veic_prod.cond_veic": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCondVeicEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_veic_prod.c_mod": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:6",
+        "regex:/^[0-9]{1,6}$/u"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.c_cor_denatran": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCCorDenatranEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_veic_prod.lota": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        "string",
+        "max:3",
+        "regex:/^[0-9]{1,3}$/u"
+    ],
+    "nfe_items.*.nfe_item_veic_prod.tp_rest": [
+        "required_with:nfe_items.*.nfe_item_veic_prod",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpRestEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_med": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_med.c_prod_anvisa": [
+        "required_with:nfe_items.*.nfe_item_med",
+        "string",
+        "max:13",
+        "regex:/^([0-9]{11}|[0-9]{13}|ISENTO)$/u"
+    ],
+    "nfe_items.*.nfe_item_med.x_motivo_isencao": [
+        "nullable",
+        "string",
+        "max:255"
+    ],
+    "nfe_items.*.nfe_item_med.v_pmc": [
+        "required_with:nfe_items.*.nfe_item_med",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_comb": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_comb.c_prod_anp": [
+        "required_with:nfe_items.*.nfe_item_comb",
+        "string",
+        "min:9",
+        "max:9",
+        "regex:/^[0-9]{9}$/u"
+    ],
+    "nfe_items.*.nfe_item_comb.desc_anp": [
+        "required_with:nfe_items.*.nfe_item_comb",
+        "string",
+        "min:2",
+        "max:95"
+    ],
+    "nfe_items.*.nfe_item_comb.p_glp": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_comb.p_gnn": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_comb.p_gni": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_comb.v_part": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_comb.codif": [
+        "nullable",
+        "string",
+        "max:21",
+        "regex:/^[0-9]{1,21}$/u"
+    ],
+    "nfe_items.*.nfe_item_comb.q_temp": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0.0001"
+    ],
+    "nfe_items.*.nfe_item_comb.uf_cons": [
+        "required_with:nfe_items.*.nfe_item_comb",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_comb.q_bc_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_comb.v_aliq_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_comb.v_cide": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_comb.p_bio": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0.0001",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_encerrante": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_encerrante.n_bico": [
+        "required_with:nfe_items.*.nfe_item_comb.nfe_item_encerrante",
+        "string",
+        "max:3",
+        "regex:/^[0-9]{1,3}$/u"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_encerrante.n_bomba": [
+        "nullable",
+        "string",
+        "max:3",
+        "regex:/^[0-9]{1,3}$/u"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_encerrante.n_tanque": [
+        "required_with:nfe_items.*.nfe_item_comb.nfe_item_encerrante",
+        "string",
+        "max:3",
+        "regex:/^[0-9]{1,3}$/u"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_encerrante.v_enc_ini": [
+        "required_with:nfe_items.*.nfe_item_comb.nfe_item_encerrante",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,3})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_encerrante.v_enc_fin": [
+        "required_with:nfe_items.*.nfe_item_comb.nfe_item_encerrante",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,3})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_orig_combs": [
+        "nullable",
+        "array",
+        "max:30"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_orig_combs.*.ind_import": [
+        "required",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndImportEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_orig_combs.*.c_uf_orig": [
+        "required",
+        "string",
+        "min:2",
+        "max:2"
+    ],
+    "nfe_items.*.nfe_item_comb.nfe_item_orig_combs.*.p_orig": [
+        "required",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0.0001",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_dfe_referenciado": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_dfe_referenciado.chave_acesso": [
+        "required_with:nfe_items.*.nfe_item_dfe_referenciado",
+        "string",
+        "min:44",
+        "max:44",
+        "regex:/^[0-9]{6}[0-9A-Z]{12}[0-9]{26}$/u"
+    ],
+    "nfe_items.*.nfe_item_dfe_referenciado.n_item": [
+        "nullable",
+        "integer",
+        "min:1",
+        "max:990"
+    ],
+    "nfe_items.*.nfe_item_imposto_devol": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_imposto_devol.p_devol": [
+        "required_with:nfe_items.*.nfe_item_imposto_devol",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_imposto_devol.v_ipi_devol": [
+        "required_with:nfe_items.*.nfe_item_imposto_devol",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_icms.orig": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeOrigEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.cst_csosn": [
+        "required_with:nfe_items.*.nfe_item_icms",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstCsosnEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.mod_bc": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModBcEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.p_red_bc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_icms.c_benef_rbc": [
+        "nullable",
+        "string",
+        "max:10",
+        "regex:/^([!-~]{8}|[!-~]{10})$/u"
+    ],
+    "nfe_items.*.nfe_item_icms.v_bc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_icms": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_op": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_bc_fcp": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_fcp": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_fcp": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_fcp_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_icms.v_fcp_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_fcp_efet": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.mod_bc_st": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModBcStEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.p_mva_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_red_bc_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_icms.v_bc_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_icms_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_bc_fcp_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_fcp_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_fcp_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_st_deson": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.mot_des_icms_st": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotDesIcmsEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_deson": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.mot_des_icms": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotDesIcmsEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.ind_deduz_deson": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndDeduzDesonEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.q_bc_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.ad_rem_icms": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.q_bc_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.ad_rem_icms_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_red_ad_rem": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_icms.mot_red_ad_rem": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotRedAdRemEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_mono_op": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_mono_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.q_bc_mono_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.ad_rem_icms_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.q_bc_mono_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.ad_rem_icms_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_mono_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_bc_st_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_st": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_substituto": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_st_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_bc_fcp_st_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_fcp_st_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_fcp_st_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_red_bc_efet": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_icms.v_bc_efet": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_icms_efet": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_efet": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_bc_op": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.uf_st": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_icms.v_bc_st_dest": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_icms_st_dest": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.p_cred_sn": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms.v_cred_icms_sn": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.v_bc_uf_dest": [
+        "required_with:nfe_items.*.nfe_item_icms_uf_dest",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.v_bc_fcp_uf_dest": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.p_fcp_uf_dest": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.p_icms_uf_dest": [
+        "required_with:nfe_items.*.nfe_item_icms_uf_dest",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.p_icms_inter": [
+        "required_with:nfe_items.*.nfe_item_icms_uf_dest",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,2})?$/"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.p_icms_inter_part": [
+        "required_with:nfe_items.*.nfe_item_icms_uf_dest",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.v_fcp_uf_dest": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.v_icms_uf_dest": [
+        "required_with:nfe_items.*.nfe_item_icms_uf_dest",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_icms_uf_dest.v_icms_uf_remet": [
+        "required_with:nfe_items.*.nfe_item_icms_uf_dest",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ipi": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ipi.cnpj_prod": [
+        "nullable",
+        "string",
+        "min:14",
+        "max:14",
+        "regex:/^[0-9A-Z]{12}[0-9]{2}$/u"
+    ],
+    "nfe_items.*.nfe_item_ipi.c_selo": [
+        "nullable",
+        "string",
+        "max:60"
+    ],
+    "nfe_items.*.nfe_item_ipi.q_selo": [
+        "nullable",
+        "string",
+        "max:12",
+        "regex:/^[0-9]{1,12}$/u"
+    ],
+    "nfe_items.*.nfe_item_ipi.c_enq": [
+        "required_with:nfe_items.*.nfe_item_ipi",
+        "string",
+        "min:3",
+        "max:3",
+        "regex:/^[0-9]{3}$/u"
+    ],
+    "nfe_items.*.nfe_item_ipi.cst": [
+        "required_with:nfe_items.*.nfe_item_ipi",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIpiEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_ipi.v_bc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ipi.p_ipi": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ipi.q_unid": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ipi.v_unid": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ipi.v_ipi": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ii": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ii.v_bc": [
+        "required_with:nfe_items.*.nfe_item_ii",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ii.v_desp_adu": [
+        "required_with:nfe_items.*.nfe_item_ii",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ii.v_ii": [
+        "required_with:nfe_items.*.nfe_item_ii",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ii.v_iof": [
+        "required_with:nfe_items.*.nfe_item_ii",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_pis.cst": [
+        "required_with:nfe_items.*.nfe_item_pis",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstPisCofinsEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_pis.v_bc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis.p_pis": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis.q_bc_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis.v_aliq_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis.v_pis": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_cofins.cst": [
+        "required_with:nfe_items.*.nfe_item_cofins",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstPisCofinsEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_cofins.v_bc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins.p_cofins": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins.q_bc_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins.v_aliq_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins.v_cofins": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis_st": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_pis_st.v_bc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis_st.p_pis": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis_st.q_bc_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis_st.v_aliq_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis_st.v_pis": [
+        "required_with:nfe_items.*.nfe_item_pis_st",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_pis_st.ind_soma_pis_st": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndSomaStEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_cofins_st": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_cofins_st.v_bc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins_st.p_cofins": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins_st.q_bc_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,12}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins_st.v_aliq_prod": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins_st.v_cofins": [
+        "required_with:nfe_items.*.nfe_item_cofins_st",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_cofins_st.ind_soma_cofins_st": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndSomaStEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_issqn": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_issqn.v_bc": [
+        "required_with:nfe_items.*.nfe_item_issqn",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_issqn.v_aliq": [
+        "required_with:nfe_items.*.nfe_item_issqn",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_issqn.v_issqn": [
+        "required_with:nfe_items.*.nfe_item_issqn",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_issqn.c_mun_fg": [
+        "required_with:nfe_items.*.nfe_item_issqn",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^[0-9]{7}$/u"
+    ],
+    "nfe_items.*.nfe_item_issqn.c_list_serv": [
+        "required_with:nfe_items.*.nfe_item_issqn",
+        "string",
+        "min:5",
+        "max:5",
+        "regex:/^[0-9]{2}[.][0-9]{2}$/u"
+    ],
+    "nfe_items.*.nfe_item_issqn.v_deducao": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.nfe_item_issqn.v_outro": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.nfe_item_issqn.v_desc_incond": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.nfe_item_issqn.v_desc_cond": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.nfe_item_issqn.v_iss_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.nfe_item_issqn.ind_iss": [
+        "required_with:nfe_items.*.nfe_item_issqn",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIssEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_issqn.c_servico": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "nfe_items.*.nfe_item_issqn.c_mun": [
+        "nullable",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^[0-9]{7}$/u"
+    ],
+    "nfe_items.*.nfe_item_issqn.c_pais": [
+        "nullable",
+        "string",
+        "max:4",
+        "regex:/^[0-9]{1,4}$/u"
+    ],
+    "nfe_items.*.nfe_item_issqn.n_processo": [
+        "nullable",
+        "string",
+        "max:30"
+    ],
+    "nfe_items.*.nfe_item_issqn.ind_incentivo": [
+        "required_with:nfe_items.*.nfe_item_issqn",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIncentivoEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_is": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_is.cst_is": [
+        "required_with:nfe_items.*.nfe_item_is",
+        "string",
+        "min:3",
+        "max:3",
+        "regex:/^[0-9]{3}$/u"
+    ],
+    "nfe_items.*.nfe_item_is.c_class_trib_is": [
+        "required_with:nfe_items.*.nfe_item_is",
+        "string",
+        "min:6",
+        "max:6",
+        "regex:/^[0-9]{6}$/u"
+    ],
+    "nfe_items.*.nfe_item_is.v_bc_is": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_is.p_is": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_is.ad_rem_is": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_is.u_trib": [
+        "nullable",
+        "string",
+        "max:6"
+    ],
+    "nfe_items.*.nfe_item_is.q_trib": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_is.v_is": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.cst": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIbsCbsEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.c_class_trib": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs",
+        "string",
+        "min:6",
+        "max:6",
+        "regex:/^[0-9]{6}$/u"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.ind_doacao": [
+        "nullable",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndDoacaoEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.v_bc": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_uf_p_ibs_uf": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_uf_p_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_uf_v_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_uf_p_dev_trib": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_uf_v_dev_trib": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_uf_p_red_aliq": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_uf_p_aliq_efet": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_uf_v_ibs_uf": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_mun_p_ibs_mun": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_mun_p_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_mun_v_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_mun_p_dev_trib": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_mun_v_dev_trib": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_mun_p_red_aliq": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_mun_p_aliq_efet": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_ibs_mun_v_ibs_mun": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.v_ibs": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_cbs_p_cbs": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_cbs_p_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_cbs_v_dif": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_cbs_p_dev_trib": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_cbs_v_dev_trib": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_cbs_p_red_aliq": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_cbs_p_aliq_efet": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.g_cbs_v_cbs": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular.cst_reg": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIbsCbsEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular.c_class_trib_reg": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular",
+        "string",
+        "min:6",
+        "max:6",
+        "regex:/^[0-9]{6}$/u"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular.p_aliq_efet_reg_ibs_uf": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular.v_trib_reg_ibs_uf": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular.p_aliq_efet_reg_ibs_mun": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular.v_trib_reg_ibs_mun": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular.p_aliq_efet_reg_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular.v_trib_reg_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_regular",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov.p_aliq_ibs_uf": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov.v_trib_ibs_uf": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov.p_aliq_ibs_mun": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov.v_trib_ibs_mun": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov.p_aliq_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov.v_trib_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_trib_compra_gov",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_alczfm_cbs": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_alczfm_cbs.tp_alczfm_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_alczfm_cbs",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpAlczfmCbsEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_alczfm_cbs.n_proc_suframa": [
+        "nullable",
+        "string",
+        "min:8",
+        "max:12"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_alczfm_cbs.p_aliq_efet_reg_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_alczfm_cbs",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_alczfm_cbs.v_trib_reg_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_alczfm_cbs",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_q_bc_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_ad_rem_ibs": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_v_ibs_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_q_bc_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_ad_rem_ibs_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_v_ibs_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_v_ibs_mono_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_q_bc_bio_comb": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_rem_v_ibs_diferenca": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_v_bc_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_p_aliq_mono_uf": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_v_ibs_mono_uf": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_p_aliq_mono_mun": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_v_ibs_mono_mun": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_v_ibs_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_v_bc_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_p_aliq_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_v_ibs_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_v_ibs_mono_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_q_bc_bio_comb": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_ibs_mono_ad_valorem_v_ibs_diferenca": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_q_bc_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_ad_rem_cbs": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_v_cbs_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_q_bc_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_ad_rem_cbs_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_v_cbs_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_v_cbs_mono_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_q_bc_bio_comb": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_rem_v_cbs_diferenca": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_v_bc_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_p_aliq_mono_cbs": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_v_cbs_mono": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_v_bc_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_p_aliq_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_v_cbs_mono_reten": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_v_cbs_mono_ret": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_q_bc_bio_comb": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.g_cbs_mono_ad_valorem_v_cbs_diferenca": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.v_tot_ibs_mono_item": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono.v_tot_cbs_mono_item": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_ibs_cbs_mono",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_transf_cred": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_transf_cred.v_ibs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_transf_cred",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_transf_cred.v_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_transf_cred",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_ajuste_compet": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_ajuste_compet.compet_apur": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_ajuste_compet",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^20[2-9][0-9]-(0[1-9]|1[0-2])$/u"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_ajuste_compet.v_ibs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_ajuste_compet",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_ajuste_compet.v_cbs": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_ajuste_compet",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_estorno_cred": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_estorno_cred.v_ibs_est_cred": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_estorno_cred",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_estorno_cred.v_cbs_est_cred": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_estorno_cred",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper.v_bc_cred_pres": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper.c_cred_pres": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCCredPresEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper.ibs_p_cred_pres": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper.ibs_v_cred_pres": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper.ibs_v_cred_pres_cond_sus": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper.cbs_p_cred_pres": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper.cbs_v_cred_pres": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_oper.cbs_v_cred_pres_cond_sus": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_ibs_zfm": [
+        "nullable",
+        "array"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_ibs_zfm.compet_apur": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_ibs_zfm",
+        "string",
+        "min:7",
+        "max:7",
+        "regex:/^20[2-9][0-9]-(0[1-9]|1[0-2])$/u"
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_ibs_zfm.tp_cred_pres_ibs_zfm": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_ibs_zfm",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpCredPresIbsZfmEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_ibs_zfm.v_cred_pres_ibs_zfm": [
+        "required_with:nfe_items.*.nfe_item_ibs_cbs.nfe_item_g_cred_pres_ibs_zfm",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_nves": [
+        "nullable",
+        "array",
+        "max:8"
+    ],
+    "nfe_items.*.nfe_item_nves.*.nve": [
+        "required",
+        "string",
+        "min:6",
+        "max:6",
+        "regex:/^[A-Z]{2}[0-9]{4}$/u"
+    ],
+    "nfe_items.*.nfe_item_g_creds": [
+        "nullable",
+        "array",
+        "max:4"
+    ],
+    "nfe_items.*.nfe_item_g_creds.*.c_cred_presumido": [
+        "required",
+        "string",
+        "max:10",
+        "regex:/^([!-~]{8}|[!-~]{10})$/u"
+    ],
+    "nfe_items.*.nfe_item_g_creds.*.p_cred_presumido": [
+        "required",
+        "string",
+        "regex:/^\\d{1,3}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_g_creds.*.v_cred_presumido": [
+        "required",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_dis": [
+        "nullable",
+        "array",
+        "max:100"
+    ],
+    "nfe_items.*.nfe_item_dis.*.n_di": [
+        "required",
+        "string",
+        "max:15"
+    ],
+    "nfe_items.*.nfe_item_dis.*.d_di": [
+        "required",
+        "string",
+        "date_format:Y-m-d"
+    ],
+    "nfe_items.*.nfe_item_dis.*.x_loc_desemb": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_items.*.nfe_item_dis.*.uf_desemb": [
+        "required",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_dis.*.d_desemb": [
+        "required",
+        "string",
+        "date_format:Y-m-d"
+    ],
+    "nfe_items.*.nfe_item_dis.*.tp_via_transp": [
+        "required",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpViaTranspEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_dis.*.v_afrmm": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_dis.*.tp_intermedio": [
+        "required",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpIntermedioEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_dis.*.cnpj_cpf": [
+        "nullable",
+        "string",
+        "max:14",
+        "regex:/^([0-9A-Z]{12}[0-9]{2}|[0-9]{11})$/u"
+    ],
+    "nfe_items.*.nfe_item_dis.*.uf_terceiro": [
+        "nullable",
+        {
+            "enum": "App\\Shared\\Enums\\UfEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_dis.*.c_exportador": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_items.*.nfe_item_dis.*.nfe_item_adis": [
+        "nullable",
+        "array",
+        "max:999"
+    ],
+    "nfe_items.*.nfe_item_dis.*.nfe_item_adis.*.n_adicao": [
+        "nullable",
+        "integer",
+        "min:1",
+        "max:999"
+    ],
+    "nfe_items.*.nfe_item_dis.*.nfe_item_adis.*.n_seq_adic": [
+        "required",
+        "integer",
+        "min:1",
+        "max:99999"
+    ],
+    "nfe_items.*.nfe_item_dis.*.nfe_item_adis.*.c_fabricante": [
+        "required",
+        "string",
+        "max:60"
+    ],
+    "nfe_items.*.nfe_item_dis.*.nfe_item_adis.*.v_desc_di": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,13}(\\.\\d{1,2})?$/",
+        "numeric",
+        "min:0.01"
+    ],
+    "nfe_items.*.nfe_item_dis.*.nfe_item_adis.*.n_draw": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "nfe_items.*.nfe_item_det_exports": [
+        "nullable",
+        "array",
+        "max:500"
+    ],
+    "nfe_items.*.nfe_item_det_exports.*.n_draw": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "nfe_items.*.nfe_item_det_exports.*.n_re": [
+        "nullable",
+        "string",
+        "max:12",
+        "regex:/^[0-9]{0,12}$/u"
+    ],
+    "nfe_items.*.nfe_item_det_exports.*.ch_nfe": [
+        "nullable",
+        "string",
+        "min:44",
+        "max:44",
+        "regex:/^[0-9]{6}[0-9A-Z]{12}[0-9]{26}$/u"
+    ],
+    "nfe_items.*.nfe_item_det_exports.*.q_export": [
+        "nullable",
+        "string",
+        "regex:/^\\d{1,11}(\\.\\d{1,4})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_rastros": [
+        "nullable",
+        "array",
+        "max:500"
+    ],
+    "nfe_items.*.nfe_item_rastros.*.n_lote": [
+        "required",
+        "string",
+        "max:20"
+    ],
+    "nfe_items.*.nfe_item_rastros.*.q_lote": [
+        "required",
+        "string",
+        "regex:/^\\d{1,8}(\\.\\d{1,3})?$/",
+        "numeric",
+        "min:0"
+    ],
+    "nfe_items.*.nfe_item_rastros.*.d_fab": [
+        "required",
+        "string",
+        "date_format:Y-m-d"
+    ],
+    "nfe_items.*.nfe_item_rastros.*.d_val": [
+        "required",
+        "string",
+        "date_format:Y-m-d"
+    ],
+    "nfe_items.*.nfe_item_rastros.*.c_agreg": [
+        "nullable",
+        "string",
+        "max:20"
+    ],
+    "nfe_items.*.nfe_item_armas": [
+        "nullable",
+        "array",
+        "max:500"
+    ],
+    "nfe_items.*.nfe_item_armas.*.tp_arma": [
+        "required",
+        {
+            "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpArmaEnum",
+            "except": []
+        }
+    ],
+    "nfe_items.*.nfe_item_armas.*.n_serie": [
+        "required",
+        "string",
+        "max:15"
+    ],
+    "nfe_items.*.nfe_item_armas.*.n_cano": [
+        "required",
+        "string",
+        "max:15"
+    ],
+    "nfe_items.*.nfe_item_armas.*.descr": [
+        "required",
+        "string",
+        "max:256"
+    ]
+}

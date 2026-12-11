@@ -1,0 +1,260 @@
+<article>
+<h1>Enums</h1>
+<p class="subtitle">Todos os enums do SDK são espelhos dos da API, gerados do código dela, com o mesmo nome de case e o mesmo valor. Cada um tem <code>label()</code> com o rótulo em português. Abaixo, os de uso direto. Os campos fiscais da nota (CST, CFOP-relacionados, indicadores) estão na <a href="#enums/fiscal-enums">última seção</a>.</p>
+<h2 id="states">Estados e eventos</h2>
+<h3 id="nfe-status">FiscalNfeSdkNfeStatusEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>PENDING</code></td><td><code>PENDING</code></td><td>Pendente (numerada, aguardando o job de emissao)</td></tr>
+<tr><td><code>SIGNED</code></td><td><code>SIGNED</code></td><td>XML assinado</td></tr>
+<tr><td><code>SENT</code></td><td><code>SENT</code></td><td>Transmitida a SEFAZ</td></tr>
+<tr><td><code>IN_QUERY</code></td><td><code>IN_QUERY</code></td><td>Em consulta (sem retorno conclusivo da SEFAZ)</td></tr>
+<tr><td><code>AUTHORIZED</code></td><td><code>AUTHORIZED</code></td><td>Autorizada</td></tr>
+<tr><td><code>REJECTED</code></td><td><code>REJECTED</code></td><td>Rejeitada</td></tr>
+<tr><td><code>DENIED</code></td><td><code>DENIED</code></td><td>Denegada</td></tr>
+<tr><td><code>CANCELED</code></td><td><code>CANCELED</code></td><td>Cancelada</td></tr>
+<tr><td><code>CONTINGENCY</code></td><td><code>CONTINGENCY</code></td><td>Emitida em contingencia (EPEC registrado ou FS-DA impresso), aguardando transmissao</td></tr>
+<tr><td><code>CONTINGENCY_REJECTED</code></td><td><code>CONTINGENCY_REJECTED</code></td><td>Contingencia rejeitada na transmissao posterior</td></tr>
+<tr><td><code>INVALIDATED</code></td><td><code>INVALIDATED</code></td><td>Inutilizada</td></tr>
+<tr><td><code>DISCARDED</code></td><td><code>DISCARDED</code></td><td>Descartada (rejeitada abandonada, o numero vai para inutilizacao)</td></tr>
+</tbody></table></div>
+<h3 id="nfe-event-type">FiscalNfeSdkNfeEventTypeEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>CORRECTION_LETTER</code></td><td><code>110110</code></td><td>Carta de Correcao (CC-e)</td></tr>
+<tr><td><code>CANCELLATION</code></td><td><code>110111</code></td><td>Cancelamento</td></tr>
+<tr><td><code>EPEC</code></td><td><code>110140</code></td><td>EPEC (Evento Previo de Emissao em Contingencia)</td></tr>
+</tbody></table></div>
+<h3 id="nfe-event-status">FiscalNfeSdkNfeEventStatusEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>PENDING</code></td><td><code>PENDING</code></td><td>Pendente (aguardando o job de registro)</td></tr>
+<tr><td><code>SENT</code></td><td><code>SENT</code></td><td>Transmitido a SEFAZ</td></tr>
+<tr><td><code>REGISTERED</code></td><td><code>REGISTERED</code></td><td>Registrado (cStat 135/136/155)</td></tr>
+<tr><td><code>REJECTED</code></td><td><code>REJECTED</code></td><td>Rejeitado</td></tr>
+</tbody></table></div>
+<h3 id="nfe-attention-reason">FiscalNfeSdkNfeAttentionReasonEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>RECOVERY_EXHAUSTED</code></td><td><code>RECOVERY_EXHAUSTED</code></td><td>Recuperacao esgotada: a nota segue sem desfecho apos o teto de consultas</td></tr>
+<tr><td><code>DIGEST_MISMATCH</code></td><td><code>DIGEST_MISMATCH</code></td><td>Protocolo da SEFAZ nao casa com nenhum XML assinado do diario</td></tr>
+<tr><td><code>DUPLICATE_KEY_OWN_DIVERGENT</code></td><td><code>DUPLICATE_KEY_OWN_DIVERGENT</code></td><td>Duplicidade (539) com nota propria autorizada cujo conteudo diverge do pedido atual</td></tr>
+<tr><td><code>NUMBER_IN_USE</code></td><td><code>NUMBER_IN_USE</code></td><td>Numero ja usado fora desta API (nota renumerada)</td></tr>
+<tr><td><code>CONTINGENCY_OVERDUE</code></td><td><code>CONTINGENCY_OVERDUE</code></td><td>Contingencia (EPEC/FS-DA) perto ou alem do prazo de transmissao</td></tr>
+<tr><td><code>ORPHAN_UNRESOLVED</code></td><td><code>ORPHAN_UNRESOLVED</code></td><td>Nota orfa de contingencia sem conciliacao automatica</td></tr>
+<tr><td><code>CANCELLATION_UNRESOLVED</code></td><td><code>CANCELLATION_UNRESOLVED</code></td><td>Cancelamento sem desfecho apos o teto de tentativas</td></tr>
+<tr><td><code>CANCELLATION_BLOCKED</code></td><td><code>CANCELLATION_BLOCKED</code></td><td>Cancelamento bloqueado por terceiro (destinatario, CT-e/MDF-e vinculado...)</td></tr>
+<tr><td><code>EPEC_BLOCKED</code></td><td><code>EPEC_BLOCKED</code></td><td>EPEC bloqueado por pendencias de conciliacao (142) que nao sao desta API</td></tr>
+<tr><td><code>SYNC_NOT_OFFERED</code></td><td><code>SYNC_NOT_OFFERED</code></td><td>UF nao oferece autorizacao sincrona (776)</td></tr>
+<tr><td><code>CERTIFICATE_INVALID</code></td><td><code>CERTIFICATE_INVALID</code></td><td>Certificado do emitente vencido, ilegivel ou invalido</td></tr>
+<tr><td><code>EPEC_DIVERGENT</code></td><td><code>EPEC_DIVERGENT</code></td><td>Reenvio corrigido de nota EPEC diverge do EPEC registrado (a transmissao sera rejeitada com 467)</td></tr>
+<tr><td><code>CONTINGENCY_NOT_TRANSMITTABLE</code></td><td><code>CONTINGENCY_NOT_TRANSMITTABLE</code></td><td>Nota em contingencia que a API nao consegue transmitir (sem o XML exato do DANFE, recusada na validacao local ou 468 persistente com o EPEC registrado)</td></tr>
+</tbody></table></div>
+<h3 id="nfe-tp-emis">FiscalNfeSdkNfeTpEmisEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>NORMAL</code></td><td><code>1</code></td><td>Emissão normal</td></tr>
+<tr><td><code>EPEC</code></td><td><code>4</code></td><td>Contingência EPEC</td></tr>
+<tr><td><code>FS_DA</code></td><td><code>5</code></td><td>Contingência FS-DA</td></tr>
+<tr><td><code>SVC_AN</code></td><td><code>6</code></td><td>Contingência SVC-AN</td></tr>
+<tr><td><code>SVC_RS</code></td><td><code>7</code></td><td>Contingência SVC-RS</td></tr>
+</tbody></table></div>
+<h3 id="invalidation-status">FiscalNfeSdkInvalidationStatusEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>PENDING</code></td><td><code>PENDING</code></td><td>Pendente</td></tr>
+<tr><td><code>SENT</code></td><td><code>SENT</code></td><td>Transmitida</td></tr>
+<tr><td><code>APPROVED</code></td><td><code>APPROVED</code></td><td>Homologada</td></tr>
+<tr><td><code>REJECTED</code></td><td><code>REJECTED</code></td><td>Rejeitada</td></tr>
+</tbody></table></div>
+<h3 id="invalidation-origin">FiscalNfeSdkInvalidationOriginEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>API</code></td><td><code>API</code></td><td>Pedida pelo integrador via API</td></tr>
+<tr><td><code>AUTO_GAP</code></td><td><code>AUTO_GAP</code></td><td>Automatica: buraco na numeracao</td></tr>
+<tr><td><code>AUTO_REJECTED</code></td><td><code>AUTO_REJECTED</code></td><td>Automatica: nota rejeitada abandonada</td></tr>
+<tr><td><code>AUTO_ORPHAN</code></td><td><code>AUTO_ORPHAN</code></td><td>Automatica: nota orfa que nao consta na SEFAZ</td></tr>
+</tbody></table></div>
+<h2 id="sefaz-webhooks">Webhooks, SEFAZ e contingência</h2>
+<h3 id="webhook-event-type">FiscalNfeSdkWebhookEventTypeEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>NFE_AUTHORIZED</code></td><td><code>nfe.authorized</code></td><td>NF-e autorizada</td></tr>
+<tr><td><code>NFE_REJECTED</code></td><td><code>nfe.rejected</code></td><td>NF-e rejeitada</td></tr>
+<tr><td><code>NFE_DENIED</code></td><td><code>nfe.denied</code></td><td>NF-e denegada</td></tr>
+<tr><td><code>NFE_CONTINGENCY</code></td><td><code>nfe.contingency</code></td><td>NF-e emitida em contingencia (EPEC registrado ou FS-DA impresso), aguardando transmissao</td></tr>
+<tr><td><code>NFE_CONTINGENCY_REJECTED</code></td><td><code>nfe.contingency_rejected</code></td><td>NF-e em contingencia rejeitada na transmissao posterior</td></tr>
+<tr><td><code>NFE_EPEC_REGISTERED</code></td><td><code>nfe.epec_registered</code></td><td>Evento EPEC (110140) registrado no Ambiente Nacional</td></tr>
+<tr><td><code>NFE_CANCELED</code></td><td><code>nfe.canceled</code></td><td>NF-e cancelada</td></tr>
+<tr><td><code>NFE_CANCELLATION_REJECTED</code></td><td><code>nfe.cancellation_rejected</code></td><td>Cancelamento da NF-e rejeitado</td></tr>
+<tr><td><code>NFE_CORRECTION_LETTER</code></td><td><code>nfe.correction_letter</code></td><td>Carta de correcao (CC-e 110110) registrada</td></tr>
+<tr><td><code>NFE_CORRECTION_LETTER_REJECTED</code></td><td><code>nfe.correction_letter_rejected</code></td><td>Carta de correcao (CC-e 110110) rejeitada</td></tr>
+<tr><td><code>NFE_ATTENTION_REQUIRED</code></td><td><code>nfe.attention_required</code></td><td>NF-e sem desfecho automatico (recuperacao esgotada, contingencia vencida, orfa sem conciliacao — `reason` `ORPHAN_UNRESOLVED`...): exige acao</td></tr>
+<tr><td><code>NFE_INVALIDATED</code></td><td><code>nfe.invalidated</code></td><td>Numero da NF-e inutilizado</td></tr>
+<tr><td><code>NFE_DISCARDED</code></td><td><code>nfe.discarded</code></td><td>NF-e rejeitada descartada pelo integrador (o numero vai para inutilizacao)</td></tr>
+<tr><td><code>INVALIDATION_APPROVED</code></td><td><code>invalidation.approved</code></td><td>Inutilizacao homologada</td></tr>
+<tr><td><code>INVALIDATION_REJECTED</code></td><td><code>invalidation.rejected</code></td><td>Inutilizacao rejeitada</td></tr>
+<tr><td><code>CERTIFICATE_EXPIRING</code></td><td><code>certificate.expiring</code></td><td>Certificado digital perto do vencimento</td></tr>
+<tr><td><code>CERTIFICATE_EXPIRED</code></td><td><code>certificate.expired</code></td><td>Certificado digital vencido</td></tr>
+<tr><td><code>SEFAZ_CIRCUIT_OPENED</code></td><td><code>sefaz.circuit_opened</code></td><td>Disjuntor da SEFAZ aberto</td></tr>
+<tr><td><code>SEFAZ_CIRCUIT_CLOSED</code></td><td><code>sefaz.circuit_closed</code></td><td>Disjuntor da SEFAZ fechado</td></tr>
+<tr><td><code>SEFAZ_CONSUMPTION_BLOCKED</code></td><td><code>sefaz.consumption_blocked</code></td><td>Emitente bloqueado pela SEFAZ por consumo indevido (656): chamadas suspensas por 1 h</td></tr>
+<tr><td><code>WEBHOOK_TEST</code></td><td><code>webhook.test</code></td><td>Evento de teste (<code>webhookEventTest()</code>). Nunca entra no outbox</td></tr>
+</tbody></table></div>
+<h3 id="webhook-delivery-status">FiscalNfeSdkWebhookDeliveryStatusEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>PENDING</code></td><td><code>PENDING</code></td><td>Agendada</td></tr>
+<tr><td><code>SUCCEEDED</code></td><td><code>SUCCEEDED</code></td><td>Entregue (resposta 2xx)</td></tr>
+<tr><td><code>FAILED</code></td><td><code>FAILED</code></td><td>Falhou, havera nova tentativa</td></tr>
+<tr><td><code>EXHAUSTED</code></td><td><code>EXHAUSTED</code></td><td>Tentativas esgotadas</td></tr>
+</tbody></table></div>
+<h3 id="sefaz-authorizer">FiscalNfeSdkSefazAuthorizerEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>ORIGIN</code></td><td><code>ORIGIN</code></td><td>SEFAZ autorizadora de origem da UF</td></tr>
+<tr><td><code>SVC_AN</code></td><td><code>SVC_AN</code></td><td>SEFAZ Virtual de Contingencia do Ambiente Nacional (tpEmis 6)</td></tr>
+<tr><td><code>SVC_RS</code></td><td><code>SVC_RS</code></td><td>SEFAZ Virtual de Contingencia do RS (tpEmis 7)</td></tr>
+</tbody></table></div>
+<h3 id="sefaz-circuit-status">FiscalNfeSdkSefazCircuitStatusEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>CLOSED</code></td><td><code>CLOSED</code></td><td>Fechado: SEFAZ disponivel, emissao normal</td></tr>
+<tr><td><code>OPEN</code></td><td><code>OPEN</code></td><td>Aberto: autorizador indisponivel (origem → contingencia SVC. SVC → nao usar)</td></tr>
+</tbody></table></div>
+<h3 id="contingency-mode">FiscalNfeSdkContingencyModeEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>SVC</code></td><td><code>SVC</code></td><td>SEFAZ Virtual de Contingencia da UF (tpEmis 6 SVC-AN ou 7 SVC-RS): autoriza de verdade</td></tr>
+<tr><td><code>EPEC</code></td><td><code>EPEC</code></td><td>Evento Previo de Emissao em Contingencia no Ambiente Nacional (tpEmis 4)</td></tr>
+<tr><td><code>FS_DA</code></td><td><code>FS_DA</code></td><td>Formulario de seguranca para impressao do DANFE (tpEmis 5)</td></tr>
+</tbody></table></div>
+<h3 id="contingency-origin">FiscalNfeSdkContingencyOriginEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>MANUAL</code></td><td><code>MANUAL</code></td><td>Forcada pelo integrador</td></tr>
+</tbody></table></div>
+<h2 id="issuer">Emitente</h2>
+<h3 id="issuer-crt">FiscalNfeSdkIssuerCrtEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>SIMPLES_NACIONAL</code></td><td><code>1</code></td><td>Simples Nacional</td></tr>
+<tr><td><code>SIMPLES_EXCESS_SUBLIMIT</code></td><td><code>2</code></td><td>Simples Nacional, excesso de sublimite de receita bruta</td></tr>
+<tr><td><code>NORMAL_REGIME</code></td><td><code>3</code></td><td>Regime normal</td></tr>
+<tr><td><code>MEI</code></td><td><code>4</code></td><td>Simples Nacional - Microempreendedor Individual (MEI)</td></tr>
+</tbody></table></div>
+<h3 id="issuer-series-numbering-mode">FiscalNfeSdkIssuerSeriesNumberingModeEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>AUTO</code></td><td><code>AUTO</code></td><td>A API reserva o proximo numero. O payload da emissao nao traz `n_nf`</td></tr>
+<tr><td><code>MANUAL</code></td><td><code>MANUAL</code></td><td>O integrador informa `n_nf` em toda emissao. A API so confere que o numero esta livre</td></tr>
+</tbody></table></div>
+<h3 id="issuer-certificate-status">FiscalNfeSdkIssuerCertificateStatusEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>ACTIVE</code></td><td><code>ACTIVE</code></td><td>Em uso para assinar e transmitir</td></tr>
+<tr><td><code>REPLACED</code></td><td><code>REPLACED</code></td><td>Substituido por um certificado mais novo</td></tr>
+</tbody></table></div>
+<h3 id="issuer-certificate-type">FiscalNfeSdkIssuerCertificateTypeEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>A1</code></td><td><code>A1</code></td><td>A1: arquivo PFX, guardado cifrado pela API</td></tr>
+</tbody></table></div>
+<h2 id="common">Gerais</h2>
+<h3 id="tp-amb">FiscalNfeSdkTpAmbEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>PRODUCTION</code></td><td><code>1</code></td><td>Producao</td></tr>
+<tr><td><code>HOMOLOGATION</code></td><td><code>2</code></td><td>Homologacao</td></tr>
+</tbody></table></div>
+<h3 id="uf">FiscalNfeSdkUfEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>AC</code></td><td><code>AC</code></td><td>Acre</td></tr>
+<tr><td><code>AL</code></td><td><code>AL</code></td><td>Alagoas</td></tr>
+<tr><td><code>AM</code></td><td><code>AM</code></td><td>Amazonas</td></tr>
+<tr><td><code>AP</code></td><td><code>AP</code></td><td>Amapá</td></tr>
+<tr><td><code>BA</code></td><td><code>BA</code></td><td>Bahia</td></tr>
+<tr><td><code>CE</code></td><td><code>CE</code></td><td>Ceará</td></tr>
+<tr><td><code>DF</code></td><td><code>DF</code></td><td>Distrito Federal</td></tr>
+<tr><td><code>ES</code></td><td><code>ES</code></td><td>Espírito Santo</td></tr>
+<tr><td><code>GO</code></td><td><code>GO</code></td><td>Goiás</td></tr>
+<tr><td><code>MA</code></td><td><code>MA</code></td><td>Maranhão</td></tr>
+<tr><td><code>MG</code></td><td><code>MG</code></td><td>Minas Gerais</td></tr>
+<tr><td><code>MS</code></td><td><code>MS</code></td><td>Mato Grosso do Sul</td></tr>
+<tr><td><code>MT</code></td><td><code>MT</code></td><td>Mato Grosso</td></tr>
+<tr><td><code>PA</code></td><td><code>PA</code></td><td>Pará</td></tr>
+<tr><td><code>PB</code></td><td><code>PB</code></td><td>Paraíba</td></tr>
+<tr><td><code>PE</code></td><td><code>PE</code></td><td>Pernambuco</td></tr>
+<tr><td><code>PI</code></td><td><code>PI</code></td><td>Piauí</td></tr>
+<tr><td><code>PR</code></td><td><code>PR</code></td><td>Paraná</td></tr>
+<tr><td><code>RJ</code></td><td><code>RJ</code></td><td>Rio de Janeiro</td></tr>
+<tr><td><code>RN</code></td><td><code>RN</code></td><td>Rio Grande do Norte</td></tr>
+<tr><td><code>RO</code></td><td><code>RO</code></td><td>Rondônia</td></tr>
+<tr><td><code>RR</code></td><td><code>RR</code></td><td>Roraima</td></tr>
+<tr><td><code>RS</code></td><td><code>RS</code></td><td>Rio Grande do Sul</td></tr>
+<tr><td><code>SC</code></td><td><code>SC</code></td><td>Santa Catarina</td></tr>
+<tr><td><code>SE</code></td><td><code>SE</code></td><td>Sergipe</td></tr>
+<tr><td><code>SP</code></td><td><code>SP</code></td><td>São Paulo</td></tr>
+<tr><td><code>TO</code></td><td><code>TO</code></td><td>Tocantins</td></tr>
+<tr><td><code>EX</code></td><td><code>EX</code></td><td>Exterior</td></tr>
+</tbody></table></div>
+<h3 id="paginate-type">FiscalNfeSdkPaginateTypeEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>CURSOR</code></td><td><code>0</code></td><td>Paginacao por cursor</td></tr>
+<tr><td><code>SIMPLE</code></td><td><code>1</code></td><td>Paginacao simples (sem total)</td></tr>
+<tr><td><code>NORMAL</code></td><td><code>2</code></td><td>Paginacao completa (com total)</td></tr>
+<tr><td><code>NONE</code></td><td><code>9</code></td><td>Sem paginacao</td></tr>
+</tbody></table></div>
+<h3 id="nfe-danfe-layout">FiscalNfeSdkNfeDanfeLayoutEnum</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Valor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>PORTRAIT</code></td><td><code>portrait</code></td><td>DANFE A4 retrato (`tpImp = 1`)</td></tr>
+<tr><td><code>LANDSCAPE</code></td><td><code>landscape</code></td><td>DANFE A4 paisagem (`tpImp = 2`)</td></tr>
+<tr><td><code>SIMPLIFIED</code></td><td><code>simplified</code></td><td>DANFE simplificado (`tpImp = 3`). Aceita cStat 100/150/120 (D-13) e nao admite tpEmis 4/5</td></tr>
+<tr><td><code>LABEL</code></td><td><code>label</code></td><td>DANFE etiqueta</td></tr>
+</tbody></table></div>
+<h2 id="fiscal-enums">Enums fiscais da nota</h2>
+<p>Campos de domínio do leiaute da NF-e. O nome do enum é o da tag em PascalCase (<code>tPag</code> → <code>FiscalNfeSdkNfeTPagEnum</code>), e cada case de cada um está documentado no código (<code>vendor/puzl/fiscal-nfe-sdk/src/Enum</code>) e com autocomplete no editor.</p>
+<div class="table-wrap"><table><thead><tr><th>Enum</th><th>Cases</th><th>Campo / tag</th></tr></thead><tbody>
+<tr><td><code>FiscalNfeSdkNfeCCorDenatranEnum</code></td><td>16</td><td>[cCorDENATRAN] Cor do veículo (tabela DENATRAN)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeCCredPresEnum</code></td><td>13</td><td>[cCredPres] Classificação do crédito presumido (Anexo IV da NT 2025</td></tr>
+<tr><td><code>FiscalNfeSdkNfeCRegTribEnum</code></td><td>6</td><td>[cRegTrib] Regime especial de tributação do ISSQN</td></tr>
+<tr><td><code>FiscalNfeSdkNfeCondVeicEnum</code></td><td>3</td><td>[condVeic] Condição do veículo</td></tr>
+<tr><td><code>FiscalNfeSdkNfeCstCsosnEnum</code></td><td>25</td><td>[CST (ICMS) | CSOSN] Codigo de situacao tributaria do ICMS (CRT 2/3) ou CSOSN do Simples Nacional (CRT 1/4), g</td></tr>
+<tr><td><code>FiscalNfeSdkNfeCstIbsCbsEnum</code></td><td>11</td><td>[CST (IBS/CBS)] CST do IBS/CBS (Informe Técnico 2025</td></tr>
+<tr><td><code>FiscalNfeSdkNfeCstIpiEnum</code></td><td>14</td><td>[CST (IPI)] CST do IPI</td></tr>
+<tr><td><code>FiscalNfeSdkNfeCstPisCofinsEnum</code></td><td>33</td><td>[CST (PIS/COFINS)] CST do PIS e da COFINS (tabela idêntica)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeEspVeicEnum</code></td><td>7</td><td>[espVeic] Espécie do veículo (RENAVAM)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeFinNfeEnum</code></td><td>6</td><td>[finNFe] Finalidade de emissão (MOC: 5=crédito, 6=débito)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIcmsGroupEnum</code></td><td>21</td><td>[ICMS (choice)] Variante do grupo ICMS = elemento XML gerado</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIdDestEnum</code></td><td>3</td><td>[idDest] Destino da operação</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndDeduzDesonEnum</code></td><td>2</td><td>[indDeduzDeson] vICMSDeson deduz do vProd/vNF</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndEscalaEnum</code></td><td>2</td><td>[indEscala] Escala relevante (só com CEST)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndFinalEnum</code></td><td>2</td><td>[indFinal] Consumidor final</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndIeDestEnum</code></td><td>3</td><td>[indIEDest] Indicador da IE do destinatário</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndImportEnum</code></td><td>2</td><td>[indImport] Origem do combustível</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndIncentivoEnum</code></td><td>2</td><td>[indIncentivo] Incentivo fiscal do ISSQN</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndIntermedEnum</code></td><td>2</td><td>[indIntermed] Intermediador da transação</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndIssEnum</code></td><td>7</td><td>[indISS] Exigibilidade do ISS</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndPagEnum</code></td><td>2</td><td>[indPag] Forma de pagamento</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndPresEnum</code></td><td>6</td><td>[indPres] Presença do comprador</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndProcEnum</code></td><td>6</td><td>[indProc] Origem do processo referenciado</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndSomaStEnum</code></td><td>2</td><td>[indSomaPISST / indSomaCOFINSST] PIS-ST/COFINS-ST compõe o vNF</td></tr>
+<tr><td><code>FiscalNfeSdkNfeIndTotEnum</code></td><td>2</td><td>[indTot] vProd do item compõe o vNF</td></tr>
+<tr><td><code>FiscalNfeSdkNfeModBcEnum</code></td><td>4</td><td>[modBC] Modalidade de determinação da BC do ICMS</td></tr>
+<tr><td><code>FiscalNfeSdkNfeModBcStEnum</code></td><td>7</td><td>[modBCST] Modalidade de determinação da BC do ICMS ST</td></tr>
+<tr><td><code>FiscalNfeSdkNfeModFreteEnum</code></td><td>6</td><td>[modFrete] Modalidade do frete</td></tr>
+<tr><td><code>FiscalNfeSdkNfeMotDesIcmsEnum</code></td><td>13</td><td>[motDesICMS / motDesICMSST] Motivo da desoneração do ICMS (o conjunto aceito varia por grupo)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeMotRedAdRemEnum</code></td><td>2</td><td>[motRedAdRem] Motivo da redução do ad rem (ICMS15)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeNfRefModEnum</code></td><td>6</td><td>[mod (NFref)] Modelo do documento referenciado</td></tr>
+<tr><td><code>FiscalNfeSdkNfeNfRefTypeEnum</code></td><td>6</td><td>[NFref (choice)] Ramo do choice de NFref — define o método tagref* do sped-nfe</td></tr>
+<tr><td><code>FiscalNfeSdkNfeOrigEnum</code></td><td>9</td><td>[orig] Origem da mercadoria (Tabela A)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeProcEmiEnum</code></td><td>1</td><td>[procEmi] Processo de emissão</td></tr>
+<tr><td><code>FiscalNfeSdkNfeSpecificProductEnum</code></td><td>5</td><td>[det/prod (choice)] Ramo do choice &quot;produto específico&quot; (técnico)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTBandEnum</code></td><td>28</td><td>[tBand] Bandeira da operadora de cartão</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTPagEnum</code></td><td>22</td><td>[tPag] Meio de pagamento</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpAlczfmCbsEnum</code></td><td>2</td><td>[tpALCZFMCBS] Enquadramento na ALC/ZFM para alíquota zero da CBS</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpArmaEnum</code></td><td>2</td><td>[tpArma] Tipo da arma</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpAtoEnum</code></td><td>5</td><td>[tpAto] Tipo do ato concessório (indProc=0)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpCredPresIbsZfmEnum</code></td><td>5</td><td>[tpCredPresIBSZFM] Crédito presumido de IBS na ZFM (art</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpEnteGovEnum</code></td><td>6</td><td>[tpEnteGov] Ente governamental da compra governamental</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpGuiaEnum</code></td><td>7</td><td>[tpGuia] Tipo da guia de trânsito (agropecuário)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpImpEnum</code></td><td>4</td><td>[tpImp] Formato do DANFE</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpIntegraEnum</code></td><td>2</td><td>[tpIntegra] Integração do pagamento com o sistema</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpIntermedioEnum</code></td><td>3</td><td>[tpIntermedio] Forma de importação</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpNfCreditoEnum</code></td><td>6</td><td>[tpNFCredito] Tipo de nota de crédito (finNFe=5)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpNfDebitoEnum</code></td><td>8</td><td>[tpNFDebito] Tipo de nota de débito (finNFe=6)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpNfEnum</code></td><td>2</td><td>[tpNF] Tipo da operação</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpOpVeicEnum</code></td><td>4</td><td>[tpOp] Tipo da operação com veículo</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpOperGovEnum</code></td><td>4</td><td>[tpOperGov] Tipo de operação com o ente governamental</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpRestEnum</code></td><td>6</td><td>[tpRest] Restrição do veículo</td></tr>
+<tr><td><code>FiscalNfeSdkNfeTpViaTranspEnum</code></td><td>13</td><td>[tpViaTransp] Via de transporte internacional (DI)</td></tr>
+<tr><td><code>FiscalNfeSdkNfeVinEnum</code></td><td>2</td><td>[VIN] Condição do VIN</td></tr>
+</tbody></table></div>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkNfeTPagEnum;
+
+FiscalNfeSdkNfeTPagEnum::PIX_DYNAMIC->value;   // "17"
+FiscalNfeSdkNfeTPagEnum::from('17')->label();  // "Pagamento Instantâneo (PIX) - Dinâmico"
+FiscalNfeSdkNfeTPagEnum::tryFrom('77');        // null</pre></div>
+</article>

@@ -1,0 +1,103 @@
+<article>
+<h1>Métodos do SDK</h1>
+<p class="subtitle">
+  Os 33 métodos do contrato <code>FiscalNfeSdkClientInterface</code>, também disponíveis na facade
+  <code>FiscalNfeSdk</code>. Todos devolvem um DTO de resultado e nenhum lança exceção por falha da API.
+</p>
+
+<h2 id="issuers">Emitentes</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>issuerUpsert(FiscalNfeSdkIssuerUpsertDto $input): FiscalNfeSdkIssuerResultDto</code></td><td>Cria (201) ou atualiza (200) pelo CNPJ/CPF. <code>wasCreated()</code>.</td></tr>
+<tr><td><code>issuerList(?FiscalNfeSdkIssuerListFilterDto $filter = null): FiscalNfeSdkIssuerPageResultDto</code></td><td><code>GET /configuration/issuers</code></td></tr>
+<tr><td><code>issuerFind(string $publicId): FiscalNfeSdkIssuerResultDto</code></td><td><code>GET /configuration/issuers/{id}</code></td></tr>
+<tr><td><code>issuerDelete(string $publicId): FiscalNfeSdkResultDto</code></td><td><code>DELETE</code> → 204. Só sem documento fiscal.</td></tr>
+<tr><td><code>issuerCertificateUpsert(string $issuerPublicId, FiscalNfeSdkIssuerCertificateUpsertDto $input): FiscalNfeSdkIssuerCertificateResultDto</code></td><td>Garante o certificado A1 ativo: 200 se já é, 201 se enviou.</td></tr>
+<tr><td><code>issuerCertificateFind(string $issuerPublicId, int $certificateId): FiscalNfeSdkIssuerCertificateResultDto</code></td><td><code>GET .../certificates/{id}</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="nfe">NF-e</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>nfeCreate(FiscalNfeSdkNfeCreateDto $input): FiscalNfeSdkNfeResultDto</code></td><td><code>POST /fiscal/nfes</code> → 202 (200 em replay). Idempotente pela <code>reference</code>.</td></tr>
+<tr><td><code>nfeAuthorizedImport(FiscalNfeSdkNfeAuthorizedImportDto $input): FiscalNfeSdkNfeResultDto</code></td><td><code>POST /fiscal/nfes/authorized-imports</code> → 201 nova / 200 replay / 409 número usado / 422 <code>FNE-2003</code> mesma chave com outro conteúdo. NF-e já autorizada em outro sistema (migração).</td></tr>
+<tr><td><code>nfeList(?FiscalNfeSdkNfeListFilterDto $filter = null): FiscalNfeSdkNfePageResultDto</code></td><td><code>GET /fiscal/nfes</code> (cursor)</td></tr>
+<tr><td><code>nfeFind(string $publicId, FiscalNfeSdkNfeIncludeEnum ...$include): FiscalNfeSdkNfeResultDto</code></td><td><code>GET /fiscal/nfes/{id}?include=</code></td></tr>
+<tr><td><code>nfeXml(string $publicId): FiscalNfeSdkFileResultDto</code></td><td><code>GET .../xml</code></td></tr>
+<tr><td><code>nfeDanfe(string $publicId, ?FiscalNfeSdkNfeDanfeLayoutEnum $layout = null): FiscalNfeSdkFileResultDto</code></td><td><code>GET .../danfe?layout=</code></td></tr>
+<tr><td><code>nfePreview(FiscalNfeSdkNfeCreateDto $input): FiscalNfeSdkFileResultDto</code></td><td><code>POST /fiscal/nfes/preview</code> → 200 (PDF de pré-visualização. Nada é gravado)</td></tr>
+<tr><td><code>nfeSync(string $publicId): FiscalNfeSdkNfeResultDto</code></td><td><code>POST .../sync</code> → 202</td></tr>
+<tr><td><code>nfeCancel(string $publicId, FiscalNfeSdkNfeCancelDto $input): FiscalNfeSdkNfeResultDto</code></td><td><code>POST .../cancel</code> → 202 / 200</td></tr>
+<tr><td><code>nfeCorrectionLetter(string $publicId, FiscalNfeSdkNfeCorrectionLetterDto $input): FiscalNfeSdkNfeResultDto</code></td><td><code>POST .../correction-letters</code> → 202 / 200</td></tr>
+<tr><td><code>nfeDiscard(string $publicId): FiscalNfeSdkNfeResultDto</code></td><td><code>POST .../discard</code> → 200</td></tr>
+<tr><td><code>nfeEventList(string $nfePublicId): FiscalNfeSdkNfeEventListResultDto</code></td><td><code>GET .../events</code></td></tr>
+<tr><td><code>nfeEventXml(string $nfePublicId, string $eventPublicId): FiscalNfeSdkFileResultDto</code></td><td><code>GET .../events/{id}/xml</code></td></tr>
+<tr><td><code>nfeEventPdf(string $nfePublicId, string $eventPublicId): FiscalNfeSdkFileResultDto</code></td><td><code>GET .../events/{id}/pdf</code></td></tr>
+<tr><td><code>nfeTimeline(string $publicId): FiscalNfeSdkNfeTimelineResultDto</code></td><td><code>GET .../timeline</code> (mais recente primeiro)</td></tr>
+<tr><td><code>nfeTimelineXml(string $publicId, int $xmlLogId): FiscalNfeSdkFileResultDto</code></td><td><code>GET .../timeline/xml/{xml_log_id}</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="fiscal">Inutilização, contingência e SEFAZ</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>invalidationCreate(FiscalNfeSdkInvalidationCreateDto $input): FiscalNfeSdkInvalidationResultDto</code></td><td><code>POST /fiscal/invalidations</code> → 202 / 200</td></tr>
+<tr><td><code>invalidationImport(FiscalNfeSdkInvalidationImportDto $input): FiscalNfeSdkInvalidationResultDto</code></td><td><code>POST /fiscal/invalidations/imports</code> → 201 / 200 replay. Inutilização já homologada em outro sistema.</td></tr>
+<tr><td><code>invalidationList(?FiscalNfeSdkInvalidationListFilterDto $filter = null): FiscalNfeSdkInvalidationPageResultDto</code></td><td><code>GET /fiscal/invalidations</code></td></tr>
+<tr><td><code>invalidationFind(string $publicId): FiscalNfeSdkInvalidationResultDto</code></td><td><code>GET /fiscal/invalidations/{id}</code></td></tr>
+<tr><td><code>invalidationXml(string $publicId): FiscalNfeSdkFileResultDto</code></td><td><code>GET /fiscal/invalidations/{id}/xml</code></td></tr>
+<tr><td><code>contingencyCreate(FiscalNfeSdkContingencyCreateDto $input): FiscalNfeSdkContingencyResultDto</code></td><td><code>POST /fiscal/contingencies</code> → 201</td></tr>
+<tr><td><code>contingencyDelete(FiscalNfeSdkContingencyDeleteDto $input): FiscalNfeSdkResultDto</code></td><td><code>DELETE /fiscal/contingencies</code> → 204</td></tr>
+<tr><td><code>sefazStatus(FiscalNfeSdkSefazStatusDto $input): FiscalNfeSdkSefazStatusResultDto</code></td><td><code>GET /fiscal/sefaz/status</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="tax-tables">Tabelas fiscais</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>taxReferenceVersions(): FiscalNfeSdkTaxReferenceVersionsResultDto</code></td><td><code>GET /tax-reference/versions</code></td></tr>
+<tr><td><code>taxReferenceResolve(FiscalNfeSdkTaxReferenceResolveDto $input): FiscalNfeSdkTaxReferenceResolveResultDto</code></td><td><code>POST /tax-reference/resolve</code> (até 500 itens)</td></tr>
+<tr><td><code>taxReferenceList(string $dataset, FiscalNfeSdkTaxReferenceListFilterDto $filter): FiscalNfeSdkTaxReferencePageResultDto</code></td><td><code>GET /tax-reference/{dataset}</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="webhooks">Webhooks</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>webhookEventList(?FiscalNfeSdkWebhookEventListFilterDto $filter = null): FiscalNfeSdkWebhookEventPageResultDto</code></td><td><code>GET /fiscal/webhook-events</code></td></tr>
+<tr><td><code>webhookEventTest(): FiscalNfeSdkWebhookTestResultDto</code></td><td><code>POST /fiscal/webhook-events/test</code></td></tr>
+<tr><td><code>webhookEventRedeliver(string $publicId): FiscalNfeSdkWebhookEventResultDto</code></td><td><code>POST .../{id}/redeliver</code> → 202</td></tr>
+<tr><td><code>webhookEventVerify(FiscalNfeSdkWebhookEventVerifyDto $input): FiscalNfeSdkWebhookEventVerifyResultDto</code></td><td>Local, sem HTTP. Exige <code>webhook_secret</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="general">Geral</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>isConfigured(): bool</code></td><td>URL e token preenchidos? Sem HTTP, sem exceção.</td></tr>
+<tr><td><code>withActor(?string $id, ?string $name): static</code></td><td>Cópia do client que envia <code>X-Actor-Id</code>/<code>X-Actor-Name</code> em toda chamada. A instância original não muda.</td></tr>
+<tr><td><code>FiscalNfeSdkClientFactory::make(array $config, ?Closure $requestFactory = null): FiscalNfeSdkClientInterface</code></td><td>Cria o client fora do Laravel.</td></tr>
+<tr><td><code>FiscalNfeSdk::fake(): FiscalNfeSdkClientFake</code></td><td>Ver <a href="#fake">FiscalNfeSdk::fake()</a>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="routes">Todas as rotas são autenticadas</h2>
+<p>
+  Toda chamada leva <code>Authorization: Bearer {FISCAL_NFE_API_TOKEN}</code>. Sem token → 401
+  <code>FNE-1001</code>. Token errado → 401 <code>FNE-1002</code> (e falhas repetidas bloqueiam o IP
+  por um minuto, 429 <code>FNE-1006</code>). O limite de requisições é por token, 300/min por padrão.
+</p>
+</article>

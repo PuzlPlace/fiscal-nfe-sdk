@@ -1,0 +1,124 @@
+<article>
+<h1>XML, DANFE e PDFs</h1>
+<p class="subtitle">
+  Os documentos da nota são gerados pela API a partir do que ela guardou — nunca consultam a
+  SEFAZ e não dependem do certificado. O retorno é um <code>FiscalNfeSdkFileResultDto</code>.
+</p>
+
+<h2 id="file">O retorno de arquivo</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>string $content</code></td><td>Os bytes, exatamente como a API entregou. Vazio quando há erro.</td></tr>
+<tr><td><code>string $content_type</code></td><td><code>application/xml</code> ou <code>application/pdf</code>.</td></tr>
+<tr><td><code>string $filename</code></td><td>Nome sugerido (<code>{ch_nfe}.xml</code>, <code>{ch_nfe}-{tpEvento}-{seq}.xml</code>). Vazio para PDF.</td></tr>
+<tr><td><code>saveTo(string $path): bool</code></td><td>Grava em disco.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Não reformate o XML</span>
+    <p>
+      O XML é entregue byte a byte como foi assinado. Passar por <code>DOMDocument</code> com
+      <code>formatOutput</code> ou <code>simplexml</code> e regravar quebra a assinatura. Guarde
+      ou repasse o <code>$content</code> como veio.
+    </p>
+  </div>
+</div>
+
+<h2 id="xml">XML da nota</h2>
+<div class="code"><pre data-lang="php">$xml = FiscalNfeSdk::nfeXml($nfeId);
+
+if ($xml->isSuccess()) {
+    Storage::put('nfe/'.$xml->filename, $xml->content);
+}</pre>
+</div>
+<p>
+  Autorizada, denegada e cancelada: o último <code>nfeProc</code> (a cancelada leva o
+  <code>retEvento</code> do cancelamento anexado). Sem protocolo (EPEC/FS-DA, rejeitada, em
+  processamento): o <code>NFe</code> assinado. Nota sem XML ainda → 409 <code>FNE-5001</code>.
+</p>
+
+<h2 id="danfe">DANFE</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkNfeDanfeLayoutEnum as Layout;
+
+$danfe = FiscalNfeSdk::nfeDanfe($nfeId);                      // leiaute do tpImp da nota
+$danfe = FiscalNfeSdk::nfeDanfe($nfeId, Layout::LANDSCAPE);   // PORTRAIT, LANDSCAPE, SIMPLIFIED, LABEL
+
+return response($danfe->content, 200, ['Content-Type' => 'application/pdf']);</pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Estado da nota</th><th>DANFE</th></tr></thead>
+<tbody>
+<tr><td><code>AUTHORIZED</code> (inclusive SVC) · <code>DENIED</code></td><td>Sim (a denegada leva a marca DENEGADA).</td></tr>
+<tr><td><code>CANCELED</code></td><td>Sim, com a marca CANCELADA.</td></tr>
+<tr><td><code>CONTINGENCY</code> EPEC / FS-DA</td><td>Sim (EPEC precisa do protocolo do evento registrado).</td></tr>
+<tr><td>Demais</td><td>409 <code>FNE-5001</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>O leiaute simplificado não vale para EPEC/FS-DA (422 em <code>errors.layout</code>).</p>
+
+<h2 id="preview">Pré-visualização do DANFE (antes de emitir)</h2>
+<div class="code"><pre data-lang="php">$dto = FiscalNfeSdkNfeCreateDto::from($dadosDaNota);   // o mesmo DTO do nfeCreate()
+$previa = FiscalNfeSdk::nfePreview($dto);
+
+if ($previa->has_error) {
+    return $previa->errors;                          // 422: campos do corpo ou do leiaute
+}
+
+return response($previa->content, 200, ['Content-Type' => 'application/pdf']);</pre>
+</div>
+<p>
+  <code>POST /fiscal/nfes/preview</code>: o DANFE em PDF da nota que o <code>nfeCreate()</code>
+  emitiria, marcado "PRÉ-VISUALIZAÇÃO" e "SEM VALOR FISCAL", sem protocolo. <strong>Nada é
+  gravado</strong> no Fiscal-nfe nem enviado à SEFAZ (nenhuma nota, número reservado ou webhook) e a
+  <code>reference</code> é ignorada. O número impresso é o <code>n_nf</code> do DTO ou o próximo da
+  série. A chave é ilustrativa. Emitente inativo → 409 <code>FNE-4001</code>.
+</p>
+
+<h2 id="event-documents">Documentos dos eventos</h2>
+<div class="code"><pre data-lang="php">$events = FiscalNfeSdk::nfeEventList($nfeId);
+
+foreach ($events->items as $event) {
+    if ($event->links?->xml) {                                  // só evento registrado
+        $xml = FiscalNfeSdk::nfeEventXml($nfeId, $event->public_id);
+    }
+    if ($event->links?->pdf) {                                  // CC-e (DACCE) e cancelamento
+        $pdf = FiscalNfeSdk::nfeEventPdf($nfeId, $event->public_id);
+    }
+}</pre>
+</div>
+<p>
+  EPEC não tem PDF próprio (sai no DANFE). Evento pendente, enviado ou rejeitado não tem
+  documento: 409 <code>FNE-5001</code>.
+</p>
+
+<h2 id="timeline">Linha do tempo</h2>
+<div class="code"><pre data-lang="php">$timeline = FiscalNfeSdk::withActor('acme:user:7', 'José da Silva')->nfeTimeline($nfeId);
+
+foreach ($timeline->items as $item) {
+    // $item->kind: step (passo) | exchange (troca com a SEFAZ)
+    if ($item->response_xml_log_id !== null) {
+        $xml = FiscalNfeSdk::nfeTimelineXml($nfeId, $item->response_xml_log_id);
+    }
+}</pre>
+</div>
+<p>
+  <code>nfeTimeline()</code> devolve os passos da nota (recebida, transmitida, autorizada, alerta,
+  cancelamento...) intercalados com as trocas com a SEFAZ, da mais recente para a mais antiga,
+  datas em UTC <code>...Z</code>. Nota nunca enviada → <code>items</code> vazio. Inexistente → 404.
+  <code>nfeTimelineXml()</code> baixa o XML do pedido (<code>xml_log_id</code>) ou do retorno
+  (<code>response_xml_log_id</code>). XML de outra nota → 404.
+</p>
+<p>
+  <strong>Ator:</strong> <code>withActor($id, $name)</code> devolve uma <em>cópia</em> do client que
+  manda <code>X-Actor-Id</code> (até 100 caracteres) e <code>X-Actor-Name</code> (até 150, em
+  base64url do UTF-8, sem <code>=</code>) em toda chamada. O Fiscal-nfe grava quem pediu nos passos.
+  Vazio ou <code>null</code> omite o header (a API registra "sistema"). A instância original não
+  muda — seguro com o client singleton do Octane.
+</p>
+</article>

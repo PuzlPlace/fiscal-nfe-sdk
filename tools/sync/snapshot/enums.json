@@ -1,0 +1,3722 @@
+{
+    "App\\Modules\\Configuration\\Issuer\\Aggregates\\IssuerCertificate\\Shared\\Enums\\IssuerCertificateStatusEnum": {
+        "backing": "string",
+        "doc": "/**\n * Situacao do certificado. So um ACTIVE por emitente (UNIQUE sobre a coluna gerada\n * `active_marker`).\n */",
+        "cases": [
+            {
+                "name": "ACTIVE",
+                "value": "ACTIVE",
+                "doc": "/** Em uso para assinar e transmitir */",
+                "title": null
+            },
+            {
+                "name": "REPLACED",
+                "value": "REPLACED",
+                "doc": "/** Substituido por um certificado mais novo */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Configuration\\Issuer\\Aggregates\\IssuerCertificate\\Shared\\Enums\\IssuerCertificateTypeEnum": {
+        "backing": "string",
+        "doc": "/**\n * Tipo do certificado digital ICP-Brasil.\n */",
+        "cases": [
+            {
+                "name": "A1",
+                "value": "A1",
+                "doc": "/** A1: arquivo PFX, guardado cifrado pela API */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Configuration\\Issuer\\Shared\\Enums\\IssuerCrtEnum": {
+        "backing": "string",
+        "doc": "/**\n * Codigo de regime tributario do emitente (tag `CRT`).\n *\n * String-backed de proposito: a coluna e ENUM nativo do MySQL, e em contexto numerico o\n * MySQL compara pelo INDICE do ENUM, nao pelo valor. O valor do case e o literal do XML.\n */",
+        "cases": [
+            {
+                "name": "SIMPLES_NACIONAL",
+                "value": "1",
+                "doc": "/** Simples Nacional */",
+                "title": null
+            },
+            {
+                "name": "SIMPLES_EXCESS_SUBLIMIT",
+                "value": "2",
+                "doc": "/** Simples Nacional, excesso de sublimite de receita bruta */",
+                "title": null
+            },
+            {
+                "name": "NORMAL_REGIME",
+                "value": "3",
+                "doc": "/** Regime normal */",
+                "title": null
+            },
+            {
+                "name": "MEI",
+                "value": "4",
+                "doc": "/** Simples Nacional - Microempreendedor Individual (MEI) */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Configuration\\Issuer\\Shared\\Enums\\IssuerSeriesNumberingModeEnum": {
+        "backing": "string",
+        "doc": "/**\n * Quem numera a serie (`issuer_series.numbering_mode`).\n *\n * String-backed: o valor do case e o literal gravado na coluna (ENUM nativo do MySQL).\n */",
+        "cases": [
+            {
+                "name": "AUTO",
+                "value": "AUTO",
+                "doc": "/** A API reserva o proximo numero; o payload da emissao nao traz `n_nf` */",
+                "title": null
+            },
+            {
+                "name": "MANUAL",
+                "value": "MANUAL",
+                "doc": "/** O integrador informa `n_nf` em toda emissao; a API so confere que o numero esta livre */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Contingency\\Shared\\Enums\\ContingencyModeEnum": {
+        "backing": "string",
+        "doc": "/**\n * Modalidade de contingencia da NF-e de um periodo (sem coluna; mantido em Cache). A nota\n * carrega o `tp_emis` correspondente (`ContingencyStateDto::$tp_emis`).\n *\n * String-backed: o valor do case e o literal publicado em `POST contingencies`.\n */",
+        "cases": [
+            {
+                "name": "SVC",
+                "value": "SVC",
+                "doc": "/** SEFAZ Virtual de Contingencia da UF (tpEmis 6 SVC-AN ou 7 SVC-RS): autoriza de verdade */",
+                "title": null
+            },
+            {
+                "name": "EPEC",
+                "value": "EPEC",
+                "doc": "/** Evento Previo de Emissao em Contingencia no Ambiente Nacional (tpEmis 4) */",
+                "title": null
+            },
+            {
+                "name": "FS_DA",
+                "value": "FS_DA",
+                "doc": "/** Formulario de seguranca para impressao do DANFE (tpEmis 5) */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Contingency\\Shared\\Enums\\ContingencyOriginEnum": {
+        "backing": "string",
+        "doc": "/**\n * O que disparou o periodo de contingencia (sem coluna; mantido em Cache). So o integrador\n * abre periodo (`POST contingencies`): a contingencia automatica da emissao e decidida nota a\n * nota (`NfeEmitModeService`) e nao grava periodo. O campo segue no contrato (`origin`).\n */",
+        "cases": [
+            {
+                "name": "MANUAL",
+                "value": "MANUAL",
+                "doc": "/** Forcada pelo integrador */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Invalidation\\Shared\\Enums\\InvalidationOriginEnum": {
+        "backing": "string",
+        "doc": "/**\n * Quem pediu a inutilizacao (coluna `invalidations.origin`).\n *\n * String-backed: o valor do case e o literal gravado na coluna (ENUM nativo do MySQL).\n */",
+        "cases": [
+            {
+                "name": "API",
+                "value": "API",
+                "doc": "/** Pedida pelo integrador via API */",
+                "title": null
+            },
+            {
+                "name": "AUTO_GAP",
+                "value": "AUTO_GAP",
+                "doc": "/** Automatica: buraco na numeracao */",
+                "title": null
+            },
+            {
+                "name": "AUTO_REJECTED",
+                "value": "AUTO_REJECTED",
+                "doc": "/** Automatica: nota rejeitada abandonada */",
+                "title": null
+            },
+            {
+                "name": "AUTO_ORPHAN",
+                "value": "AUTO_ORPHAN",
+                "doc": "/** Automatica: nota orfa que nao consta na SEFAZ */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Invalidation\\Shared\\Enums\\InvalidationStatusEnum": {
+        "backing": "string",
+        "doc": "/**\n * Estado da inutilizacao de numeracao (coluna `invalidations.status`).\n *\n * String-backed: o valor do case e o literal gravado na coluna (ENUM nativo do MySQL).\n */",
+        "cases": [
+            {
+                "name": "PENDING",
+                "value": "PENDING",
+                "doc": "/** Pendente */",
+                "title": null
+            },
+            {
+                "name": "SENT",
+                "value": "SENT",
+                "doc": "/** Transmitida */",
+                "title": null
+            },
+            {
+                "name": "APPROVED",
+                "value": "APPROVED",
+                "doc": "/** Homologada */",
+                "title": null
+            },
+            {
+                "name": "REJECTED",
+                "value": "REJECTED",
+                "doc": "/** Rejeitada */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Aggregates\\NfeEvent\\Shared\\Enums\\NfeEventStatusEnum": {
+        "backing": "string",
+        "doc": "/**\n * Estado do evento na API (coluna `nfe_events.status`). Toda transicao e CAS.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_event_status.php.\n */",
+        "cases": [
+            {
+                "name": "PENDING",
+                "value": "PENDING",
+                "doc": "/** Pendente (aguardando o job de registro) */",
+                "title": "Pendente (aguardando o job de registro)"
+            },
+            {
+                "name": "SENT",
+                "value": "SENT",
+                "doc": "/** Transmitido a SEFAZ */",
+                "title": "Transmitido a SEFAZ"
+            },
+            {
+                "name": "REGISTERED",
+                "value": "REGISTERED",
+                "doc": "/** Registrado (cStat 135/136/155) */",
+                "title": "Registrado (cStat 135/136/155)"
+            },
+            {
+                "name": "REJECTED",
+                "value": "REJECTED",
+                "doc": "/** Rejeitado */",
+                "title": "Rejeitado"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Aggregates\\NfeEvent\\Shared\\Enums\\NfeEventTypeEnum": {
+        "backing": "string",
+        "doc": "/**\n * [P14 tpEvento] Eventos da NF-e que o emitente envia na v1 (coluna `nfe_events.tp_evento`).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_event_type.php.\n */",
+        "cases": [
+            {
+                "name": "CORRECTION_LETTER",
+                "value": "110110",
+                "doc": "/** Carta de Correcao (CC-e) */",
+                "title": "Carta de Correcao (CC-e)"
+            },
+            {
+                "name": "CANCELLATION",
+                "value": "110111",
+                "doc": "/** Cancelamento */",
+                "title": "Cancelamento"
+            },
+            {
+                "name": "EPEC",
+                "value": "110140",
+                "doc": "/** EPEC (Evento Previo de Emissao em Contingencia) */",
+                "title": "EPEC (Evento Previo de Emissao em Contingencia)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeAttentionReasonEnum": {
+        "backing": "string",
+        "doc": "/**\n * Motivo do alerta `nfe.attention_required` (contrato de fronteiras §3; doc 10 §2.6): situacao\n * que nenhuma regra automatica resolve e precisa de humano.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_attention_reason.php.\n */",
+        "cases": [
+            {
+                "name": "RECOVERY_EXHAUSTED",
+                "value": "RECOVERY_EXHAUSTED",
+                "doc": "/** Recuperacao esgotada: a nota segue sem desfecho apos o teto de consultas */",
+                "title": "Recuperacao esgotada: a nota segue sem desfecho apos o teto de consultas"
+            },
+            {
+                "name": "DIGEST_MISMATCH",
+                "value": "DIGEST_MISMATCH",
+                "doc": "/** Protocolo da SEFAZ nao casa com nenhum XML assinado do diario */",
+                "title": "Protocolo da SEFAZ nao casa com nenhum XML assinado do diario"
+            },
+            {
+                "name": "DUPLICATE_KEY_OWN_DIVERGENT",
+                "value": "DUPLICATE_KEY_OWN_DIVERGENT",
+                "doc": "/** Duplicidade (539) com nota propria autorizada cujo conteudo diverge do pedido atual */",
+                "title": "Duplicidade (539) com nota propria autorizada cujo conteudo diverge do pedido atual"
+            },
+            {
+                "name": "NUMBER_IN_USE",
+                "value": "NUMBER_IN_USE",
+                "doc": "/** Numero ja usado fora desta API (nota renumerada) */",
+                "title": "Numero ja usado fora desta API (nota renumerada)"
+            },
+            {
+                "name": "CONTINGENCY_OVERDUE",
+                "value": "CONTINGENCY_OVERDUE",
+                "doc": "/** Contingencia (EPEC/FS-DA) perto ou alem do prazo de transmissao */",
+                "title": "Contingencia (EPEC/FS-DA) perto ou alem do prazo de transmissao"
+            },
+            {
+                "name": "ORPHAN_UNRESOLVED",
+                "value": "ORPHAN_UNRESOLVED",
+                "doc": "/** Nota orfa de contingencia sem conciliacao automatica */",
+                "title": "Nota orfa de contingencia sem conciliacao automatica"
+            },
+            {
+                "name": "CANCELLATION_UNRESOLVED",
+                "value": "CANCELLATION_UNRESOLVED",
+                "doc": "/** Cancelamento sem desfecho apos o teto de tentativas */",
+                "title": "Cancelamento sem desfecho apos o teto de tentativas"
+            },
+            {
+                "name": "CANCELLATION_BLOCKED",
+                "value": "CANCELLATION_BLOCKED",
+                "doc": "/** Cancelamento bloqueado por terceiro (destinatario, CT-e/MDF-e vinculado...) */",
+                "title": "Cancelamento bloqueado por terceiro (destinatario, CT-e/MDF-e vinculado...)"
+            },
+            {
+                "name": "EPEC_BLOCKED",
+                "value": "EPEC_BLOCKED",
+                "doc": "/** EPEC bloqueado por pendencias de conciliacao (142) que nao sao desta API */",
+                "title": "EPEC bloqueado por pendencias de conciliacao (142) que nao sao desta API"
+            },
+            {
+                "name": "SYNC_NOT_OFFERED",
+                "value": "SYNC_NOT_OFFERED",
+                "doc": "/** UF nao oferece autorizacao sincrona (776) */",
+                "title": "UF nao oferece autorizacao sincrona (776)"
+            },
+            {
+                "name": "CERTIFICATE_INVALID",
+                "value": "CERTIFICATE_INVALID",
+                "doc": "/** Certificado do emitente vencido, ilegivel ou invalido */",
+                "title": "Certificado do emitente vencido, ilegivel ou invalido"
+            },
+            {
+                "name": "EPEC_DIVERGENT",
+                "value": "EPEC_DIVERGENT",
+                "doc": "/** Reenvio corrigido de nota EPEC diverge do 110140 registrado (a transmissao cai na 467) */",
+                "title": "Reenvio corrigido de nota EPEC diverge do EPEC registrado (a transmissao sera rejeitada com 467)"
+            },
+            {
+                "name": "CONTINGENCY_NOT_TRANSMITTABLE",
+                "value": "CONTINGENCY_NOT_TRANSMITTABLE",
+                "doc": "/** Nota em contingencia que a API nao consegue transmitir (sem o XML exato do DANFE, recusada na validacao local ou 468 persistente) */",
+                "title": "Nota em contingencia que a API nao consegue transmitir (sem o XML exato do DANFE, recusada na validacao local ou 468 persistente com o EPEC registrado)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCCorDenatranEnum": {
+        "backing": "string",
+        "doc": "/**\n * [cCorDENATRAN] Cor do veículo (tabela DENATRAN).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_c_cor_denatran.php.\n */",
+        "cases": [
+            {
+                "name": "YELLOW",
+                "value": "01",
+                "doc": "/** Amarelo */",
+                "title": "Amarelo"
+            },
+            {
+                "name": "BLUE",
+                "value": "02",
+                "doc": "/** Azul */",
+                "title": "Azul"
+            },
+            {
+                "name": "BEIGE",
+                "value": "03",
+                "doc": "/** Bege */",
+                "title": "Bege"
+            },
+            {
+                "name": "WHITE",
+                "value": "04",
+                "doc": "/** Branca */",
+                "title": "Branca"
+            },
+            {
+                "name": "GRAY",
+                "value": "05",
+                "doc": "/** Cinza */",
+                "title": "Cinza"
+            },
+            {
+                "name": "GOLD",
+                "value": "06",
+                "doc": "/** Dourada */",
+                "title": "Dourada"
+            },
+            {
+                "name": "GARNET",
+                "value": "07",
+                "doc": "/** Grená */",
+                "title": "Grená"
+            },
+            {
+                "name": "ORANGE",
+                "value": "08",
+                "doc": "/** Laranja */",
+                "title": "Laranja"
+            },
+            {
+                "name": "BROWN",
+                "value": "09",
+                "doc": "/** Marrom */",
+                "title": "Marrom"
+            },
+            {
+                "name": "SILVER",
+                "value": "10",
+                "doc": "/** Prata */",
+                "title": "Prata"
+            },
+            {
+                "name": "BLACK",
+                "value": "11",
+                "doc": "/** Preta */",
+                "title": "Preta"
+            },
+            {
+                "name": "PINK",
+                "value": "12",
+                "doc": "/** Rosa */",
+                "title": "Rosa"
+            },
+            {
+                "name": "PURPLE",
+                "value": "13",
+                "doc": "/** Roxa */",
+                "title": "Roxa"
+            },
+            {
+                "name": "GREEN",
+                "value": "14",
+                "doc": "/** Verde */",
+                "title": "Verde"
+            },
+            {
+                "name": "RED",
+                "value": "15",
+                "doc": "/** Vermelha */",
+                "title": "Vermelha"
+            },
+            {
+                "name": "FANTASY",
+                "value": "16",
+                "doc": "/** Fantasia */",
+                "title": "Fantasia"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCCredPresEnum": {
+        "backing": "string",
+        "doc": "/**\n * [cCredPres] Classificação do crédito presumido (Anexo IV da NT 2025.002).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_c_cred_pres.php.\n */",
+        "cases": [
+            {
+                "name": "RURAL_PRODUCER_ACQUISITION",
+                "value": "01",
+                "doc": "/** Aquisição de produtor rural / produtor integrado não contribuinte */",
+                "title": "Aquisição de produtor rural / produtor integrado não contribuinte"
+            },
+            {
+                "name": "AUTONOMOUS_CARRIER_SERVICE",
+                "value": "02",
+                "doc": "/** Serviço de transportador autônomo de carga PF não contribuinte */",
+                "title": "Serviço de transportador autônomo de carga PF não contribuinte"
+            },
+            {
+                "name": "RECYCLING_MATERIALS",
+                "value": "03",
+                "doc": "/** Resíduos e materiais para reciclagem/logística reversa */",
+                "title": "Resíduos e materiais para reciclagem/logística reversa"
+            },
+            {
+                "name": "USED_GOODS_RESALE",
+                "value": "04",
+                "doc": "/** Bens móveis usados de PF não contribuinte para revenda */",
+                "title": "Bens móveis usados de PF não contribuinte para revenda"
+            },
+            {
+                "name": "AUTOMOTIVE_REGIME_311",
+                "value": "05",
+                "doc": "/** Regime automotivo (art. 311) */",
+                "title": "Regime automotivo (art. 311)"
+            },
+            {
+                "name": "AUTOMOTIVE_REGIME_312",
+                "value": "06",
+                "doc": "/** Regime automotivo (art. 312) */",
+                "title": "Regime automotivo (art. 312)"
+            },
+            {
+                "name": "ZFM_ACQUISITION_444",
+                "value": "07",
+                "doc": "/** Aquisição por contribuinte na ZFM (art. 444) */",
+                "title": "Aquisição por contribuinte na ZFM (art. 444)"
+            },
+            {
+                "name": "ZFM_ACQUISITION_447",
+                "value": "08",
+                "doc": "/** Aquisição por contribuinte na ZFM (art. 447) */",
+                "title": "Aquisição por contribuinte na ZFM (art. 447)"
+            },
+            {
+                "name": "ZFM_ACQUISITION_449",
+                "value": "09",
+                "doc": "/** Aquisição por contribuinte na ZFM (art. 449) */",
+                "title": "Aquisição por contribuinte na ZFM (art. 449)"
+            },
+            {
+                "name": "ZFM_ACQUISITION_450",
+                "value": "10",
+                "doc": "/** Aquisição por contribuinte na ZFM (art. 450) */",
+                "title": "Aquisição por contribuinte na ZFM (art. 450)"
+            },
+            {
+                "name": "ALC_ACQUISITION_462",
+                "value": "11",
+                "doc": "/** Aquisição por contribuinte na ALC (art. 462) */",
+                "title": "Aquisição por contribuinte na ALC (art. 462)"
+            },
+            {
+                "name": "ALC_ACQUISITION_465",
+                "value": "12",
+                "doc": "/** Aquisição por contribuinte na ALC (art. 465) */",
+                "title": "Aquisição por contribuinte na ALC (art. 465)"
+            },
+            {
+                "name": "ALC_INDUSTRY_ACQUISITION_467",
+                "value": "13",
+                "doc": "/** Aquisição pela indústria na ALC (art. 467) */",
+                "title": "Aquisição pela indústria na ALC (art. 467)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCRegTribEnum": {
+        "backing": "string",
+        "doc": "/**\n * [cRegTrib] Regime especial de tributação do ISSQN.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_c_reg_trib.php.\n */",
+        "cases": [
+            {
+                "name": "MUNICIPAL_MICROENTERPRISE",
+                "value": "1",
+                "doc": "/** Microempresa municipal */",
+                "title": "Microempresa municipal"
+            },
+            {
+                "name": "ESTIMATE",
+                "value": "2",
+                "doc": "/** Estimativa */",
+                "title": "Estimativa"
+            },
+            {
+                "name": "PROFESSIONAL_SOCIETY",
+                "value": "3",
+                "doc": "/** Sociedade de profissionais */",
+                "title": "Sociedade de profissionais"
+            },
+            {
+                "name": "COOPERATIVE",
+                "value": "4",
+                "doc": "/** Cooperativa */",
+                "title": "Cooperativa"
+            },
+            {
+                "name": "MEI",
+                "value": "5",
+                "doc": "/** Microempresário individual (MEI) */",
+                "title": "Microempresário individual (MEI)"
+            },
+            {
+                "name": "ME_EPP",
+                "value": "6",
+                "doc": "/** Microempresário e empresa de pequeno porte (ME/EPP) */",
+                "title": "Microempresário e empresa de pequeno porte (ME/EPP)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCondVeicEnum": {
+        "backing": "string",
+        "doc": "/**\n * [condVeic] Condição do veículo.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_cond_veic.php.\n */",
+        "cases": [
+            {
+                "name": "FINISHED",
+                "value": "1",
+                "doc": "/** Acabado */",
+                "title": "Acabado"
+            },
+            {
+                "name": "UNFINISHED",
+                "value": "2",
+                "doc": "/** Inacabado */",
+                "title": "Inacabado"
+            },
+            {
+                "name": "SEMI_FINISHED",
+                "value": "3",
+                "doc": "/** Semiacabado */",
+                "title": "Semiacabado"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstCsosnEnum": {
+        "backing": "string",
+        "doc": "/**\n * [CST (ICMS) | CSOSN] Codigo de situacao tributaria do ICMS (CRT 2/3) ou CSOSN do Simples\n * Nacional (CRT 1/4), gravados na mesma coluna `nfe_item_icms.cst_csosn`; o `icms_group` diz\n * qual dos dois vale.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_cst_csosn.php.\n */",
+        "cases": [
+            {
+                "name": "CST_00",
+                "value": "00",
+                "doc": "/** CST 00 - Tributada integralmente */",
+                "title": "CST 00 - Tributada integralmente"
+            },
+            {
+                "name": "CST_02",
+                "value": "02",
+                "doc": "/** CST 02 - Tributação monofásica própria sobre combustíveis */",
+                "title": "CST 02 - Tributação monofásica própria sobre combustíveis"
+            },
+            {
+                "name": "CST_10",
+                "value": "10",
+                "doc": "/** CST 10 - Tributada e com cobrança do ICMS por substituição tributária */",
+                "title": "CST 10 - Tributada e com cobrança do ICMS por substituição tributária"
+            },
+            {
+                "name": "CST_15",
+                "value": "15",
+                "doc": "/** CST 15 - Monofásica própria e com responsabilidade pela retenção sobre combustíveis */",
+                "title": "CST 15 - Monofásica própria e com responsabilidade pela retenção sobre combustíveis"
+            },
+            {
+                "name": "CST_20",
+                "value": "20",
+                "doc": "/** CST 20 - Com redução de base de cálculo */",
+                "title": "CST 20 - Com redução de base de cálculo"
+            },
+            {
+                "name": "CST_30",
+                "value": "30",
+                "doc": "/** CST 30 - Isenta ou não tributada e com cobrança do ICMS por ST */",
+                "title": "CST 30 - Isenta ou não tributada e com cobrança do ICMS por ST"
+            },
+            {
+                "name": "CST_40",
+                "value": "40",
+                "doc": "/** CST 40 - Isenta */",
+                "title": "CST 40 - Isenta"
+            },
+            {
+                "name": "CST_41",
+                "value": "41",
+                "doc": "/** CST 41 - Não tributada */",
+                "title": "CST 41 - Não tributada"
+            },
+            {
+                "name": "CST_50",
+                "value": "50",
+                "doc": "/** CST 50 - Suspensão */",
+                "title": "CST 50 - Suspensão"
+            },
+            {
+                "name": "CST_51",
+                "value": "51",
+                "doc": "/** CST 51 - Diferimento */",
+                "title": "CST 51 - Diferimento"
+            },
+            {
+                "name": "CST_53",
+                "value": "53",
+                "doc": "/** CST 53 - Monofásica sobre combustíveis com recolhimento diferido */",
+                "title": "CST 53 - Monofásica sobre combustíveis com recolhimento diferido"
+            },
+            {
+                "name": "CST_60",
+                "value": "60",
+                "doc": "/** CST 60 - ICMS cobrado anteriormente por substituição tributária */",
+                "title": "CST 60 - ICMS cobrado anteriormente por substituição tributária"
+            },
+            {
+                "name": "CST_61",
+                "value": "61",
+                "doc": "/** CST 61 - Monofásica sobre combustíveis cobrada anteriormente */",
+                "title": "CST 61 - Monofásica sobre combustíveis cobrada anteriormente"
+            },
+            {
+                "name": "CST_70",
+                "value": "70",
+                "doc": "/** CST 70 - Com redução de base de cálculo e cobrança do ICMS por ST */",
+                "title": "CST 70 - Com redução de base de cálculo e cobrança do ICMS por ST"
+            },
+            {
+                "name": "CST_90",
+                "value": "90",
+                "doc": "/** CST 90 - Outros */",
+                "title": "CST 90 - Outros"
+            },
+            {
+                "name": "CSOSN_101",
+                "value": "101",
+                "doc": "/** CSOSN 101 - Tributada pelo SN com permissão de crédito */",
+                "title": "CSOSN 101 - Tributada pelo SN com permissão de crédito"
+            },
+            {
+                "name": "CSOSN_102",
+                "value": "102",
+                "doc": "/** CSOSN 102 - Tributada pelo SN sem permissão de crédito */",
+                "title": "CSOSN 102 - Tributada pelo SN sem permissão de crédito"
+            },
+            {
+                "name": "CSOSN_103",
+                "value": "103",
+                "doc": "/** CSOSN 103 - Isenção do ICMS no SN para faixa de receita bruta */",
+                "title": "CSOSN 103 - Isenção do ICMS no SN para faixa de receita bruta"
+            },
+            {
+                "name": "CSOSN_201",
+                "value": "201",
+                "doc": "/** CSOSN 201 - Tributada pelo SN com permissão de crédito e com cobrança do ICMS por ST */",
+                "title": "CSOSN 201 - Tributada pelo SN com permissão de crédito e com cobrança do ICMS por ST"
+            },
+            {
+                "name": "CSOSN_202",
+                "value": "202",
+                "doc": "/** CSOSN 202 - Tributada pelo SN sem permissão de crédito e com cobrança do ICMS por ST */",
+                "title": "CSOSN 202 - Tributada pelo SN sem permissão de crédito e com cobrança do ICMS por ST"
+            },
+            {
+                "name": "CSOSN_203",
+                "value": "203",
+                "doc": "/** CSOSN 203 - Isenção para faixa de receita bruta e com cobrança do ICMS por ST */",
+                "title": "CSOSN 203 - Isenção para faixa de receita bruta e com cobrança do ICMS por ST"
+            },
+            {
+                "name": "CSOSN_300",
+                "value": "300",
+                "doc": "/** CSOSN 300 - Imune */",
+                "title": "CSOSN 300 - Imune"
+            },
+            {
+                "name": "CSOSN_400",
+                "value": "400",
+                "doc": "/** CSOSN 400 - Não tributada pelo Simples Nacional */",
+                "title": "CSOSN 400 - Não tributada pelo Simples Nacional"
+            },
+            {
+                "name": "CSOSN_500",
+                "value": "500",
+                "doc": "/** CSOSN 500 - ICMS cobrado anteriormente por ST (substituído) ou por antecipação */",
+                "title": "CSOSN 500 - ICMS cobrado anteriormente por ST (substituído) ou por antecipação"
+            },
+            {
+                "name": "CSOSN_900",
+                "value": "900",
+                "doc": "/** CSOSN 900 - Outros */",
+                "title": "CSOSN 900 - Outros"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIbsCbsEnum": {
+        "backing": "string",
+        "doc": "/**\n * [CST (IBS/CBS)] CST do IBS/CBS (Informe Técnico 2025.002 v1.60). Os indicadores do CST\n * viraram métodos.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_cst_ibs_cbs.php.\n */",
+        "cases": [
+            {
+                "name": "FULL_TAXATION",
+                "value": "000",
+                "doc": "/** Tributação integral */",
+                "title": "Tributação integral"
+            },
+            {
+                "name": "REDUCED_RATE",
+                "value": "200",
+                "doc": "/** Alíquota reduzida */",
+                "title": "Alíquota reduzida"
+            },
+            {
+                "name": "IMMUNITY_NON_INCIDENCE",
+                "value": "410",
+                "doc": "/** Imunidade e não incidência */",
+                "title": "Imunidade e não incidência"
+            },
+            {
+                "name": "DEFERRAL",
+                "value": "510",
+                "doc": "/** Diferimento */",
+                "title": "Diferimento"
+            },
+            {
+                "name": "DEFERRAL_REDUCED_RATE",
+                "value": "515",
+                "doc": "/** Diferimento com redução de alíquota */",
+                "title": "Diferimento com redução de alíquota"
+            },
+            {
+                "name": "SUSPENSION",
+                "value": "550",
+                "doc": "/** Suspensão */",
+                "title": "Suspensão"
+            },
+            {
+                "name": "MONOPHASIC",
+                "value": "620",
+                "doc": "/** Tributação Monofásica */",
+                "title": "Tributação Monofásica"
+            },
+            {
+                "name": "CREDIT_TRANSFER",
+                "value": "800",
+                "doc": "/** Transferência de crédito */",
+                "title": "Transferência de crédito"
+            },
+            {
+                "name": "ZFM_IBS_ADJUSTMENT",
+                "value": "810",
+                "doc": "/** Ajuste de IBS na ZFM */",
+                "title": "Ajuste de IBS na ZFM"
+            },
+            {
+                "name": "ADJUSTMENTS",
+                "value": "811",
+                "doc": "/** Ajustes */",
+                "title": "Ajustes"
+            },
+            {
+                "name": "BASE_EXCLUSION",
+                "value": "830",
+                "doc": "/** Exclusão da Base de Cálculo */",
+                "title": "Exclusão da Base de Cálculo"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstIpiEnum": {
+        "backing": "string",
+        "doc": "/**\n * [CST (IPI)] CST do IPI.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_cst_ipi.php.\n */",
+        "cases": [
+            {
+                "name": "ENTRY_WITH_CREDIT",
+                "value": "00",
+                "doc": "/** Entrada com recuperação de crédito */",
+                "title": "Entrada com recuperação de crédito"
+            },
+            {
+                "name": "ENTRY_ZERO_RATE",
+                "value": "01",
+                "doc": "/** Entrada tributada com alíquota zero */",
+                "title": "Entrada tributada com alíquota zero"
+            },
+            {
+                "name": "ENTRY_EXEMPT",
+                "value": "02",
+                "doc": "/** Entrada isenta */",
+                "title": "Entrada isenta"
+            },
+            {
+                "name": "ENTRY_NOT_TAXED",
+                "value": "03",
+                "doc": "/** Entrada não tributada */",
+                "title": "Entrada não tributada"
+            },
+            {
+                "name": "ENTRY_IMMUNE",
+                "value": "04",
+                "doc": "/** Entrada imune */",
+                "title": "Entrada imune"
+            },
+            {
+                "name": "ENTRY_SUSPENDED",
+                "value": "05",
+                "doc": "/** Entrada com suspensão */",
+                "title": "Entrada com suspensão"
+            },
+            {
+                "name": "OTHER_ENTRIES",
+                "value": "49",
+                "doc": "/** Outras entradas */",
+                "title": "Outras entradas"
+            },
+            {
+                "name": "OUTPUT_TAXED",
+                "value": "50",
+                "doc": "/** Saída tributada */",
+                "title": "Saída tributada"
+            },
+            {
+                "name": "OUTPUT_ZERO_RATE",
+                "value": "51",
+                "doc": "/** Saída tributada com alíquota zero */",
+                "title": "Saída tributada com alíquota zero"
+            },
+            {
+                "name": "OUTPUT_EXEMPT",
+                "value": "52",
+                "doc": "/** Saída isenta */",
+                "title": "Saída isenta"
+            },
+            {
+                "name": "OUTPUT_NOT_TAXED",
+                "value": "53",
+                "doc": "/** Saída não tributada */",
+                "title": "Saída não tributada"
+            },
+            {
+                "name": "OUTPUT_IMMUNE",
+                "value": "54",
+                "doc": "/** Saída imune */",
+                "title": "Saída imune"
+            },
+            {
+                "name": "OUTPUT_SUSPENDED",
+                "value": "55",
+                "doc": "/** Saída com suspensão */",
+                "title": "Saída com suspensão"
+            },
+            {
+                "name": "OTHER_OUTPUTS",
+                "value": "99",
+                "doc": "/** Outras saídas */",
+                "title": "Outras saídas"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCstPisCofinsEnum": {
+        "backing": "string",
+        "doc": "/**\n * [CST (PIS/COFINS)] CST do PIS e da COFINS (tabela idêntica).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_cst_pis_cofins.php.\n */",
+        "cases": [
+            {
+                "name": "TAXABLE_BASIC_RATE",
+                "value": "01",
+                "doc": "/** Operação tributável — alíquota básica */",
+                "title": "Operação tributável — alíquota básica"
+            },
+            {
+                "name": "TAXABLE_DIFFERENTIATED_RATE",
+                "value": "02",
+                "doc": "/** Operação tributável — alíquota diferenciada */",
+                "title": "Operação tributável — alíquota diferenciada"
+            },
+            {
+                "name": "TAXABLE_PER_UNIT",
+                "value": "03",
+                "doc": "/** Operação tributável — quantidade × alíquota por unidade */",
+                "title": "Operação tributável — quantidade × alíquota por unidade"
+            },
+            {
+                "name": "MONOPHASIC_ZERO_RATE",
+                "value": "04",
+                "doc": "/** Operação tributável — monofásica (revenda a alíquota zero) */",
+                "title": "Operação tributável — monofásica (revenda a alíquota zero)"
+            },
+            {
+                "name": "TAX_SUBSTITUTION",
+                "value": "05",
+                "doc": "/** Operação tributável — substituição tributária */",
+                "title": "Operação tributável — substituição tributária"
+            },
+            {
+                "name": "ZERO_RATE",
+                "value": "06",
+                "doc": "/** Operação tributável — alíquota zero */",
+                "title": "Operação tributável — alíquota zero"
+            },
+            {
+                "name": "EXEMPT",
+                "value": "07",
+                "doc": "/** Operação isenta */",
+                "title": "Operação isenta"
+            },
+            {
+                "name": "NO_INCIDENCE",
+                "value": "08",
+                "doc": "/** Operação sem incidência */",
+                "title": "Operação sem incidência"
+            },
+            {
+                "name": "SUSPENDED",
+                "value": "09",
+                "doc": "/** Operação com suspensão */",
+                "title": "Operação com suspensão"
+            },
+            {
+                "name": "OTHER_OUTPUTS",
+                "value": "49",
+                "doc": "/** Outras operações de saída */",
+                "title": "Outras operações de saída"
+            },
+            {
+                "name": "CREDIT_TAXED_DOMESTIC",
+                "value": "50",
+                "doc": "/** Direito a crédito — receita tributada no mercado interno */",
+                "title": "Direito a crédito — receita tributada no mercado interno"
+            },
+            {
+                "name": "CREDIT_UNTAXED_DOMESTIC",
+                "value": "51",
+                "doc": "/** Direito a crédito — receita não tributada no mercado interno */",
+                "title": "Direito a crédito — receita não tributada no mercado interno"
+            },
+            {
+                "name": "CREDIT_EXPORT",
+                "value": "52",
+                "doc": "/** Direito a crédito — receita de exportação */",
+                "title": "Direito a crédito — receita de exportação"
+            },
+            {
+                "name": "CREDIT_TAXED_UNTAXED_DOMESTIC",
+                "value": "53",
+                "doc": "/** Direito a crédito — receitas tributadas e não tributadas no mercado interno */",
+                "title": "Direito a crédito — receitas tributadas e não tributadas no mercado interno"
+            },
+            {
+                "name": "CREDIT_TAXED_DOMESTIC_EXPORT",
+                "value": "54",
+                "doc": "/** Direito a crédito — receitas tributadas no mercado interno e exportação */",
+                "title": "Direito a crédito — receitas tributadas no mercado interno e exportação"
+            },
+            {
+                "name": "CREDIT_UNTAXED_DOMESTIC_EXPORT",
+                "value": "55",
+                "doc": "/** Direito a crédito — receitas não tributadas no mercado interno e exportação */",
+                "title": "Direito a crédito — receitas não tributadas no mercado interno e exportação"
+            },
+            {
+                "name": "CREDIT_ALL_REVENUES",
+                "value": "56",
+                "doc": "/** Direito a crédito — tributadas e não tributadas no mercado interno e exportação */",
+                "title": "Direito a crédito — tributadas e não tributadas no mercado interno e exportação"
+            },
+            {
+                "name": "PRESUMED_CREDIT_TAXED_DOMESTIC",
+                "value": "60",
+                "doc": "/** Crédito presumido — receita tributada no mercado interno */",
+                "title": "Crédito presumido — receita tributada no mercado interno"
+            },
+            {
+                "name": "PRESUMED_CREDIT_UNTAXED_DOMESTIC",
+                "value": "61",
+                "doc": "/** Crédito presumido — receita não tributada no mercado interno */",
+                "title": "Crédito presumido — receita não tributada no mercado interno"
+            },
+            {
+                "name": "PRESUMED_CREDIT_EXPORT",
+                "value": "62",
+                "doc": "/** Crédito presumido — receita de exportação */",
+                "title": "Crédito presumido — receita de exportação"
+            },
+            {
+                "name": "PRESUMED_CREDIT_TAXED_UNTAXED_DOMESTIC",
+                "value": "63",
+                "doc": "/** Crédito presumido — tributadas e não tributadas no mercado interno */",
+                "title": "Crédito presumido — tributadas e não tributadas no mercado interno"
+            },
+            {
+                "name": "PRESUMED_CREDIT_TAXED_DOMESTIC_EXPORT",
+                "value": "64",
+                "doc": "/** Crédito presumido — tributadas no mercado interno e exportação */",
+                "title": "Crédito presumido — tributadas no mercado interno e exportação"
+            },
+            {
+                "name": "PRESUMED_CREDIT_UNTAXED_DOMESTIC_EXPORT",
+                "value": "65",
+                "doc": "/** Crédito presumido — não tributadas no mercado interno e exportação */",
+                "title": "Crédito presumido — não tributadas no mercado interno e exportação"
+            },
+            {
+                "name": "PRESUMED_CREDIT_ALL_REVENUES",
+                "value": "66",
+                "doc": "/** Crédito presumido — tributadas e não tributadas no mercado interno e exportação */",
+                "title": "Crédito presumido — tributadas e não tributadas no mercado interno e exportação"
+            },
+            {
+                "name": "PRESUMED_CREDIT_OTHER",
+                "value": "67",
+                "doc": "/** Crédito presumido — outras operações */",
+                "title": "Crédito presumido — outras operações"
+            },
+            {
+                "name": "ACQUISITION_WITHOUT_CREDIT",
+                "value": "70",
+                "doc": "/** Aquisição sem direito a crédito */",
+                "title": "Aquisição sem direito a crédito"
+            },
+            {
+                "name": "ACQUISITION_EXEMPT",
+                "value": "71",
+                "doc": "/** Aquisição com isenção */",
+                "title": "Aquisição com isenção"
+            },
+            {
+                "name": "ACQUISITION_SUSPENDED",
+                "value": "72",
+                "doc": "/** Aquisição com suspensão */",
+                "title": "Aquisição com suspensão"
+            },
+            {
+                "name": "ACQUISITION_ZERO_RATE",
+                "value": "73",
+                "doc": "/** Aquisição a alíquota zero */",
+                "title": "Aquisição a alíquota zero"
+            },
+            {
+                "name": "ACQUISITION_NO_INCIDENCE",
+                "value": "74",
+                "doc": "/** Aquisição sem incidência */",
+                "title": "Aquisição sem incidência"
+            },
+            {
+                "name": "ACQUISITION_TAX_SUBSTITUTION",
+                "value": "75",
+                "doc": "/** Aquisição por substituição tributária */",
+                "title": "Aquisição por substituição tributária"
+            },
+            {
+                "name": "OTHER_ENTRIES",
+                "value": "98",
+                "doc": "/** Outras operações de entrada */",
+                "title": "Outras operações de entrada"
+            },
+            {
+                "name": "OTHER_OPERATIONS",
+                "value": "99",
+                "doc": "/** Outras operações */",
+                "title": "Outras operações"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeEspVeicEnum": {
+        "backing": "string",
+        "doc": "/**\n * [espVeic] Espécie do veículo (RENAVAM).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_esp_veic.php.\n */",
+        "cases": [
+            {
+                "name": "PASSENGER",
+                "value": "1",
+                "doc": "/** Passageiro */",
+                "title": "Passageiro"
+            },
+            {
+                "name": "CARGO",
+                "value": "2",
+                "doc": "/** Carga */",
+                "title": "Carga"
+            },
+            {
+                "name": "MIXED",
+                "value": "3",
+                "doc": "/** Misto */",
+                "title": "Misto"
+            },
+            {
+                "name": "RACING",
+                "value": "4",
+                "doc": "/** Corrida */",
+                "title": "Corrida"
+            },
+            {
+                "name": "TRACTION",
+                "value": "5",
+                "doc": "/** Tração */",
+                "title": "Tração"
+            },
+            {
+                "name": "SPECIAL",
+                "value": "6",
+                "doc": "/** Especial */",
+                "title": "Especial"
+            },
+            {
+                "name": "COLLECTION",
+                "value": "7",
+                "doc": "/** Coleção */",
+                "title": "Coleção"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeFinNfeEnum": {
+        "backing": "string",
+        "doc": "/**\n * [finNFe] Finalidade de emissão (MOC: 5=crédito, 6=débito).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_fin_nfe.php.\n */",
+        "cases": [
+            {
+                "name": "NORMAL",
+                "value": "1",
+                "doc": "/** NF-e normal */",
+                "title": "NF-e normal"
+            },
+            {
+                "name": "COMPLEMENTARY",
+                "value": "2",
+                "doc": "/** NF-e complementar */",
+                "title": "NF-e complementar"
+            },
+            {
+                "name": "ADJUSTMENT",
+                "value": "3",
+                "doc": "/** NF-e de ajuste */",
+                "title": "NF-e de ajuste"
+            },
+            {
+                "name": "RETURN",
+                "value": "4",
+                "doc": "/** Devolução de mercadoria */",
+                "title": "Devolução de mercadoria"
+            },
+            {
+                "name": "CREDIT_NOTE",
+                "value": "5",
+                "doc": "/** Nota de crédito */",
+                "title": "Nota de crédito"
+            },
+            {
+                "name": "DEBIT_NOTE",
+                "value": "6",
+                "doc": "/** Nota de débito */",
+                "title": "Nota de débito"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIcmsGroupEnum": {
+        "backing": "string",
+        "doc": "/**\n * [ICMS (choice)] Variante do grupo ICMS = elemento XML gerado.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_icms_group.php.\n */",
+        "cases": [
+            {
+                "name": "ICMS00",
+                "value": "ICMS00",
+                "doc": "/** Grupo ICMS00 */",
+                "title": "Grupo ICMS00"
+            },
+            {
+                "name": "ICMS02",
+                "value": "ICMS02",
+                "doc": "/** Grupo ICMS02 */",
+                "title": "Grupo ICMS02"
+            },
+            {
+                "name": "ICMS10",
+                "value": "ICMS10",
+                "doc": "/** Grupo ICMS10 */",
+                "title": "Grupo ICMS10"
+            },
+            {
+                "name": "ICMS15",
+                "value": "ICMS15",
+                "doc": "/** Grupo ICMS15 */",
+                "title": "Grupo ICMS15"
+            },
+            {
+                "name": "ICMS20",
+                "value": "ICMS20",
+                "doc": "/** Grupo ICMS20 */",
+                "title": "Grupo ICMS20"
+            },
+            {
+                "name": "ICMS30",
+                "value": "ICMS30",
+                "doc": "/** Grupo ICMS30 */",
+                "title": "Grupo ICMS30"
+            },
+            {
+                "name": "ICMS40",
+                "value": "ICMS40",
+                "doc": "/** Grupo ICMS40 */",
+                "title": "Grupo ICMS40"
+            },
+            {
+                "name": "ICMS51",
+                "value": "ICMS51",
+                "doc": "/** Grupo ICMS51 */",
+                "title": "Grupo ICMS51"
+            },
+            {
+                "name": "ICMS53",
+                "value": "ICMS53",
+                "doc": "/** Grupo ICMS53 */",
+                "title": "Grupo ICMS53"
+            },
+            {
+                "name": "ICMS60",
+                "value": "ICMS60",
+                "doc": "/** Grupo ICMS60 */",
+                "title": "Grupo ICMS60"
+            },
+            {
+                "name": "ICMS61",
+                "value": "ICMS61",
+                "doc": "/** Grupo ICMS61 */",
+                "title": "Grupo ICMS61"
+            },
+            {
+                "name": "ICMS70",
+                "value": "ICMS70",
+                "doc": "/** Grupo ICMS70 */",
+                "title": "Grupo ICMS70"
+            },
+            {
+                "name": "ICMS90",
+                "value": "ICMS90",
+                "doc": "/** Grupo ICMS90 */",
+                "title": "Grupo ICMS90"
+            },
+            {
+                "name": "ICMSPART",
+                "value": "ICMSPart",
+                "doc": "/** Grupo ICMSPart */",
+                "title": "Grupo ICMSPart"
+            },
+            {
+                "name": "ICMSST",
+                "value": "ICMSST",
+                "doc": "/** Grupo ICMSST */",
+                "title": "Grupo ICMSST"
+            },
+            {
+                "name": "ICMSSN101",
+                "value": "ICMSSN101",
+                "doc": "/** Grupo ICMSSN101 */",
+                "title": "Grupo ICMSSN101"
+            },
+            {
+                "name": "ICMSSN102",
+                "value": "ICMSSN102",
+                "doc": "/** Grupo ICMSSN102 */",
+                "title": "Grupo ICMSSN102"
+            },
+            {
+                "name": "ICMSSN201",
+                "value": "ICMSSN201",
+                "doc": "/** Grupo ICMSSN201 */",
+                "title": "Grupo ICMSSN201"
+            },
+            {
+                "name": "ICMSSN202",
+                "value": "ICMSSN202",
+                "doc": "/** Grupo ICMSSN202 */",
+                "title": "Grupo ICMSSN202"
+            },
+            {
+                "name": "ICMSSN500",
+                "value": "ICMSSN500",
+                "doc": "/** Grupo ICMSSN500 */",
+                "title": "Grupo ICMSSN500"
+            },
+            {
+                "name": "ICMSSN900",
+                "value": "ICMSSN900",
+                "doc": "/** Grupo ICMSSN900 */",
+                "title": "Grupo ICMSSN900"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIdDestEnum": {
+        "backing": "string",
+        "doc": "/**\n * [idDest] Destino da operação.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_id_dest.php.\n */",
+        "cases": [
+            {
+                "name": "INTERNAL",
+                "value": "1",
+                "doc": "/** Operação interna */",
+                "title": "Operação interna"
+            },
+            {
+                "name": "INTERSTATE",
+                "value": "2",
+                "doc": "/** Operação interestadual */",
+                "title": "Operação interestadual"
+            },
+            {
+                "name": "FOREIGN",
+                "value": "3",
+                "doc": "/** Operação com exterior */",
+                "title": "Operação com exterior"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndDeduzDesonEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indDeduzDeson] vICMSDeson deduz do vProd/vNF.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_deduz_deson.php.\n */",
+        "cases": [
+            {
+                "name": "NOT_DEDUCTED",
+                "value": "0",
+                "doc": "/** Não deduz */",
+                "title": "Não deduz"
+            },
+            {
+                "name": "DEDUCTED",
+                "value": "1",
+                "doc": "/** Deduz */",
+                "title": "Deduz"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndDoacaoEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indDoacao] Operacao de doacao (IBS/CBS). Sem doacao, a tag e omitida (NULL).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_doacao.php.\n */",
+        "cases": [
+            {
+                "name": "DONATION",
+                "value": "1",
+                "doc": "/** Operação de doação */",
+                "title": "Operação de doação"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndEscalaEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indEscala] Escala relevante (só com CEST).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_escala.php.\n */",
+        "cases": [
+            {
+                "name": "RELEVANT",
+                "value": "S",
+                "doc": "/** Produzido em escala relevante */",
+                "title": "Produzido em escala relevante"
+            },
+            {
+                "name": "NOT_RELEVANT",
+                "value": "N",
+                "doc": "/** Produzido em escala NÃO relevante (exige CNPJFab) */",
+                "title": "Produzido em escala NÃO relevante (exige CNPJFab)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndFinalEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indFinal] Consumidor final.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_final.php.\n */",
+        "cases": [
+            {
+                "name": "NORMAL",
+                "value": "0",
+                "doc": "/** Normal */",
+                "title": "Normal"
+            },
+            {
+                "name": "FINAL_CONSUMER",
+                "value": "1",
+                "doc": "/** Consumidor final */",
+                "title": "Consumidor final"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIeDestEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indIEDest] Indicador da IE do destinatário.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_ie_dest.php.\n */",
+        "cases": [
+            {
+                "name": "ICMS_TAXPAYER",
+                "value": "1",
+                "doc": "/** Contribuinte ICMS */",
+                "title": "Contribuinte ICMS"
+            },
+            {
+                "name": "IE_EXEMPT_TAXPAYER",
+                "value": "2",
+                "doc": "/** Contribuinte isento de inscrição */",
+                "title": "Contribuinte isento de inscrição"
+            },
+            {
+                "name": "NON_TAXPAYER",
+                "value": "9",
+                "doc": "/** Não contribuinte */",
+                "title": "Não contribuinte"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndImportEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indImport] Origem do combustível.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_import.php.\n */",
+        "cases": [
+            {
+                "name": "NATIONAL",
+                "value": "0",
+                "doc": "/** Nacional */",
+                "title": "Nacional"
+            },
+            {
+                "name": "IMPORTED",
+                "value": "1",
+                "doc": "/** Importado */",
+                "title": "Importado"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIncentivoEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indIncentivo] Incentivo fiscal do ISSQN.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_incentivo.php.\n */",
+        "cases": [
+            {
+                "name": "YES",
+                "value": "1",
+                "doc": "/** Sim */",
+                "title": "Sim"
+            },
+            {
+                "name": "NO",
+                "value": "2",
+                "doc": "/** Não */",
+                "title": "Não"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIntermedEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indIntermed] Intermediador da transação.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_intermed.php.\n */",
+        "cases": [
+            {
+                "name": "NO_INTERMEDIARY",
+                "value": "0",
+                "doc": "/** Sem intermediador (site/plataforma própria) */",
+                "title": "Sem intermediador (site/plataforma própria)"
+            },
+            {
+                "name": "THIRD_PARTY_PLATFORM",
+                "value": "1",
+                "doc": "/** Plataforma de terceiros (exige infIntermed) */",
+                "title": "Plataforma de terceiros (exige infIntermed)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndIssEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indISS] Exigibilidade do ISS.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_iss.php.\n */",
+        "cases": [
+            {
+                "name": "EXIGIBLE",
+                "value": "1",
+                "doc": "/** Exigível */",
+                "title": "Exigível"
+            },
+            {
+                "name": "NON_INCIDENCE",
+                "value": "2",
+                "doc": "/** Não incidência */",
+                "title": "Não incidência"
+            },
+            {
+                "name": "EXEMPTION",
+                "value": "3",
+                "doc": "/** Isenção */",
+                "title": "Isenção"
+            },
+            {
+                "name": "EXPORT",
+                "value": "4",
+                "doc": "/** Exportação */",
+                "title": "Exportação"
+            },
+            {
+                "name": "IMMUNITY",
+                "value": "5",
+                "doc": "/** Imunidade */",
+                "title": "Imunidade"
+            },
+            {
+                "name": "JUDICIAL_SUSPENSION",
+                "value": "6",
+                "doc": "/** Exigibilidade suspensa por decisão judicial */",
+                "title": "Exigibilidade suspensa por decisão judicial"
+            },
+            {
+                "name": "ADMINISTRATIVE_SUSPENSION",
+                "value": "7",
+                "doc": "/** Exigibilidade suspensa por processo administrativo */",
+                "title": "Exigibilidade suspensa por processo administrativo"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndPagEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indPag] Forma de pagamento.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_pag.php.\n */",
+        "cases": [
+            {
+                "name": "CASH",
+                "value": "0",
+                "doc": "/** Pagamento à vista */",
+                "title": "Pagamento à vista"
+            },
+            {
+                "name": "INSTALLMENT",
+                "value": "1",
+                "doc": "/** Pagamento a prazo */",
+                "title": "Pagamento a prazo"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndPresEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indPres] Presença do comprador.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_pres.php.\n */",
+        "cases": [
+            {
+                "name": "NOT_APPLICABLE",
+                "value": "0",
+                "doc": "/** Não se aplica */",
+                "title": "Não se aplica"
+            },
+            {
+                "name": "IN_PERSON",
+                "value": "1",
+                "doc": "/** Operação presencial */",
+                "title": "Operação presencial"
+            },
+            {
+                "name": "INTERNET",
+                "value": "2",
+                "doc": "/** Não presencial, internet */",
+                "title": "Não presencial, internet"
+            },
+            {
+                "name": "TELESERVICE",
+                "value": "3",
+                "doc": "/** Não presencial, teleatendimento */",
+                "title": "Não presencial, teleatendimento"
+            },
+            {
+                "name": "IN_PERSON_OFF_PREMISES",
+                "value": "5",
+                "doc": "/** Presencial, fora do estabelecimento */",
+                "title": "Presencial, fora do estabelecimento"
+            },
+            {
+                "name": "OTHER",
+                "value": "9",
+                "doc": "/** Não presencial, outros */",
+                "title": "Não presencial, outros"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndProcEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indProc] Origem do processo referenciado.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_proc.php.\n */",
+        "cases": [
+            {
+                "name": "SEFAZ",
+                "value": "0",
+                "doc": "/** SEFAZ */",
+                "title": "SEFAZ"
+            },
+            {
+                "name": "FEDERAL_COURT",
+                "value": "1",
+                "doc": "/** Justiça Federal */",
+                "title": "Justiça Federal"
+            },
+            {
+                "name": "STATE_COURT",
+                "value": "2",
+                "doc": "/** Justiça Estadual */",
+                "title": "Justiça Estadual"
+            },
+            {
+                "name": "SECEX_RFB",
+                "value": "3",
+                "doc": "/** Secex/RFB */",
+                "title": "Secex/RFB"
+            },
+            {
+                "name": "CONFAZ",
+                "value": "4",
+                "doc": "/** CONFAZ */",
+                "title": "CONFAZ"
+            },
+            {
+                "name": "OTHER",
+                "value": "9",
+                "doc": "/** Outros */",
+                "title": "Outros"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndSomaStEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indSomaPISST / indSomaCOFINSST] PIS-ST/COFINS-ST compõe o vNF.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_soma_st.php.\n */",
+        "cases": [
+            {
+                "name": "NOT_IN_TOTAL",
+                "value": "0",
+                "doc": "/** Não compõe o vNF */",
+                "title": "Não compõe o vNF"
+            },
+            {
+                "name": "IN_TOTAL",
+                "value": "1",
+                "doc": "/** Compõe o vNF */",
+                "title": "Compõe o vNF"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeIndTotEnum": {
+        "backing": "string",
+        "doc": "/**\n * [indTot] vProd do item compõe o vNF.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_ind_tot.php.\n */",
+        "cases": [
+            {
+                "name": "NOT_IN_TOTAL",
+                "value": "0",
+                "doc": "/** Não compõe */",
+                "title": "Não compõe"
+            },
+            {
+                "name": "IN_TOTAL",
+                "value": "1",
+                "doc": "/** Compõe */",
+                "title": "Compõe"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModBcEnum": {
+        "backing": "string",
+        "doc": "/**\n * [modBC] Modalidade de determinação da BC do ICMS.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_mod_bc.php.\n */",
+        "cases": [
+            {
+                "name": "MVA",
+                "value": "0",
+                "doc": "/** Margem de valor agregado (%) */",
+                "title": "Margem de valor agregado (%)"
+            },
+            {
+                "name": "PAUTA",
+                "value": "1",
+                "doc": "/** Pauta (valor) */",
+                "title": "Pauta (valor)"
+            },
+            {
+                "name": "MAX_PRICE",
+                "value": "2",
+                "doc": "/** Preço tabelado máximo (valor) */",
+                "title": "Preço tabelado máximo (valor)"
+            },
+            {
+                "name": "OPERATION_VALUE",
+                "value": "3",
+                "doc": "/** Valor da operação */",
+                "title": "Valor da operação"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModBcStEnum": {
+        "backing": "string",
+        "doc": "/**\n * [modBCST] Modalidade de determinação da BC do ICMS ST.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_mod_bc_st.php.\n */",
+        "cases": [
+            {
+                "name": "MAX_SUGGESTED_PRICE",
+                "value": "0",
+                "doc": "/** Preço tabelado ou máximo sugerido */",
+                "title": "Preço tabelado ou máximo sugerido"
+            },
+            {
+                "name": "NEGATIVE_LIST",
+                "value": "1",
+                "doc": "/** Lista negativa (valor) */",
+                "title": "Lista negativa (valor)"
+            },
+            {
+                "name": "POSITIVE_LIST",
+                "value": "2",
+                "doc": "/** Lista positiva (valor) */",
+                "title": "Lista positiva (valor)"
+            },
+            {
+                "name": "NEUTRAL_LIST",
+                "value": "3",
+                "doc": "/** Lista neutra (valor) */",
+                "title": "Lista neutra (valor)"
+            },
+            {
+                "name": "MVA",
+                "value": "4",
+                "doc": "/** Margem de valor agregado (%) */",
+                "title": "Margem de valor agregado (%)"
+            },
+            {
+                "name": "PAUTA",
+                "value": "5",
+                "doc": "/** Pauta (valor) */",
+                "title": "Pauta (valor)"
+            },
+            {
+                "name": "OPERATION_VALUE",
+                "value": "6",
+                "doc": "/** Valor da operação */",
+                "title": "Valor da operação"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModEnum": {
+        "backing": "string",
+        "doc": "/**\n * [mod] Modelo do documento fiscal emitido.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Este servico emite so o modelo 55. Rotulos em resources/lang/pt_BR/nfe_mod.php.\n */",
+        "cases": [
+            {
+                "name": "NFE",
+                "value": "55",
+                "doc": "/** NF-e */",
+                "title": "NF-e"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeModFreteEnum": {
+        "backing": "string",
+        "doc": "/**\n * [modFrete] Modalidade do frete.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_mod_frete.php.\n */",
+        "cases": [
+            {
+                "name": "SENDER_CIF",
+                "value": "0",
+                "doc": "/** Contratação por conta do remetente (CIF) */",
+                "title": "Contratação por conta do remetente (CIF)"
+            },
+            {
+                "name": "RECIPIENT_FOB",
+                "value": "1",
+                "doc": "/** Contratação por conta do destinatário (FOB) */",
+                "title": "Contratação por conta do destinatário (FOB)"
+            },
+            {
+                "name": "THIRD_PARTY",
+                "value": "2",
+                "doc": "/** Contratação por conta de terceiros */",
+                "title": "Contratação por conta de terceiros"
+            },
+            {
+                "name": "OWN_SENDER",
+                "value": "3",
+                "doc": "/** Transporte próprio por conta do remetente */",
+                "title": "Transporte próprio por conta do remetente"
+            },
+            {
+                "name": "OWN_RECIPIENT",
+                "value": "4",
+                "doc": "/** Transporte próprio por conta do destinatário */",
+                "title": "Transporte próprio por conta do destinatário"
+            },
+            {
+                "name": "NO_TRANSPORT",
+                "value": "9",
+                "doc": "/** Sem ocorrência de transporte */",
+                "title": "Sem ocorrência de transporte"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotDesIcmsEnum": {
+        "backing": "string",
+        "doc": "/**\n * [motDesICMS / motDesICMSST] Motivo da desoneração do ICMS (o conjunto aceito varia por\n * grupo).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_mot_des_icms.php.\n */",
+        "cases": [
+            {
+                "name": "TAXI",
+                "value": "1",
+                "doc": "/** Táxi */",
+                "title": "Táxi"
+            },
+            {
+                "name": "AGRICULTURAL_PRODUCER",
+                "value": "3",
+                "doc": "/** Produtor agropecuário / uso na agropecuária */",
+                "title": "Produtor agropecuário / uso na agropecuária"
+            },
+            {
+                "name": "FLEET_RENTAL",
+                "value": "4",
+                "doc": "/** Frotista/locadora */",
+                "title": "Frotista/locadora"
+            },
+            {
+                "name": "DIPLOMATIC",
+                "value": "5",
+                "doc": "/** Diplomático/consular */",
+                "title": "Diplomático/consular"
+            },
+            {
+                "name": "UTILITY_VEHICLES_AMAZON",
+                "value": "6",
+                "doc": "/** Utilitários e motocicletas da Amazônia Ocidental e ALC */",
+                "title": "Utilitários e motocicletas da Amazônia Ocidental e ALC"
+            },
+            {
+                "name": "SUFRAMA",
+                "value": "7",
+                "doc": "/** SUFRAMA */",
+                "title": "SUFRAMA"
+            },
+            {
+                "name": "PUBLIC_BODY_SALE",
+                "value": "8",
+                "doc": "/** Venda a órgão público */",
+                "title": "Venda a órgão público"
+            },
+            {
+                "name": "OTHERS",
+                "value": "9",
+                "doc": "/** Outros */",
+                "title": "Outros"
+            },
+            {
+                "name": "DISABLED_DRIVER",
+                "value": "10",
+                "doc": "/** Deficiente condutor */",
+                "title": "Deficiente condutor"
+            },
+            {
+                "name": "DISABLED_NON_DRIVER",
+                "value": "11",
+                "doc": "/** Deficiente não condutor */",
+                "title": "Deficiente não condutor"
+            },
+            {
+                "name": "AGRICULTURAL_PROMOTION",
+                "value": "12",
+                "doc": "/** Órgão de fomento e desenvolvimento agropecuário */",
+                "title": "Órgão de fomento e desenvolvimento agropecuário"
+            },
+            {
+                "name": "OLYMPICS",
+                "value": "16",
+                "doc": "/** Olimpíadas Rio 2016 */",
+                "title": "Olimpíadas Rio 2016"
+            },
+            {
+                "name": "TAX_AUTHORITY_REQUEST",
+                "value": "90",
+                "doc": "/** Solicitado pelo Fisco */",
+                "title": "Solicitado pelo Fisco"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeMotRedAdRemEnum": {
+        "backing": "string",
+        "doc": "/**\n * [motRedAdRem] Motivo da redução do ad rem (ICMS15).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_mot_red_ad_rem.php.\n */",
+        "cases": [
+            {
+                "name": "PUBLIC_PASSENGER_TRANSPORT",
+                "value": "1",
+                "doc": "/** Transporte coletivo de passageiros */",
+                "title": "Transporte coletivo de passageiros"
+            },
+            {
+                "name": "OTHERS",
+                "value": "9",
+                "doc": "/** Outros */",
+                "title": "Outros"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeNfRefModEnum": {
+        "backing": "string",
+        "doc": "/**\n * [mod (NFref)] Modelo do documento referenciado.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_nf_ref_mod.php.\n */",
+        "cases": [
+            {
+                "name": "NF_MODEL_1",
+                "value": "01",
+                "doc": "/** NF modelo 1/1A (refNF/refNFP) */",
+                "title": "NF modelo 1/1A (refNF/refNFP)"
+            },
+            {
+                "name": "NF_MODEL_2",
+                "value": "02",
+                "doc": "/** NF de venda a consumidor modelo 2 (refNF) */",
+                "title": "NF de venda a consumidor modelo 2 (refNF)"
+            },
+            {
+                "name": "NF_RURAL_PRODUCER",
+                "value": "04",
+                "doc": "/** NF de produtor (refNFP) */",
+                "title": "NF de produtor (refNFP)"
+            },
+            {
+                "name": "CASH_REGISTER_RECEIPT",
+                "value": "2B",
+                "doc": "/** Cupom de máquina registradora */",
+                "title": "Cupom de máquina registradora"
+            },
+            {
+                "name": "POS_RECEIPT",
+                "value": "2C",
+                "doc": "/** Cupom de PDV */",
+                "title": "Cupom de PDV"
+            },
+            {
+                "name": "ECF_RECEIPT",
+                "value": "2D",
+                "doc": "/** Cupom de ECF */",
+                "title": "Cupom de ECF"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeNfRefTypeEnum": {
+        "backing": "string",
+        "doc": "/**\n * [NFref (choice)] Ramo do choice de NFref — define o método tagref* do sped-nfe.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_nf_ref_type.php.\n */",
+        "cases": [
+            {
+                "name": "NFE",
+                "value": "refNFe",
+                "doc": "/** Chave de acesso referenciada (refNFe) */",
+                "title": "Chave de acesso referenciada"
+            },
+            {
+                "name": "NFE_SIG",
+                "value": "refNFeSig",
+                "doc": "/** NF-e com cNF sigiloso */",
+                "title": "NF-e com cNF sigiloso"
+            },
+            {
+                "name": "NF",
+                "value": "refNF",
+                "doc": "/** NF modelo 1/1A ou 2 */",
+                "title": "NF modelo 1/1A ou 2"
+            },
+            {
+                "name": "NFP",
+                "value": "refNFP",
+                "doc": "/** NF de produtor rural */",
+                "title": "NF de produtor rural"
+            },
+            {
+                "name": "CTE",
+                "value": "refCTe",
+                "doc": "/** CT-e referenciado */",
+                "title": "CT-e referenciado"
+            },
+            {
+                "name": "ECF",
+                "value": "refECF",
+                "doc": "/** Cupom fiscal (ECF) */",
+                "title": "Cupom fiscal (ECF)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeOrigEnum": {
+        "backing": "string",
+        "doc": "/**\n * [orig] Origem da mercadoria (Tabela A).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_orig.php.\n */",
+        "cases": [
+            {
+                "name": "NATIONAL",
+                "value": "0",
+                "doc": "/** Nacional */",
+                "title": "Nacional"
+            },
+            {
+                "name": "FOREIGN_DIRECT_IMPORT",
+                "value": "1",
+                "doc": "/** Estrangeira - importação direta */",
+                "title": "Estrangeira - importação direta"
+            },
+            {
+                "name": "FOREIGN_DOMESTIC_MARKET",
+                "value": "2",
+                "doc": "/** Estrangeira - adquirida no mercado interno */",
+                "title": "Estrangeira - adquirida no mercado interno"
+            },
+            {
+                "name": "NATIONAL_IMPORT_CONTENT_40_70",
+                "value": "3",
+                "doc": "/** Nacional, conteúdo de importação > 40% e ≤ 70% */",
+                "title": "Nacional, conteúdo de importação > 40% e ≤ 70%"
+            },
+            {
+                "name": "NATIONAL_PPB",
+                "value": "4",
+                "doc": "/** Nacional, processos produtivos básicos (PPB) */",
+                "title": "Nacional, processos produtivos básicos (PPB)"
+            },
+            {
+                "name": "NATIONAL_IMPORT_CONTENT_UP_TO_40",
+                "value": "5",
+                "doc": "/** Nacional, conteúdo de importação ≤ 40% */",
+                "title": "Nacional, conteúdo de importação ≤ 40%"
+            },
+            {
+                "name": "FOREIGN_DIRECT_NO_SIMILAR",
+                "value": "6",
+                "doc": "/** Estrangeira - importação direta, sem similar nacional (CAMEX) */",
+                "title": "Estrangeira - importação direta, sem similar nacional (CAMEX)"
+            },
+            {
+                "name": "FOREIGN_DOMESTIC_NO_SIMILAR",
+                "value": "7",
+                "doc": "/** Estrangeira - mercado interno, sem similar nacional (CAMEX) */",
+                "title": "Estrangeira - mercado interno, sem similar nacional (CAMEX)"
+            },
+            {
+                "name": "NATIONAL_IMPORT_CONTENT_OVER_70",
+                "value": "8",
+                "doc": "/** Nacional, conteúdo de importação > 70% */",
+                "title": "Nacional, conteúdo de importação > 70%"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeProcEmiEnum": {
+        "backing": "string",
+        "doc": "/**\n * [procEmi] Processo de emissão.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_proc_emi.php.\n */",
+        "cases": [
+            {
+                "name": "TAXPAYER_APP",
+                "value": "0",
+                "doc": "/** Aplicativo do contribuinte */",
+                "title": "Aplicativo do contribuinte"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeSpecificProductEnum": {
+        "backing": "string",
+        "doc": "/**\n * [det/prod (choice)] Ramo do choice \"produto específico\" (técnico).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_specific_product.php.\n */",
+        "cases": [
+            {
+                "name": "VEHICLE",
+                "value": "veicProd",
+                "doc": "/** Veículo novo (J) */",
+                "title": "Veículo novo (J)"
+            },
+            {
+                "name": "MEDICINE",
+                "value": "med",
+                "doc": "/** Medicamento (K) */",
+                "title": "Medicamento (K)"
+            },
+            {
+                "name": "WEAPON",
+                "value": "arma",
+                "doc": "/** Armamento (L) */",
+                "title": "Armamento (L)"
+            },
+            {
+                "name": "FUEL",
+                "value": "comb",
+                "doc": "/** Combustível (LA) */",
+                "title": "Combustível (LA)"
+            },
+            {
+                "name": "RECOPI",
+                "value": "nRECOPI",
+                "doc": "/** Papel imune — RECOPI (LB) */",
+                "title": "Papel imune — RECOPI (LB)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeStatusEnum": {
+        "backing": "string",
+        "doc": "/**\n * Estado da NF-e na API (coluna `nfes.status`). Toda transicao e\n * CAS (`UPDATE ... WHERE status = ?`); a maquina de estados vive em\n * NfeEntity::ALLOWED_TRANSITIONS.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_status.php.\n */",
+        "cases": [
+            {
+                "name": "PENDING",
+                "value": "PENDING",
+                "doc": "/** Pendente (numerada, aguardando o job de emissao) */",
+                "title": "Pendente (numerada, aguardando o job de emissao)"
+            },
+            {
+                "name": "SIGNED",
+                "value": "SIGNED",
+                "doc": "/** XML assinado */",
+                "title": "XML assinado"
+            },
+            {
+                "name": "SENT",
+                "value": "SENT",
+                "doc": "/** Transmitida a SEFAZ */",
+                "title": "Transmitida a SEFAZ"
+            },
+            {
+                "name": "IN_QUERY",
+                "value": "IN_QUERY",
+                "doc": "/** Em consulta (sem retorno conclusivo da SEFAZ) */",
+                "title": "Em consulta (sem retorno conclusivo da SEFAZ)"
+            },
+            {
+                "name": "AUTHORIZED",
+                "value": "AUTHORIZED",
+                "doc": "/** Autorizada */",
+                "title": "Autorizada"
+            },
+            {
+                "name": "REJECTED",
+                "value": "REJECTED",
+                "doc": "/** Rejeitada */",
+                "title": "Rejeitada"
+            },
+            {
+                "name": "DENIED",
+                "value": "DENIED",
+                "doc": "/** Denegada */",
+                "title": "Denegada"
+            },
+            {
+                "name": "CANCELED",
+                "value": "CANCELED",
+                "doc": "/** Cancelada */",
+                "title": "Cancelada"
+            },
+            {
+                "name": "CONTINGENCY",
+                "value": "CONTINGENCY",
+                "doc": "/** Emitida em contingencia (EPEC registrado ou FS-DA impresso), aguardando transmissao */",
+                "title": "Emitida em contingencia (EPEC registrado ou FS-DA impresso), aguardando transmissao"
+            },
+            {
+                "name": "CONTINGENCY_REJECTED",
+                "value": "CONTINGENCY_REJECTED",
+                "doc": "/** Contingencia rejeitada na transmissao posterior */",
+                "title": "Contingencia rejeitada na transmissao posterior"
+            },
+            {
+                "name": "INVALIDATED",
+                "value": "INVALIDATED",
+                "doc": "/** Inutilizada */",
+                "title": "Inutilizada"
+            },
+            {
+                "name": "DISCARDED",
+                "value": "DISCARDED",
+                "doc": "/** Descartada (rejeitada abandonada; numero vai para inutilizacao) */",
+                "title": "Descartada (rejeitada abandonada, o numero vai para inutilizacao)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTBandEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tBand] Bandeira da operadora de cartão. Substitui a antiga tabela nfe_card_brands.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_t_band.php.\n */",
+        "cases": [
+            {
+                "name": "VISA",
+                "value": "01",
+                "doc": "/** Visa */",
+                "title": "Visa"
+            },
+            {
+                "name": "MASTERCARD",
+                "value": "02",
+                "doc": "/** Mastercard */",
+                "title": "Mastercard"
+            },
+            {
+                "name": "AMERICAN_EXPRESS",
+                "value": "03",
+                "doc": "/** American Express */",
+                "title": "American Express"
+            },
+            {
+                "name": "SOROCRED",
+                "value": "04",
+                "doc": "/** Sorocred */",
+                "title": "Sorocred"
+            },
+            {
+                "name": "DINERS_CLUB",
+                "value": "05",
+                "doc": "/** Diners Club */",
+                "title": "Diners Club"
+            },
+            {
+                "name": "ELO",
+                "value": "06",
+                "doc": "/** Elo */",
+                "title": "Elo"
+            },
+            {
+                "name": "HIPERCARD",
+                "value": "07",
+                "doc": "/** Hipercard */",
+                "title": "Hipercard"
+            },
+            {
+                "name": "AURA",
+                "value": "08",
+                "doc": "/** Aura */",
+                "title": "Aura"
+            },
+            {
+                "name": "CABAL",
+                "value": "09",
+                "doc": "/** Cabal */",
+                "title": "Cabal"
+            },
+            {
+                "name": "ALELO",
+                "value": "10",
+                "doc": "/** Alelo */",
+                "title": "Alelo"
+            },
+            {
+                "name": "BANES_CARD",
+                "value": "11",
+                "doc": "/** Banes Card */",
+                "title": "Banes Card"
+            },
+            {
+                "name": "CALCARD",
+                "value": "12",
+                "doc": "/** CalCard */",
+                "title": "CalCard"
+            },
+            {
+                "name": "CREDZ",
+                "value": "13",
+                "doc": "/** Credz */",
+                "title": "Credz"
+            },
+            {
+                "name": "DISCOVER",
+                "value": "14",
+                "doc": "/** Discover */",
+                "title": "Discover"
+            },
+            {
+                "name": "GOODCARD",
+                "value": "15",
+                "doc": "/** GoodCard */",
+                "title": "GoodCard"
+            },
+            {
+                "name": "GREENCARD",
+                "value": "16",
+                "doc": "/** GreenCard */",
+                "title": "GreenCard"
+            },
+            {
+                "name": "HIPER",
+                "value": "17",
+                "doc": "/** Hiper */",
+                "title": "Hiper"
+            },
+            {
+                "name": "JCB",
+                "value": "18",
+                "doc": "/** JCB */",
+                "title": "JCB"
+            },
+            {
+                "name": "MAIS",
+                "value": "19",
+                "doc": "/** Mais */",
+                "title": "Mais"
+            },
+            {
+                "name": "MAXVAN",
+                "value": "20",
+                "doc": "/** MaxVan */",
+                "title": "MaxVan"
+            },
+            {
+                "name": "POLICARD",
+                "value": "21",
+                "doc": "/** Policard */",
+                "title": "Policard"
+            },
+            {
+                "name": "REDECOMPRAS",
+                "value": "22",
+                "doc": "/** RedeCompras */",
+                "title": "RedeCompras"
+            },
+            {
+                "name": "SODEXO",
+                "value": "23",
+                "doc": "/** Sodexo */",
+                "title": "Sodexo"
+            },
+            {
+                "name": "VALECARD",
+                "value": "24",
+                "doc": "/** ValeCard */",
+                "title": "ValeCard"
+            },
+            {
+                "name": "VEROCHEQUE",
+                "value": "25",
+                "doc": "/** Verocheque */",
+                "title": "Verocheque"
+            },
+            {
+                "name": "VR",
+                "value": "26",
+                "doc": "/** VR */",
+                "title": "VR"
+            },
+            {
+                "name": "TICKET",
+                "value": "27",
+                "doc": "/** Ticket */",
+                "title": "Ticket"
+            },
+            {
+                "name": "OTHER",
+                "value": "99",
+                "doc": "/** Outros */",
+                "title": "Outros"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTPagEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tPag] Meio de pagamento. Substitui a antiga tabela nfe_payment_methods (as flags viraram\n * métodos).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_t_pag.php.\n */",
+        "cases": [
+            {
+                "name": "CASH",
+                "value": "01",
+                "doc": "/** Dinheiro */",
+                "title": "Dinheiro"
+            },
+            {
+                "name": "CHECK",
+                "value": "02",
+                "doc": "/** Cheque */",
+                "title": "Cheque"
+            },
+            {
+                "name": "CREDIT_CARD",
+                "value": "03",
+                "doc": "/** Cartão de Crédito */",
+                "title": "Cartão de Crédito"
+            },
+            {
+                "name": "DEBIT_CARD",
+                "value": "04",
+                "doc": "/** Cartão de Débito */",
+                "title": "Cartão de Débito"
+            },
+            {
+                "name": "STORE_CARD",
+                "value": "05",
+                "doc": "/** Cartão da Loja (Private Label), Crediário Digital, Outros Crediários */",
+                "title": "Cartão da Loja (Private Label), Crediário Digital, Outros Crediários"
+            },
+            {
+                "name": "FOOD_VOUCHER",
+                "value": "10",
+                "doc": "/** Vale Alimentação */",
+                "title": "Vale Alimentação"
+            },
+            {
+                "name": "MEAL_VOUCHER",
+                "value": "11",
+                "doc": "/** Vale Refeição */",
+                "title": "Vale Refeição"
+            },
+            {
+                "name": "GIFT_VOUCHER",
+                "value": "12",
+                "doc": "/** Vale Presente */",
+                "title": "Vale Presente"
+            },
+            {
+                "name": "FUEL_VOUCHER",
+                "value": "13",
+                "doc": "/** Vale Combustível */",
+                "title": "Vale Combustível"
+            },
+            {
+                "name": "TRADE_BILL",
+                "value": "14",
+                "doc": "/** Duplicata Mercantil */",
+                "title": "Duplicata Mercantil"
+            },
+            {
+                "name": "BANK_SLIP",
+                "value": "15",
+                "doc": "/** Boleto Bancário */",
+                "title": "Boleto Bancário"
+            },
+            {
+                "name": "BANK_DEPOSIT",
+                "value": "16",
+                "doc": "/** Depósito Bancário */",
+                "title": "Depósito Bancário"
+            },
+            {
+                "name": "PIX_DYNAMIC",
+                "value": "17",
+                "doc": "/** Pagamento Instantâneo (PIX) - Dinâmico */",
+                "title": "Pagamento Instantâneo (PIX) - Dinâmico"
+            },
+            {
+                "name": "BANK_TRANSFER_DIGITAL_WALLET",
+                "value": "18",
+                "doc": "/** Transferência bancária, Carteira Digital */",
+                "title": "Transferência bancária, Carteira Digital"
+            },
+            {
+                "name": "LOYALTY_CASHBACK",
+                "value": "19",
+                "doc": "/** Programa de fidelidade, Cashback, Crédito Virtual */",
+                "title": "Programa de fidelidade, Cashback, Crédito Virtual"
+            },
+            {
+                "name": "PIX_STATIC",
+                "value": "20",
+                "doc": "/** Pagamento Instantâneo (PIX) - Estático */",
+                "title": "Pagamento Instantâneo (PIX) - Estático"
+            },
+            {
+                "name": "STORE_CREDIT",
+                "value": "21",
+                "doc": "/** Crédito em Loja */",
+                "title": "Crédito em Loja"
+            },
+            {
+                "name": "ELECTRONIC_PAYMENT_NOT_INFORMED",
+                "value": "22",
+                "doc": "/** Pagamento Eletrônico não Informado - falha de hardware do sistema emissor */",
+                "title": "Pagamento Eletrônico não Informado - falha de hardware do sistema emissor"
+            },
+            {
+                "name": "NO_PAYMENT",
+                "value": "90",
+                "doc": "/** Sem Pagamento */",
+                "title": "Sem Pagamento"
+            },
+            {
+                "name": "DEFERRED_PAYMENT",
+                "value": "91",
+                "doc": "/** Pagamento Posterior */",
+                "title": "Pagamento Posterior"
+            },
+            {
+                "name": "NFF_SPECIAL_REGIME",
+                "value": "98",
+                "doc": "/** Regime Especial NFF */",
+                "title": "Regime Especial NFF"
+            },
+            {
+                "name": "OTHER",
+                "value": "99",
+                "doc": "/** Outros */",
+                "title": "Outros"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpAlczfmCbsEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpALCZFMCBS] Enquadramento na ALC/ZFM para alíquota zero da CBS.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_alczfm_cbs.php.\n */",
+        "cases": [
+            {
+                "name": "WITHOUT_INDUSTRIAL_PROCESS",
+                "value": "1",
+                "doc": "/** Área incentivada sem processo industrial Suframa */",
+                "title": "Área incentivada sem processo industrial Suframa"
+            },
+            {
+                "name": "WITH_INDUSTRIAL_PROCESS",
+                "value": "2",
+                "doc": "/** Com processo industrial aprovado na Suframa */",
+                "title": "Com processo industrial aprovado na Suframa"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpArmaEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpArma] Tipo da arma.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_arma.php.\n */",
+        "cases": [
+            {
+                "name": "PERMITTED_USE",
+                "value": "0",
+                "doc": "/** Uso permitido */",
+                "title": "Uso permitido"
+            },
+            {
+                "name": "RESTRICTED_USE",
+                "value": "1",
+                "doc": "/** Uso restrito */",
+                "title": "Uso restrito"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpAtoEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpAto] Tipo do ato concessório (indProc=0).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_ato.php.\n */",
+        "cases": [
+            {
+                "name": "AGREEMENT_TERM",
+                "value": "08",
+                "doc": "/** Termo de Acordo */",
+                "title": "Termo de Acordo"
+            },
+            {
+                "name": "SPECIAL_REGIME",
+                "value": "10",
+                "doc": "/** Regime Especial */",
+                "title": "Regime Especial"
+            },
+            {
+                "name": "SPECIFIC_AUTHORIZATION",
+                "value": "12",
+                "doc": "/** Autorização específica */",
+                "title": "Autorização específica"
+            },
+            {
+                "name": "SINIEF_ADJUSTMENT",
+                "value": "14",
+                "doc": "/** Ajuste SINIEF */",
+                "title": "Ajuste SINIEF"
+            },
+            {
+                "name": "ICMS_AGREEMENT",
+                "value": "15",
+                "doc": "/** Convênio ICMS */",
+                "title": "Convênio ICMS"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpCredPresIbsZfmEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpCredPresIBSZFM] Crédito presumido de IBS na ZFM (art. 450 §1º LC 214/25).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_cred_pres_ibs_zfm.php.\n */",
+        "cases": [
+            {
+                "name": "NONE",
+                "value": "0",
+                "doc": "/** Sem crédito presumido */",
+                "title": "Sem crédito presumido"
+            },
+            {
+                "name": "FINAL_CONSUMPTION",
+                "value": "1",
+                "doc": "/** Bens de consumo final (55%) */",
+                "title": "Bens de consumo final (55%)"
+            },
+            {
+                "name": "CAPITAL_GOODS",
+                "value": "2",
+                "doc": "/** Bens de capital (75%) */",
+                "title": "Bens de capital (75%)"
+            },
+            {
+                "name": "INTERMEDIATE_GOODS",
+                "value": "3",
+                "doc": "/** Bens intermediários (90,25%) */",
+                "title": "Bens intermediários (90,25%)"
+            },
+            {
+                "name": "IT_AND_OTHERS",
+                "value": "4",
+                "doc": "/** Bens de informática e outros (100%) */",
+                "title": "Bens de informática e outros (100%)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpEmisEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpEmis] Forma de emissão.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_emis.php.\n */",
+        "cases": [
+            {
+                "name": "NORMAL",
+                "value": "1",
+                "doc": "/** Emissão normal */",
+                "title": "Emissão normal"
+            },
+            {
+                "name": "EPEC",
+                "value": "4",
+                "doc": "/** Contingência EPEC */",
+                "title": "Contingência EPEC"
+            },
+            {
+                "name": "FS_DA",
+                "value": "5",
+                "doc": "/** Contingência FS-DA */",
+                "title": "Contingência FS-DA"
+            },
+            {
+                "name": "SVC_AN",
+                "value": "6",
+                "doc": "/** Contingência SVC-AN */",
+                "title": "Contingência SVC-AN"
+            },
+            {
+                "name": "SVC_RS",
+                "value": "7",
+                "doc": "/** Contingência SVC-RS */",
+                "title": "Contingência SVC-RS"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpEnteGovEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpEnteGov] Ente governamental da compra governamental.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_ente_gov.php.\n */",
+        "cases": [
+            {
+                "name": "UNION",
+                "value": "1",
+                "doc": "/** União */",
+                "title": "União"
+            },
+            {
+                "name": "STATE",
+                "value": "2",
+                "doc": "/** Estado */",
+                "title": "Estado"
+            },
+            {
+                "name": "FEDERAL_DISTRICT",
+                "value": "3",
+                "doc": "/** Distrito Federal */",
+                "title": "Distrito Federal"
+            },
+            {
+                "name": "MUNICIPALITY",
+                "value": "4",
+                "doc": "/** Município */",
+                "title": "Município"
+            },
+            {
+                "name": "PUBLIC_CONSORTIUM",
+                "value": "5",
+                "doc": "/** Consórcio público */",
+                "title": "Consórcio público"
+            },
+            {
+                "name": "IBS_MANAGEMENT_COMMITTEE",
+                "value": "6",
+                "doc": "/** Comitê Gestor do IBS */",
+                "title": "Comitê Gestor do IBS"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpGuiaEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpGuia] Tipo da guia de trânsito (agropecuário).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_guia.php.\n */",
+        "cases": [
+            {
+                "name": "GTA",
+                "value": "1",
+                "doc": "/** GTA — Guia de Trânsito Animal */",
+                "title": "GTA — Guia de Trânsito Animal"
+            },
+            {
+                "name": "TTA",
+                "value": "2",
+                "doc": "/** TTA — Termo de Trânsito Animal */",
+                "title": "TTA — Termo de Trânsito Animal"
+            },
+            {
+                "name": "DTA",
+                "value": "3",
+                "doc": "/** DTA — Documento de Trânsito Animal */",
+                "title": "DTA — Documento de Trânsito Animal"
+            },
+            {
+                "name": "ATV",
+                "value": "4",
+                "doc": "/** ATV — Autorização de Trânsito Vegetal */",
+                "title": "ATV — Autorização de Trânsito Vegetal"
+            },
+            {
+                "name": "PTV",
+                "value": "5",
+                "doc": "/** PTV — Permissão de Trânsito Vegetal */",
+                "title": "PTV — Permissão de Trânsito Vegetal"
+            },
+            {
+                "name": "GTV",
+                "value": "6",
+                "doc": "/** GTV — Guia de Trânsito Vegetal */",
+                "title": "GTV — Guia de Trânsito Vegetal"
+            },
+            {
+                "name": "FOREST_GUIDE",
+                "value": "7",
+                "doc": "/** Guia Florestal (DOF, SisFlora, SIAM) */",
+                "title": "Guia Florestal (DOF, SisFlora, SIAM)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpImpEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpImp] Formato do DANFE.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_imp.php.\n */",
+        "cases": [
+            {
+                "name": "NO_DANFE",
+                "value": "0",
+                "doc": "/** Sem geração de DANFE */",
+                "title": "Sem geração de DANFE"
+            },
+            {
+                "name": "PORTRAIT",
+                "value": "1",
+                "doc": "/** DANFE retrato */",
+                "title": "DANFE retrato"
+            },
+            {
+                "name": "LANDSCAPE",
+                "value": "2",
+                "doc": "/** DANFE paisagem */",
+                "title": "DANFE paisagem"
+            },
+            {
+                "name": "SIMPLIFIED",
+                "value": "3",
+                "doc": "/** DANFE simplificado */",
+                "title": "DANFE simplificado"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpIntegraEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpIntegra] Integração do pagamento com o sistema.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_integra.php.\n */",
+        "cases": [
+            {
+                "name": "INTEGRATED",
+                "value": "1",
+                "doc": "/** Pagamento integrado (TEF, POS integrado, e-commerce) */",
+                "title": "Pagamento integrado (TEF, POS integrado, e-commerce)"
+            },
+            {
+                "name": "NOT_INTEGRATED",
+                "value": "2",
+                "doc": "/** Pagamento não integrado (POS) */",
+                "title": "Pagamento não integrado (POS)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpIntermedioEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpIntermedio] Forma de importação.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_intermedio.php.\n */",
+        "cases": [
+            {
+                "name": "OWN_ACCOUNT",
+                "value": "1",
+                "doc": "/** Por conta própria */",
+                "title": "Por conta própria"
+            },
+            {
+                "name": "ACCOUNT_AND_ORDER",
+                "value": "2",
+                "doc": "/** Por conta e ordem */",
+                "title": "Por conta e ordem"
+            },
+            {
+                "name": "ORDER",
+                "value": "3",
+                "doc": "/** Por encomenda */",
+                "title": "Por encomenda"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfCreditoEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpNFCredito] Tipo de nota de crédito (finNFe=5).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_nf_credito.php.\n */",
+        "cases": [
+            {
+                "name": "FINE_AND_INTEREST",
+                "value": "01",
+                "doc": "/** Multa e juros */",
+                "title": "Multa e juros"
+            },
+            {
+                "name": "ZFM_IBS_PRESUMED_CREDIT",
+                "value": "02",
+                "doc": "/** Apropriação de crédito presumido de IBS sobre o saldo devedor na ZFM */",
+                "title": "Apropriação de crédito presumido de IBS sobre o saldo devedor na ZFM"
+            },
+            {
+                "name": "DELIVERY_REFUSAL_RETURN",
+                "value": "03",
+                "doc": "/** Retorno por recusa na entrega ou não localização do destinatário */",
+                "title": "Retorno por recusa na entrega ou não localização do destinatário"
+            },
+            {
+                "name": "VALUE_REDUCTION",
+                "value": "04",
+                "doc": "/** Redução de valores */",
+                "title": "Redução de valores"
+            },
+            {
+                "name": "SUCCESSION_CREDIT_TRANSFER",
+                "value": "05",
+                "doc": "/** Transferência de crédito na sucessão */",
+                "title": "Transferência de crédito na sucessão"
+            },
+            {
+                "name": "PARTIAL_DELIVERY_REFUSAL",
+                "value": "06",
+                "doc": "/** Retorno por recusa parcial na entrega */",
+                "title": "Retorno por recusa parcial na entrega"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfDebitoEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpNFDebito] Tipo de nota de débito (finNFe=6).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_nf_debito.php.\n */",
+        "cases": [
+            {
+                "name": "COOPERATIVE_CREDIT_TRANSFER",
+                "value": "01",
+                "doc": "/** Transferência de créditos para cooperativas */",
+                "title": "Transferência de créditos para cooperativas"
+            },
+            {
+                "name": "EXEMPT_OUTPUT_CREDIT_ANNULMENT",
+                "value": "02",
+                "doc": "/** Anulação de crédito por saídas imunes/isentas */",
+                "title": "Anulação de crédito por saídas imunes/isentas"
+            },
+            {
+                "name": "UNPROCESSED_INVOICE_DEBITS",
+                "value": "03",
+                "doc": "/** Débitos de notas fiscais não processadas na apuração */",
+                "title": "Débitos de notas fiscais não processadas na apuração"
+            },
+            {
+                "name": "FINE_AND_INTEREST",
+                "value": "04",
+                "doc": "/** Multa e juros */",
+                "title": "Multa e juros"
+            },
+            {
+                "name": "SUCCESSION_CREDIT_TRANSFER",
+                "value": "05",
+                "doc": "/** Transferência de crédito na sucessão */",
+                "title": "Transferência de crédito na sucessão"
+            },
+            {
+                "name": "ADVANCE_PAYMENT",
+                "value": "06",
+                "doc": "/** Pagamento antecipado */",
+                "title": "Pagamento antecipado"
+            },
+            {
+                "name": "INVENTORY_LOSS",
+                "value": "07",
+                "doc": "/** Perda em estoque */",
+                "title": "Perda em estoque"
+            },
+            {
+                "name": "SIMPLES_DISQUALIFICATION",
+                "value": "08",
+                "doc": "/** Desenquadramento do Simples Nacional */",
+                "title": "Desenquadramento do Simples Nacional"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpNfEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpNF] Tipo da operação.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_nf.php.\n */",
+        "cases": [
+            {
+                "name": "INBOUND",
+                "value": "0",
+                "doc": "/** Entrada */",
+                "title": "Entrada"
+            },
+            {
+                "name": "OUTBOUND",
+                "value": "1",
+                "doc": "/** Saída */",
+                "title": "Saída"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpOpVeicEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpOp] Tipo da operação com veículo.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_op_veic.php.\n */",
+        "cases": [
+            {
+                "name": "OTHER",
+                "value": "0",
+                "doc": "/** Outros */",
+                "title": "Outros"
+            },
+            {
+                "name": "DEALER_SALE",
+                "value": "1",
+                "doc": "/** Venda concessionária */",
+                "title": "Venda concessionária"
+            },
+            {
+                "name": "DIRECT_BILLING",
+                "value": "2",
+                "doc": "/** Faturamento direto para consumidor final */",
+                "title": "Faturamento direto para consumidor final"
+            },
+            {
+                "name": "DIRECT_SALE",
+                "value": "3",
+                "doc": "/** Venda direta para grandes consumidores */",
+                "title": "Venda direta para grandes consumidores"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpOperGovEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpOperGov] Tipo de operação com o ente governamental.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_oper_gov.php.\n */",
+        "cases": [
+            {
+                "name": "SUPPLY_LATER_PAYMENT",
+                "value": "1",
+                "doc": "/** Fornecimento com pagamento posterior */",
+                "title": "Fornecimento com pagamento posterior"
+            },
+            {
+                "name": "RECEIPT_SUPPLY_DONE",
+                "value": "2",
+                "doc": "/** Recebimento com fornecimento já realizado */",
+                "title": "Recebimento com fornecimento já realizado"
+            },
+            {
+                "name": "SUPPLY_PAYMENT_DONE",
+                "value": "3",
+                "doc": "/** Fornecimento com pagamento já realizado */",
+                "title": "Fornecimento com pagamento já realizado"
+            },
+            {
+                "name": "RECEIPT_LATER_SUPPLY",
+                "value": "4",
+                "doc": "/** Recebimento com fornecimento posterior */",
+                "title": "Recebimento com fornecimento posterior"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpRestEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpRest] Restrição do veículo.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_rest.php.\n */",
+        "cases": [
+            {
+                "name": "NONE",
+                "value": "0",
+                "doc": "/** Não há */",
+                "title": "Não há"
+            },
+            {
+                "name": "FIDUCIARY_ALIENATION",
+                "value": "1",
+                "doc": "/** Alienação fiduciária */",
+                "title": "Alienação fiduciária"
+            },
+            {
+                "name": "COMMERCIAL_LEASE",
+                "value": "2",
+                "doc": "/** Arrendamento mercantil */",
+                "title": "Arrendamento mercantil"
+            },
+            {
+                "name": "RETENTION_OF_TITLE",
+                "value": "3",
+                "doc": "/** Reserva de domínio */",
+                "title": "Reserva de domínio"
+            },
+            {
+                "name": "PLEDGE",
+                "value": "4",
+                "doc": "/** Penhor de veículos */",
+                "title": "Penhor de veículos"
+            },
+            {
+                "name": "OTHER",
+                "value": "9",
+                "doc": "/** Outras */",
+                "title": "Outras"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeTpViaTranspEnum": {
+        "backing": "string",
+        "doc": "/**\n * [tpViaTransp] Via de transporte internacional (DI).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_tp_via_transp.php.\n */",
+        "cases": [
+            {
+                "name": "MARITIME",
+                "value": "1",
+                "doc": "/** Marítima */",
+                "title": "Marítima"
+            },
+            {
+                "name": "RIVER",
+                "value": "2",
+                "doc": "/** Fluvial */",
+                "title": "Fluvial"
+            },
+            {
+                "name": "LAKE",
+                "value": "3",
+                "doc": "/** Lacustre */",
+                "title": "Lacustre"
+            },
+            {
+                "name": "AIR",
+                "value": "4",
+                "doc": "/** Aérea */",
+                "title": "Aérea"
+            },
+            {
+                "name": "POSTAL",
+                "value": "5",
+                "doc": "/** Postal */",
+                "title": "Postal"
+            },
+            {
+                "name": "RAILWAY",
+                "value": "6",
+                "doc": "/** Ferroviária */",
+                "title": "Ferroviária"
+            },
+            {
+                "name": "ROAD",
+                "value": "7",
+                "doc": "/** Rodoviária */",
+                "title": "Rodoviária"
+            },
+            {
+                "name": "PIPELINE_GRID",
+                "value": "8",
+                "doc": "/** Conduto / rede de transmissão */",
+                "title": "Conduto / rede de transmissão"
+            },
+            {
+                "name": "OWN_MEANS",
+                "value": "9",
+                "doc": "/** Meios próprios */",
+                "title": "Meios próprios"
+            },
+            {
+                "name": "FICTITIOUS",
+                "value": "10",
+                "doc": "/** Entrada/saída ficta */",
+                "title": "Entrada/saída ficta"
+            },
+            {
+                "name": "COURIER",
+                "value": "11",
+                "doc": "/** Courier */",
+                "title": "Courier"
+            },
+            {
+                "name": "HAND_CARRIED",
+                "value": "12",
+                "doc": "/** Em mãos */",
+                "title": "Em mãos"
+            },
+            {
+                "name": "TOWED",
+                "value": "13",
+                "doc": "/** Por reboque */",
+                "title": "Por reboque"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeVinEnum": {
+        "backing": "string",
+        "doc": "/**\n * [VIN] Condição do VIN.\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_vin.php.\n */",
+        "cases": [
+            {
+                "name": "REMARKED",
+                "value": "R",
+                "doc": "/** Remarcado */",
+                "title": "Remarcado"
+            },
+            {
+                "name": "NORMAL",
+                "value": "N",
+                "doc": "/** Normal */",
+                "title": "Normal"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Sefaz\\Shared\\Enums\\SefazAuthorizerEnum": {
+        "backing": "string",
+        "doc": "/**\n * Autorizador vigiado por um disjuntor (sem coluna; mantido em Cache).\n *\n * - `ORIGIN`: a SEFAZ autorizadora da UF do emitente — um disjuntor por UF + `tp_amb`;\n * - `SVC_AN` / `SVC_RS`: a SEFAZ Virtual de Contingencia — um disjuntor por SVC + `tp_amb`\n *   (atende varias UFs). 113/114 no `serviceStatus` da SVC = desativada pela origem.\n *\n * String-backed: o valor do case e o literal publicado em `GET sefaz/status` e nos webhooks.\n */",
+        "cases": [
+            {
+                "name": "ORIGIN",
+                "value": "ORIGIN",
+                "doc": "/** SEFAZ autorizadora de origem da UF */",
+                "title": null
+            },
+            {
+                "name": "SVC_AN",
+                "value": "SVC_AN",
+                "doc": "/** SEFAZ Virtual de Contingencia do Ambiente Nacional (tpEmis 6) */",
+                "title": null
+            },
+            {
+                "name": "SVC_RS",
+                "value": "SVC_RS",
+                "doc": "/** SEFAZ Virtual de Contingencia do RS (tpEmis 7) */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Sefaz\\Shared\\Enums\\SefazCircuitStatusEnum": {
+        "backing": "string",
+        "doc": "/**\n * Estado do disjuntor da SEFAZ por autorizador (origem da UF ou SVC) e ambiente (sem coluna;\n * mantido em Cache).\n *\n * String-backed: o valor do case e o literal gravado na coluna (ENUM nativo do MySQL).\n */",
+        "cases": [
+            {
+                "name": "CLOSED",
+                "value": "CLOSED",
+                "doc": "/** Fechado: SEFAZ disponivel, emissao normal */",
+                "title": null
+            },
+            {
+                "name": "OPEN",
+                "value": "OPEN",
+                "doc": "/** Aberto: autorizador indisponivel (origem → contingencia SVC; SVC → nao usar) */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\WebhookEvent\\Shared\\Enums\\WebhookDeliveryStatusEnum": {
+        "backing": "string",
+        "doc": "/**\n * Estado de uma entrega de webhook (coluna `webhook_deliveries.status`).\n *\n * String-backed: o valor do case e o literal gravado na coluna (ENUM nativo do MySQL).\n */",
+        "cases": [
+            {
+                "name": "PENDING",
+                "value": "PENDING",
+                "doc": "/** Agendada */",
+                "title": null
+            },
+            {
+                "name": "SUCCEEDED",
+                "value": "SUCCEEDED",
+                "doc": "/** Entregue (resposta 2xx) */",
+                "title": null
+            },
+            {
+                "name": "FAILED",
+                "value": "FAILED",
+                "doc": "/** Falhou, havera nova tentativa */",
+                "title": null
+            },
+            {
+                "name": "EXHAUSTED",
+                "value": "EXHAUSTED",
+                "doc": "/** Tentativas esgotadas */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\WebhookEvent\\Shared\\Enums\\WebhookEventTypeEnum": {
+        "backing": "string",
+        "doc": "/**\n * Tipo de evento de webhook (coluna `webhook_events.event_type`).\n *\n * String-backed: o valor do case e o literal gravado na coluna (ENUM nativo do MySQL).\n */",
+        "cases": [
+            {
+                "name": "NFE_AUTHORIZED",
+                "value": "nfe.authorized",
+                "doc": "/** NF-e autorizada */",
+                "title": null
+            },
+            {
+                "name": "NFE_REJECTED",
+                "value": "nfe.rejected",
+                "doc": "/** NF-e rejeitada */",
+                "title": null
+            },
+            {
+                "name": "NFE_DENIED",
+                "value": "nfe.denied",
+                "doc": "/** NF-e denegada */",
+                "title": null
+            },
+            {
+                "name": "NFE_CONTINGENCY",
+                "value": "nfe.contingency",
+                "doc": "/** NF-e emitida em contingencia (EPEC registrado ou FS-DA impresso), aguardando transmissao */",
+                "title": null
+            },
+            {
+                "name": "NFE_CONTINGENCY_REJECTED",
+                "value": "nfe.contingency_rejected",
+                "doc": "/** NF-e em contingencia rejeitada na transmissao posterior */",
+                "title": null
+            },
+            {
+                "name": "NFE_EPEC_REGISTERED",
+                "value": "nfe.epec_registered",
+                "doc": "/** Evento EPEC (110140) registrado no Ambiente Nacional */",
+                "title": null
+            },
+            {
+                "name": "NFE_CANCELED",
+                "value": "nfe.canceled",
+                "doc": "/** NF-e cancelada */",
+                "title": null
+            },
+            {
+                "name": "NFE_CANCELLATION_REJECTED",
+                "value": "nfe.cancellation_rejected",
+                "doc": "/** Cancelamento da NF-e rejeitado */",
+                "title": null
+            },
+            {
+                "name": "NFE_CORRECTION_LETTER",
+                "value": "nfe.correction_letter",
+                "doc": "/** Carta de correcao (CC-e 110110) registrada */",
+                "title": null
+            },
+            {
+                "name": "NFE_CORRECTION_LETTER_REJECTED",
+                "value": "nfe.correction_letter_rejected",
+                "doc": "/** Carta de correcao (CC-e 110110) rejeitada */",
+                "title": null
+            },
+            {
+                "name": "NFE_ATTENTION_REQUIRED",
+                "value": "nfe.attention_required",
+                "doc": "/**\n     * NF-e sem desfecho automatico (recuperacao esgotada, contingencia vencida, orfa sem\n     * conciliacao — `reason` `ORPHAN_UNRESOLVED`...): exige acao\n     */",
+                "title": null
+            },
+            {
+                "name": "NFE_INVALIDATED",
+                "value": "nfe.invalidated",
+                "doc": "/** Numero da NF-e inutilizado */",
+                "title": null
+            },
+            {
+                "name": "NFE_DISCARDED",
+                "value": "nfe.discarded",
+                "doc": "/** NF-e rejeitada descartada pelo integrador (o numero vai para inutilizacao) */",
+                "title": null
+            },
+            {
+                "name": "INVALIDATION_APPROVED",
+                "value": "invalidation.approved",
+                "doc": "/** Inutilizacao homologada */",
+                "title": null
+            },
+            {
+                "name": "INVALIDATION_REJECTED",
+                "value": "invalidation.rejected",
+                "doc": "/** Inutilizacao rejeitada */",
+                "title": null
+            },
+            {
+                "name": "CERTIFICATE_EXPIRING",
+                "value": "certificate.expiring",
+                "doc": "/** Certificado digital perto do vencimento */",
+                "title": null
+            },
+            {
+                "name": "CERTIFICATE_EXPIRED",
+                "value": "certificate.expired",
+                "doc": "/** Certificado digital vencido */",
+                "title": null
+            },
+            {
+                "name": "SEFAZ_CIRCUIT_OPENED",
+                "value": "sefaz.circuit_opened",
+                "doc": "/** Disjuntor da SEFAZ aberto */",
+                "title": null
+            },
+            {
+                "name": "SEFAZ_CIRCUIT_CLOSED",
+                "value": "sefaz.circuit_closed",
+                "doc": "/** Disjuntor da SEFAZ fechado */",
+                "title": null
+            },
+            {
+                "name": "SEFAZ_CONSUMPTION_BLOCKED",
+                "value": "sefaz.consumption_blocked",
+                "doc": "/** Emitente bloqueado pela SEFAZ por consumo indevido (656): chamadas suspensas por 1 h */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Shared\\Enums\\CUfEnum": {
+        "backing": "string",
+        "doc": "/**\n * Codigo IBGE da UF (tag `cUF`, tipo TCodUfIBGE do XSD).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Transversal (nota, documento referenciado, inutilizacao), por isso mora em\n * `app/Shared/Enums`. O case tem o nome da sigla: `UfEnum::{sigla}->cUf()` e o inverso.\n */",
+        "cases": [
+            {
+                "name": "RO",
+                "value": "11",
+                "doc": "/** Rondônia */",
+                "title": null
+            },
+            {
+                "name": "AC",
+                "value": "12",
+                "doc": "/** Acre */",
+                "title": null
+            },
+            {
+                "name": "AM",
+                "value": "13",
+                "doc": "/** Amazonas */",
+                "title": null
+            },
+            {
+                "name": "RR",
+                "value": "14",
+                "doc": "/** Roraima */",
+                "title": null
+            },
+            {
+                "name": "PA",
+                "value": "15",
+                "doc": "/** Pará */",
+                "title": null
+            },
+            {
+                "name": "AP",
+                "value": "16",
+                "doc": "/** Amapá */",
+                "title": null
+            },
+            {
+                "name": "TO",
+                "value": "17",
+                "doc": "/** Tocantins */",
+                "title": null
+            },
+            {
+                "name": "MA",
+                "value": "21",
+                "doc": "/** Maranhão */",
+                "title": null
+            },
+            {
+                "name": "PI",
+                "value": "22",
+                "doc": "/** Piauí */",
+                "title": null
+            },
+            {
+                "name": "CE",
+                "value": "23",
+                "doc": "/** Ceará */",
+                "title": null
+            },
+            {
+                "name": "RN",
+                "value": "24",
+                "doc": "/** Rio Grande do Norte */",
+                "title": null
+            },
+            {
+                "name": "PB",
+                "value": "25",
+                "doc": "/** Paraíba */",
+                "title": null
+            },
+            {
+                "name": "PE",
+                "value": "26",
+                "doc": "/** Pernambuco */",
+                "title": null
+            },
+            {
+                "name": "AL",
+                "value": "27",
+                "doc": "/** Alagoas */",
+                "title": null
+            },
+            {
+                "name": "SE",
+                "value": "28",
+                "doc": "/** Sergipe */",
+                "title": null
+            },
+            {
+                "name": "BA",
+                "value": "29",
+                "doc": "/** Bahia */",
+                "title": null
+            },
+            {
+                "name": "MG",
+                "value": "31",
+                "doc": "/** Minas Gerais */",
+                "title": null
+            },
+            {
+                "name": "ES",
+                "value": "32",
+                "doc": "/** Espírito Santo */",
+                "title": null
+            },
+            {
+                "name": "RJ",
+                "value": "33",
+                "doc": "/** Rio de Janeiro */",
+                "title": null
+            },
+            {
+                "name": "SP",
+                "value": "35",
+                "doc": "/** São Paulo */",
+                "title": null
+            },
+            {
+                "name": "PR",
+                "value": "41",
+                "doc": "/** Paraná */",
+                "title": null
+            },
+            {
+                "name": "SC",
+                "value": "42",
+                "doc": "/** Santa Catarina */",
+                "title": null
+            },
+            {
+                "name": "RS",
+                "value": "43",
+                "doc": "/** Rio Grande do Sul */",
+                "title": null
+            },
+            {
+                "name": "MS",
+                "value": "50",
+                "doc": "/** Mato Grosso do Sul */",
+                "title": null
+            },
+            {
+                "name": "MT",
+                "value": "51",
+                "doc": "/** Mato Grosso */",
+                "title": null
+            },
+            {
+                "name": "GO",
+                "value": "52",
+                "doc": "/** Goiás */",
+                "title": null
+            },
+            {
+                "name": "DF",
+                "value": "53",
+                "doc": "/** Distrito Federal */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Shared\\Enums\\PaginateTypeEnum": {
+        "backing": "int",
+        "doc": null,
+        "cases": [
+            {
+                "name": "CURSOR",
+                "value": 0,
+                "doc": "/** Paginacao por cursor */",
+                "title": null
+            },
+            {
+                "name": "SIMPLE",
+                "value": 1,
+                "doc": "/** Paginacao simples (sem total) */",
+                "title": null
+            },
+            {
+                "name": "NORMAL",
+                "value": 2,
+                "doc": "/** Paginacao completa (com total) */",
+                "title": null
+            },
+            {
+                "name": "NONE",
+                "value": 9,
+                "doc": "/** Sem paginacao */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Shared\\Enums\\TpAmbEnum": {
+        "backing": "string",
+        "doc": "/**\n * Ambiente da SEFAZ (tag `tpAmb`).\n *\n * String-backed: as colunas sao ENUM nativo do MySQL, e em contexto numerico o MySQL\n * compara pelo INDICE do ENUM. Transversal (emitente, notas, eventos), por isso mora em\n * `app/Shared/Enums`.\n */",
+        "cases": [
+            {
+                "name": "PRODUCTION",
+                "value": "1",
+                "doc": "/** Producao */",
+                "title": null
+            },
+            {
+                "name": "HOMOLOGATION",
+                "value": "2",
+                "doc": "/** Homologacao */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Shared\\Enums\\UfEnum": {
+        "backing": "string",
+        "doc": "/**\n * Sigla da UF (tag `UF`, tipos TUf / TUfEmi do XSD).\n *\n * Transversal: emitente, destinatario, transportador e eventos usam a mesma lista, por\n * isso mora em `app/Shared/Enums`. `EX` (exterior) so e aceito onde o XSD usa TUf —\n * o endereco do emitente (TUfEmi) nao aceita `EX`.\n *\n * Os parametros por UF usados pela emissao vivem aqui como metodos (valores sem\n * excecao por UF = default nacional).\n * `EX` nao emite NF-e: os metodos devolvem null/false para ele.\n */",
+        "cases": [
+            {
+                "name": "AC",
+                "value": "AC",
+                "doc": "/** Acre */",
+                "title": null
+            },
+            {
+                "name": "AL",
+                "value": "AL",
+                "doc": "/** Alagoas */",
+                "title": null
+            },
+            {
+                "name": "AM",
+                "value": "AM",
+                "doc": "/** Amazonas */",
+                "title": null
+            },
+            {
+                "name": "AP",
+                "value": "AP",
+                "doc": "/** Amapá */",
+                "title": null
+            },
+            {
+                "name": "BA",
+                "value": "BA",
+                "doc": "/** Bahia */",
+                "title": null
+            },
+            {
+                "name": "CE",
+                "value": "CE",
+                "doc": "/** Ceará */",
+                "title": null
+            },
+            {
+                "name": "DF",
+                "value": "DF",
+                "doc": "/** Distrito Federal */",
+                "title": null
+            },
+            {
+                "name": "ES",
+                "value": "ES",
+                "doc": "/** Espírito Santo */",
+                "title": null
+            },
+            {
+                "name": "GO",
+                "value": "GO",
+                "doc": "/** Goiás */",
+                "title": null
+            },
+            {
+                "name": "MA",
+                "value": "MA",
+                "doc": "/** Maranhão */",
+                "title": null
+            },
+            {
+                "name": "MG",
+                "value": "MG",
+                "doc": "/** Minas Gerais */",
+                "title": null
+            },
+            {
+                "name": "MS",
+                "value": "MS",
+                "doc": "/** Mato Grosso do Sul */",
+                "title": null
+            },
+            {
+                "name": "MT",
+                "value": "MT",
+                "doc": "/** Mato Grosso */",
+                "title": null
+            },
+            {
+                "name": "PA",
+                "value": "PA",
+                "doc": "/** Pará */",
+                "title": null
+            },
+            {
+                "name": "PB",
+                "value": "PB",
+                "doc": "/** Paraíba */",
+                "title": null
+            },
+            {
+                "name": "PE",
+                "value": "PE",
+                "doc": "/** Pernambuco */",
+                "title": null
+            },
+            {
+                "name": "PI",
+                "value": "PI",
+                "doc": "/** Piauí */",
+                "title": null
+            },
+            {
+                "name": "PR",
+                "value": "PR",
+                "doc": "/** Paraná */",
+                "title": null
+            },
+            {
+                "name": "RJ",
+                "value": "RJ",
+                "doc": "/** Rio de Janeiro */",
+                "title": null
+            },
+            {
+                "name": "RN",
+                "value": "RN",
+                "doc": "/** Rio Grande do Norte */",
+                "title": null
+            },
+            {
+                "name": "RO",
+                "value": "RO",
+                "doc": "/** Rondônia */",
+                "title": null
+            },
+            {
+                "name": "RR",
+                "value": "RR",
+                "doc": "/** Roraima */",
+                "title": null
+            },
+            {
+                "name": "RS",
+                "value": "RS",
+                "doc": "/** Rio Grande do Sul */",
+                "title": null
+            },
+            {
+                "name": "SC",
+                "value": "SC",
+                "doc": "/** Santa Catarina */",
+                "title": null
+            },
+            {
+                "name": "SE",
+                "value": "SE",
+                "doc": "/** Sergipe */",
+                "title": null
+            },
+            {
+                "name": "SP",
+                "value": "SP",
+                "doc": "/** São Paulo */",
+                "title": null
+            },
+            {
+                "name": "TO",
+                "value": "TO",
+                "doc": "/** Tocantins */",
+                "title": null
+            },
+            {
+                "name": "EX",
+                "value": "EX",
+                "doc": "/** Exterior */",
+                "title": null
+            }
+        ]
+    },
+    "App\\Shared\\Libraries\\NfeLib\\Adapters\\Base\\Danfe\\Enums\\NfeDanfeLayoutEnum": {
+        "backing": "string",
+        "doc": "/**\n * Leiaute do DANFE (techspec §5.4/§8.7). Nulo no `DanfeDto` = o do `ide/tpImp` do XML (1 →\n * retrato, 2 → paisagem, 3 → simplificado).\n *\n * Sem `EnumTrait` de proposito: a lib nao depende de nada do projeto fora da propria pasta (portabilidade).\n */",
+        "cases": [
+            {
+                "name": "PORTRAIT",
+                "value": "portrait",
+                "doc": "/** DANFE A4 retrato (`tpImp = 1`) */",
+                "title": null
+            },
+            {
+                "name": "LANDSCAPE",
+                "value": "landscape",
+                "doc": "/** DANFE A4 paisagem (`tpImp = 2`) */",
+                "title": null
+            },
+            {
+                "name": "SIMPLIFIED",
+                "value": "simplified",
+                "doc": "/** DANFE simplificado (`tpImp = 3`); aceita cStat 100/150/120 (D-13) e nao admite tpEmis 4/5 */",
+                "title": null
+            },
+            {
+                "name": "LABEL",
+                "value": "label",
+                "doc": "/** DANFE etiqueta */",
+                "title": null
+            }
+        ]
+    }
+}

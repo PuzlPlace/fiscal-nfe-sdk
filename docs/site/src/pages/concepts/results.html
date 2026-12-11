@@ -1,0 +1,121 @@
+<article>
+<h1>Resultados e erros</h1>
+<p class="subtitle">
+  Toda operação devolve um DTO de resultado. O SDK não lança exceção por falha da API ou da
+  rede: você olha <code>has_error</code> e decide.
+</p>
+
+<h2 id="anatomy">Anatomia do resultado</h2>
+<p>Todo retorno estende <code>FiscalNfeSdkResultDto</code>:</p>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>bool $has_error</code></td><td><code>true</code> em qualquer falha: API, rede ou validação local.</td></tr>
+<tr><td><code>string $error_code</code></td><td><code>FNE-3001</code>, <code>NOT_FOUND</code>, <code>CONNECTION_FAILED</code>... Vazio no sucesso.</td></tr>
+<tr><td><code>string $error_message</code></td><td>Mensagem da API (em português), para log e tela.</td></tr>
+<tr><td><code>array $errors</code></td><td>Erros por campo, em notação de ponto: <code>['nfe_items.0.cfop' => ['...']]</code>.</td></tr>
+<tr><td><code>int $http_status</code></td><td>Status da resposta (200, 202, 409...).</td></tr>
+<tr><td><code>string $message</code></td><td>Mensagem de sucesso da API (ex.: "NF-e recebida para processamento.").</td></tr>
+</tbody>
+</table>
+</div>
+<p>E o dado da operação numa propriedade própria, <code>null</code> quando há erro:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Retorno</th><th>Dado</th><th>Operações</th></tr></thead>
+<tbody>
+<tr><td><code>FiscalNfeSdkNfeResultDto</code></td><td><code>$nfe</code></td><td>nfeCreate, nfeFind, nfeSync, nfeCancel, nfeCorrectionLetter, nfeDiscard</td></tr>
+<tr><td><code>FiscalNfeSdkIssuerResultDto</code></td><td><code>$issuer</code></td><td>issuerUpsert, issuerFind (+ <code>wasCreated()</code>)</td></tr>
+<tr><td><code>FiscalNfeSdkIssuerCertificateResultDto</code></td><td><code>$certificate</code></td><td>issuerCertificateUpsert, issuerCertificateFind (+ <code>wasCreated()</code>)</td></tr>
+<tr><td><code>FiscalNfeSdkInvalidationResultDto</code></td><td><code>$invalidation</code></td><td>invalidationCreate, invalidationFind</td></tr>
+<tr><td><code>FiscalNfeSdkContingencyResultDto</code></td><td><code>$contingency</code></td><td>contingencyCreate</td></tr>
+<tr><td><code>FiscalNfeSdkSefazStatusResultDto</code></td><td><code>$status</code></td><td>sefazStatus</td></tr>
+<tr><td><code>FiscalNfeSdkTaxReferenceVersionsResultDto</code></td><td><code>$datasets</code> (+ <code>versions()</code>)</td><td>taxReferenceVersions</td></tr>
+<tr><td><code>FiscalNfeSdkTaxReferenceResolveResultDto</code></td><td><code>$versions</code>, <code>$items</code></td><td>taxReferenceResolve</td></tr>
+<tr><td><code>*PageResultDto</code></td><td><code>$items</code> + paginação</td><td>issuerList, nfeList, invalidationList, webhookEventList, taxReferenceList</td></tr>
+<tr><td><code>FiscalNfeSdkNfeEventListResultDto</code></td><td><code>$items</code></td><td>nfeEventList</td></tr>
+<tr><td><code>FiscalNfeSdkFileResultDto</code></td><td><code>$content</code>, <code>$content_type</code>, <code>$filename</code></td><td>nfeXml, nfeDanfe, nfePreview, nfeEventXml, nfeEventPdf, invalidationXml</td></tr>
+<tr><td><code>FiscalNfeSdkResultDto</code></td><td>—</td><td>issuerDelete, contingencyDelete (204)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="helpers">Atalhos</h2>
+<div class="table-wrap">
+<table class="api">
+<tbody>
+<tr><td><code>isSuccess(): bool</code></td><td>O contrário de <code>has_error</code>.</td></tr>
+<tr><td><code>isAccepted(): bool</code></td><td>Sucesso 202: aceito para processamento em segundo plano.</td></tr>
+<tr><td><code>getErrorCode(): ?FiscalNfeSdkErrorCodeEnum</code></td><td>O código como enum. <code>Null</code> sem erro ou para um código que esta versão não conhece.</td></tr>
+<tr><td><code>isValidationError(): bool</code></td><td>422.</td></tr>
+<tr><td><code>isNotFound(): bool</code></td><td>404.</td></tr>
+<tr><td><code>isRateLimited(): bool</code></td><td>429.</td></tr>
+<tr><td><code>isServiceUnavailable(): bool</code></td><td>5xx ou falha de rede.</td></tr>
+<tr><td><code>isRetryable(): bool</code></td><td>Repetir a mesma chamada daqui a pouco tende a funcionar.</td></tr>
+<tr><td><code>firstFieldError(): ?string</code></td><td>A primeira mensagem de <code>errors</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkErrorCodeEnum as Code;
+
+$result = FiscalNfeSdk::nfeCreate($dto);
+
+if ($result->has_error) {
+    match ($result->getErrorCode()) {
+        Code::VALIDATION_ERROR => $this->mostrarErros($result->errors),
+        Code::ISSUER_NOT_READY, Code::CERTIFICATE_EXPIRED => $this->avisarFinanceiro($result->error_message),
+        Code::REFERENCE_IN_PROGRESS => $this->tentarDeNovoEmInstantes(),
+        default => $result->isRetryable()
+            ? $this->tentarDeNovoEmInstantes()
+            : throw new RuntimeException($result->error_code.' '.$result->error_message),
+    };
+}</pre>
+</div>
+
+<h2 id="rejection-is-not-an-error">Rejeição da SEFAZ não é erro HTTP</h2>
+<p>
+  Uma nota rejeitada é uma chamada <strong>bem-sucedida</strong> cuja nota está
+  <code>REJECTED</code>. O motivo fica na própria nota:
+</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Onde</th><th>Quando</th></tr></thead>
+<tbody>
+<tr><td><code>$nfe->sefaz->c_stat</code> / <code>x_motivo</code></td><td>A SEFAZ rejeitou (ex.: 225, 539...).</td></tr>
+<tr><td><code>$nfe->last_error</code></td><td>A nota nem foi à SEFAZ: a NfeLib recusou no leiaute (ex.: "det.0.vItem é obrigatório").</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="output-enums">Enums na saída</h2>
+<p>
+  Nos DTOs de resposta, campos de enum são <strong>string</strong> — o valor cru da API — e cada
+  um tem um método <code>*Enum()</code>:
+</p>
+<div class="code"><pre data-lang="php">$nfe->status;          // "AUTHORIZED"
+$nfe->statusEnum();    // FiscalNfeSdkNfeStatusEnum::AUTHORIZED
+$nfe->statusEnum()?->label(); // "Autorizada"
+$nfe->tpEmisEnum();    // FiscalNfeSdkNfeTpEmisEnum::NORMAL</pre>
+</div>
+<div class="callout note">
+  <span class="ico">i</span>
+  <div class="body">
+    <span class="t">Por que não o enum direto?</span>
+    <p>
+      Se a API ganhar um estado novo, um DTO tipado com o enum quebraria o parsing da resposta
+      inteira num projeto com o SDK antigo. Como string, a resposta chega. Só o
+      <code>statusEnum()</code> devolve <code>null</code> para o valor desconhecido.
+    </p>
+  </div>
+</div>
+
+<h2 id="exceptions">A única exceção</h2>
+<p>
+  <code>FiscalNfeSdkConfigurationException</code> (filha de <code>FiscalNfeSdkException</code>, que
+  estende <code>\Exception</code>): URL ou token ausentes, ou o segredo de webhook ausente na
+  verificação. É erro de integração, não de execução — aparece no primeiro uso, em
+  desenvolvimento. Os <code>from()</code> dos DTOs de entrada lançam
+  <code>PzDtoValidationException</code> do PzDto (ver <a href="#input-dtos">Montando os DTOs</a>).
+</p>
+</article>

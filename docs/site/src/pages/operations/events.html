@@ -1,0 +1,101 @@
+<article>
+<h1>Cancelar, CC-e, sync e descarte</h1>
+<p class="subtitle">
+  Cancelamento e carta de correção são <strong>eventos</strong> da NF-e: a API grava o pedido,
+  um job transmite à SEFAZ e o resultado chega por webhook. Aqui também ficam o
+  sincronizar e o descartar.
+</p>
+
+<h2 id="cancel">Cancelar</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\NfeCancel\Dtos\FiscalNfeSdkNfeCancelDto;
+
+$result = FiscalNfeSdk::nfeCancel($nfeId, FiscalNfeSdkNfeCancelDto::make('Cliente desistiu da compra antes da saida'));</pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situação</th><th>Resposta</th></tr></thead>
+<tbody>
+<tr><td>Pedido aceito, ou cancelamento já em andamento</td><td>202 com a nota (ainda <code>AUTHORIZED</code>)</td></tr>
+<tr><td>Nota já <code>CANCELED</code></td><td>200, sem SEFAZ</td></tr>
+<tr><td>Nota fora de <code>AUTHORIZED</code> (inclusive contingência)</td><td>409 <code>FNE-5001</code></td></tr>
+<tr><td>Justificativa curta ou longa</td><td>422 (e o SDK já recusa localmente)</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  A justificativa tem de 15 a 255 caracteres, contados <em>depois</em> de limpar quebras de
+  linha e espaços repetidos — o mesmo que a API faz. O prazo (24 h) não é barrado pela API: fora
+  dele a SEFAZ rejeita e chega <code>nfe.cancellation_rejected</code>.
+</p>
+
+<h2 id="cce">Carta de correção</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\NfeCorrectionLetter\Dtos\FiscalNfeSdkNfeCorrectionLetterDto;
+
+FiscalNfeSdk::nfeCorrectionLetter($nfeId, FiscalNfeSdkNfeCorrectionLetterDto::make(
+    'Onde se le Rua do Deposito 90, leia-se Rua do Deposito 900.',
+));</pre>
+</div>
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">O texto é acumulado</span>
+    <p>
+      Cada CC-e <strong>substitui</strong> a anterior. Mande todas as correções juntas, não só a
+      nova. Máximo de 20 por nota, de 15 a 1000 caracteres.
+    </p>
+  </div>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situação</th><th>Resposta</th></tr></thead>
+<tbody>
+<tr><td>Aceita ou em andamento</td><td>202</td></tr>
+<tr><td>Mesmo texto da CC-e vigente</td><td>200, sem SEFAZ e sem gastar sequência</td></tr>
+<tr><td>Outra CC-e em andamento com texto diferente</td><td>409 <code>FNE-2001</code></td></tr>
+<tr><td>Nota não autorizada, cancelada, ou 20 CC-e já registradas</td><td>409 <code>FNE-5001</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="track">Acompanhar um evento</h2>
+<div class="code"><pre data-lang="php">$events = FiscalNfeSdk::nfeEventList($nfeId);
+
+foreach ($events->items as $event) {
+    $event->tpEventoEnum()?->label();   // "Cancelamento"
+    $event->statusEnum();               // PENDING → SENT → REGISTERED | REJECTED
+    $event->c_stat;                     // retorno da SEFAZ (135, 501...)
+    $event->n_prot_ret;                 // protocolo do EVENTO (n_prot é o da nota)
+}</pre>
+</div>
+
+<h2 id="sync">Sincronizar</h2>
+<div class="code"><pre data-lang="php">$result = FiscalNfeSdk::nfeSync($nfeId); // 202</pre>
+</div>
+<p>
+  Pede que a API resolva a nota agora, sem esperar a varredura: consulta (<code>SENT</code>,
+  <code>IN_QUERY</code>, <code>AUTHORIZED</code>), transmissão da contingência
+  (<code>CONTINGENCY</code>) ou emissão (<code>PENDING</code>, <code>SIGNED</code>). Nos demais
+  estados não faz nada. Emitente bloqueado por consumo indevido → 503 <code>FNE-6001</code>.
+</p>
+<div class="callout warn">
+  <span class="ico">!</span>
+  <div class="body">
+    <span class="t">Não chame em laço</span>
+    <p>
+      A API já recupera notas paradas sozinha. Cada sync pode virar uma consulta à SEFAZ, e o
+      consumo indevido (656) suspende as chamadas do emitente por 1 hora. Use para uma nota
+      que um humano está olhando, não como polling.
+    </p>
+  </div>
+</div>
+
+<h2 id="discard">Descartar</h2>
+<div class="code"><pre data-lang="php">$result = FiscalNfeSdk::nfeDiscard($nfeId); // 200, status DISCARDED</pre>
+</div>
+<p>
+  Desiste de uma nota <code>PENDING</code> ou <code>REJECTED</code> (nunca autorizada). O
+  número vai para a inutilização automática, e sai o webhook <code>nfe.discarded</code>.
+  Idempotente: já descartada devolve 200. Nota em outro estado, ou com EPEC em voo →
+  409 <code>FNE-5001</code>.
+</p>
+</article>

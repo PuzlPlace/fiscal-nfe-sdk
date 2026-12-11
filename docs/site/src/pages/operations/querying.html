@@ -1,0 +1,78 @@
+<article>
+<h1>Consultar NF-e</h1>
+<p class="subtitle">
+  <code>nfeFind()</code> devolve a nota inteira — a mesma árvore do envio mais o que a API
+  preencheu e blocos prontos para a tela. <code>nfeList()</code> lista com filtros.
+</p>
+
+<h2 id="find">Uma nota</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkNfeIncludeEnum as Inc;
+
+$nfe = FiscalNfeSdk::nfeFind($nfeId)->nfe;                               // sem as listas grandes
+$nfe = FiscalNfeSdk::nfeFind($nfeId, Inc::ITEMS, Inc::EVENTS)->nfe;     // com itens e eventos
+$nfe = FiscalNfeSdk::nfeFind($nfeId, ...Inc::cases())->nfe;             // tudo</pre>
+</div>
+<p>
+  <code>nfe_items</code>, <code>nfe_det_pags</code>, <code>nfe_dups</code> e
+  <code>nfe_events</code> só vêm quando pedidos. Sem o include, ficam <code>null</code> (não
+  vazios).
+</p>
+
+<h2 id="blocks">Blocos prontos</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Propriedade</th><th>Conteúdo</th></tr></thead>
+<tbody>
+<tr><td><code>status</code> · <code>statusEnum()</code></td><td>Estado da nota na API.</td></tr>
+<tr><td><code>ch_nfe</code> · <code>n_nf</code> · <code>serie</code> · <code>dh_emi</code></td><td>Identificação.</td></tr>
+<tr><td><code>sefaz</code></td><td><code>c_stat</code> e <code>x_motivo</code> do último retorno da SEFAZ.</td></tr>
+<tr><td><code>last_error</code></td><td>Motivo de recusa antes da SEFAZ (leiaute/regra fiscal).</td></tr>
+<tr><td><code>nfe_prot_nfe</code></td><td>Protocolo de autorização (<code>n_prot</code>, <code>dh_recbto</code>, <code>c_stat</code>).</td></tr>
+<tr><td><code>nfe_total</code> · <code>nfe_ibs_cbs_tot</code></td><td>Totais calculados pela API.</td></tr>
+<tr><td><code>cancel_deadline</code></td><td>Até quando dá para cancelar (só autorizada).</td></tr>
+<tr><td><code>last_cce</code></td><td>A carta de correção vigente.</td></tr>
+<tr><td><code>last_cancellation</code></td><td>Último pedido de cancelamento rejeitado.</td></tr>
+<tr><td><code>contingency</code></td><td>Modalidade, <code>dh_cont</code>, EPEC e o prazo de transmissão.</td></tr>
+<tr><td><code>replaces</code> · <code>replaced_by</code></td><td>Nota órfã ↔ substituta (conciliação de contingência).</td></tr>
+<tr><td><code>attention</code></td><td>Alerta que exige uma pessoa (<code>reason</code>, <code>message</code>).</td></tr>
+<tr><td><code>sefaz_blocked_until</code></td><td>Fim do bloqueio do emitente por consumo indevido (656), em UTC. Só vem com a nota em andamento. Mostre ao usuário até quando a SEFAZ está pausada.</td></tr>
+<tr><td><code>links</code></td><td>Rotas de XML, DANFE e eventos.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code"><pre data-lang="php">if ($nfe->attention !== null) {
+    Log::warning('NF-e precisa de atenção', [
+        'nfe' => $nfe->public_id,
+        'motivo' => $nfe->attention->reasonEnum()?->label(),
+    ]);
+}</pre>
+</div>
+
+<h2 id="list">Listar</h2>
+<div class="code"><pre data-lang="php">use Puzl\FiscalNfeSdk\Features\NfeList\Dtos\FiscalNfeSdkNfeListFilterDto;
+
+$page = FiscalNfeSdk::nfeList(FiscalNfeSdkNfeListFilterDto::from([
+    'issuer_id' => $issuerId,
+    'status' => ['AUTHORIZED', 'CANCELED'],
+    'from' => '2026-10-01T03:00:00Z', 'to' => '2026-11-01T02:59:59Z',   // emissão em UTC (dia local convertido)
+]));</pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Filtro</th><th>Regra</th></tr></thead>
+<tbody>
+<tr><td><code>reference</code></td><td>Só a nota ativa da referência — o jeito de achar a nota de um pedido.</td></tr>
+<tr><td><code>ch_nfe</code> · <code>external_id</code> · <code>dest_cnpj_cpf</code></td><td>Chave, seu id, documento do destinatário.</td></tr>
+<tr><td><code>issuer_id</code> · <code>tp_amb</code> · <code>serie</code> · <code>n_nf</code></td><td>Emitente, ambiente, numeração.</td></tr>
+<tr><td><code>status</code></td><td>Um ou vários estados.</td></tr>
+<tr><td><code>tp_emis</code> · <code>fin_nfe</code></td><td>Forma de emissão, finalidade.</td></tr>
+<tr><td><code>from</code> · <code>to</code></td><td>Emissão em UTC <code>AAAA-MM-DDThh:mm:ssZ</code>, inclusivos (converta o dia local antes de enviar).</td></tr>
+<tr><td><code>limit</code> · <code>page</code></td><td>1–100 · cursor (<a href="#pagination">Paginação</a>).</td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  O item da lista é um resumo (identificação, estado, datas e <code>nfe_total->v_nf</code>).
+  Para o resto, <code>nfeFind()</code>.
+</p>
+</article>

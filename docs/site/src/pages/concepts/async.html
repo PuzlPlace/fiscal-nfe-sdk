@@ -1,0 +1,97 @@
+<article>
+<h1>Assíncrono e idempotente</h1>
+<p class="subtitle">
+  Nenhuma chamada do SDK espera a SEFAZ. Tudo que muda estado na SEFAZ é aceito pela API com
+  <code>202</code>, processado por um job e informado por webhook. Entender isso evita os dois
+  erros clássicos: tratar 202 como autorizada e emitir duas vezes.
+</p>
+
+<h2 id="operations">O que é assíncrono</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Operação</th><th>Resposta imediata</th><th>Desfecho</th></tr></thead>
+<tbody>
+<tr><td><code>nfeCreate()</code></td><td>202 com a nota <code>PENDING</code></td><td><code>nfe.authorized</code>, <code>nfe.rejected</code>, <code>nfe.denied</code>, <code>nfe.contingency</code></td></tr>
+<tr><td><code>nfeCancel()</code></td><td>202 com a nota (ainda <code>AUTHORIZED</code>)</td><td><code>nfe.canceled</code> ou <code>nfe.cancellation_rejected</code></td></tr>
+<tr><td><code>nfeCorrectionLetter()</code></td><td>202</td><td><code>nfe.correction_letter</code> ou <code>nfe.correction_letter_rejected</code></td></tr>
+<tr><td><code>nfeSync()</code></td><td>202 com a nota como está</td><td>o webhook do estado a que ela chegar</td></tr>
+<tr><td><code>invalidationCreate()</code></td><td>202 com a inutilização <code>PENDING</code></td><td><code>invalidation.approved</code> / <code>invalidation.rejected</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>
+  Consultas, documentos (XML, DANFE, PDFs), cadastro de emitente, certificado, contingência e
+  estado da SEFAZ são síncronos — e nenhum deles chama a SEFAZ.
+</p>
+
+<h2 id="states">Os estados da nota</h2>
+<div class="code"><pre data-lang="out">PENDING → SIGNED → SENT → IN_QUERY → AUTHORIZED ──► CANCELED
+                                    ├► REJECTED ──► (reenvio corrigido) PENDING
+                                    │            └► DISCARDED ──► INVALIDATED
+                                    └► DENIED
+CONTINGENCY (EPEC/FS-DA) ──► AUTHORIZED | CONTINGENCY_REJECTED</pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Estado</th><th>Final?</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td><code>PENDING</code> · <code>SIGNED</code> · <code>SENT</code> · <code>IN_QUERY</code></td><td><span class="no">não</span></td><td>Esperar o webhook. A API resolve sozinha respostas indefinidas da SEFAZ (consulta, duplicidade, timeout).</td></tr>
+<tr><td><code>AUTHORIZED</code></td><td><span class="yes">sim</span></td><td>Entregar DANFE/XML. Só sai daqui para <code>CANCELED</code>.</td></tr>
+<tr><td><code>REJECTED</code></td><td><span class="no">não</span></td><td>Corrigir e reenviar com a <strong>mesma</strong> <code>reference</code> (mesmo número), ou desistir com <code>nfeDiscard()</code>.</td></tr>
+<tr><td><code>DENIED</code> · <code>CANCELED</code> · <code>INVALIDATED</code></td><td><span class="yes">sim</span></td><td>—</td></tr>
+<tr><td><code>CONTINGENCY</code></td><td><span class="no">não</span></td><td>Nota impressa em EPEC/FS-DA. A API transmite quando a SEFAZ voltar (prazo de 168 h).</td></tr>
+<tr><td><code>DISCARDED</code></td><td><span class="no">não</span></td><td>O número vai para inutilização automática.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="idempotency">Idempotência pela reference</h2>
+<p>
+  A <code>reference</code> é a chave de idempotência <strong>permanente</strong> da emissão: a
+  mesma <code>reference</code> nunca gera uma segunda nota.
+</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Mesma reference, e...</th><th>Resposta</th></tr></thead>
+<tbody>
+<tr><td>mesmo corpo, nota em processamento</td><td>202 com a nota atual</td></tr>
+<tr><td>mesmo corpo, nota com desfecho</td><td>200 com a nota — nada é refeito (<code>isAccepted()</code> = <code>false</code>)</td></tr>
+<tr><td>outro corpo, nota <code>REJECTED</code></td><td>202: é o <strong>reenvio corrigido</strong>, com o mesmo número</td></tr>
+<tr><td>outro corpo, nota finalizada</td><td>422 <code>FNE-2003</code></td></tr>
+<tr><td>chamada paralela ainda gravando</td><td>409 <code>FNE-2001</code> — repita em instantes</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Timeout não é "não emitiu"</span>
+    <p>
+      Se a chamada caiu por rede (<code>CONNECTION_FAILED</code>), a nota pode ter sido aceita.
+      Repita a <strong>mesma</strong> chamada, com a mesma <code>reference</code>: ou ela é criada
+      agora, ou você recebe a que já existe. Gerar uma <code>reference</code> nova a cada
+      tentativa é o caminho para duas notas do mesmo pedido.
+    </p>
+  </div>
+</div>
+
+<div class="code"><pre data-lang="php">$dto = FiscalNfeSdkNfeCreateDto::from($dados); // reference = id do pedido
+
+for ($tentativa = 1; $tentativa <= 3; $tentativa++) {
+    $result = FiscalNfeSdk::nfeCreate($dto);
+    if (! $result->isRetryable()) {
+        break;
+    }
+    sleep($tentativa * 2);
+}</pre>
+</div>
+
+<h2 id="without-webhook">Sem webhook</h2>
+<p>
+  Dá para trabalhar só com consulta (<code>nfeFind()</code>) — o GET é sempre a fonte da
+  verdade. Consulte com intervalo crescente (2 s, 5 s, 15 s...) até um estado final. Para
+  acelerar uma nota parada, há o <code>nfeSync()</code>, mas não o chame em laço: cada sync pode
+  virar consulta à SEFAZ, e consumo indevido (656) bloqueia o emitente por uma hora.
+</p>
+</article>
