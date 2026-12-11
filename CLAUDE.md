@@ -16,8 +16,7 @@ espelho do contrato da API é gerado em `tools/sync/` (página "Manutenção do 
   "Generated with Claude Code" em commit, PR, issue ou descrição.
 - Branches: só `master` (padrão, integração) e `production` (estável). Push em `production` com o CI
   verde cria a tag e o release seguintes sozinho (`.github/workflows/tests.yml`) — nunca crie tag de
-  patch à mão nem escreva versão no `composer.json`. Sem Actions disponível,
-  `scripts/release-local.sh` faz o mesmo pela máquina do dev.
+  patch à mão nem escreva versão no `composer.json`.
 - O repositório é **público**: nada de token, `auth.json`, `.env` ou dado de cliente versionado.
   As dependências (`puzl/pzdto`, `puzl/pzrequest`) também são públicas; a CI usa o
   `GITHUB_TOKEN` do próprio job só para fugir do limite anônimo do GitHub.
