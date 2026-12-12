@@ -12,12 +12,13 @@ use Puzl\FiscalNfeSdk\Features\Shared\Dtos\Invalidation\FiscalNfeSdkInvalidation
 use Puzl\FiscalNfeSdk\Features\Shared\Dtos\Nfe\FiscalNfeSdkNfeViewDto;
 use Puzl\FiscalNfeSdk\Features\Shared\Dtos\Webhook\FiscalNfeSdkWebhookCertificateDataDto;
 use Puzl\FiscalNfeSdk\Features\Shared\Dtos\Webhook\FiscalNfeSdkWebhookConsumptionBlockedDataDto;
+use Puzl\FiscalNfeSdk\Features\Shared\Dtos\Webhook\FiscalNfeSdkWebhookIssuerDataDto;
 use Puzl\FiscalNfeSdk\Features\Shared\Dtos\Webhook\FiscalNfeSdkWebhookNfeEventViewDto;
 use Puzl\FiscalNfeSdk\Features\Shared\Dtos\Webhook\FiscalNfeSdkWebhookSefazCircuitDataDto;
 use Puzl\FiscalNfeSdk\Support\FiscalNfeSdkDto;
 
 /**
- * Webhook verificado (`webhookEventVerify()`): o corpo `{id, type, created_at, tp_amb, data}`
+ * Webhook verificado (`webhookEventVerify()`): o corpo `{id, type, created_at, tp_amb, issuer, data}`
  * já conferido contra a assinatura.
  *
  * Entrega é "pelo menos uma vez" e sem ordem garantida:
@@ -51,6 +52,13 @@ final class FiscalNfeSdkWebhookEventVerifyResultDto extends FiscalNfeSdkResultDt
 
     /** Valor de FiscalNfeSdkTpAmbEnum; use `tpAmbEnum()`. */
     public string $tp_amb = '';
+
+    /**
+     * Emitente do evento (`public_id` e o seu `external_id`), para rotear o aviso sem abrir o
+     * `data`. `null` em evento sem emitente (`sefaz.circuit_*`, `webhook.test`), emitente
+     * removido ou evento publicado antes da API trazer o campo.
+     */
+    public ?FiscalNfeSdkWebhookIssuerDataDto $issuer = null;
 
     /**
      * O recurso do evento, como a API o publicou.

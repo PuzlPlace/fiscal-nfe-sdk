@@ -87,6 +87,7 @@ final class FiscalNfeSdkWebhookEventVerifyService
                 'type' => $payload['type'],
                 'created_at' => is_scalar($payload['created_at'] ?? null) ? (string) $payload['created_at'] : '',
                 'tp_amb' => is_scalar($payload['tp_amb'] ?? null) ? (string) $payload['tp_amb'] : '',
+                'issuer' => is_array($payload['issuer'] ?? null) ? $payload['issuer'] : null,
                 'data' => is_array($payload['data'] ?? null) ? $payload['data'] : [],
             ]);
         } catch (PzDtoException $exception) {

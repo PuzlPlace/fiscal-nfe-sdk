@@ -2085,7 +2085,11 @@ public function __invoke(Request $request): Response
 <p>
   O <code>nfe()</code> é o mesmo objeto de <code>nfeFind()</code>. Os campos do envelope são
   <code>id</code>, <code>type</code>, <code>created_at</code> (momento do fato, UTC
-  <code>AAAA-MM-DDThh:mm:ssZ</code>), <code>tp_amb</code> e <code>data</code> (array cru, se preferir).
+  <code>AAAA-MM-DDThh:mm:ssZ</code>), <code>tp_amb</code>, <code>issuer</code> e <code>data</code> (array cru, se preferir).
+  O <code>issuer</code> traz o <code>public_id</code> e o <code>external_id</code> do emitente: use o
+  <code>external_id</code> para achar o seu cadastro sem abrir o <code>data</code> de cada tipo. Vem
+  <code>null</code> em evento sem emitente (<code>sefaz.circuit_*</code>, <code>webhook.test</code>),
+  emitente removido ou evento publicado antes da API trazer o campo.
 </p>
 
 <h2 id="receiving-webhooks__guarantees">At-least-once e sem ordem</h2>

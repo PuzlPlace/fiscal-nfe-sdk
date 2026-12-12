@@ -30,13 +30,14 @@ final class WebhookEventVerifyTest extends FiscalNfeSdkTestCase
     /**
      * @param  array<string, mixed>  $data
      */
-    private function body(string $type, array $data, string $id = self::ID): string
+    private function body(string $type, array $data, string $id = self::ID, ?array $issuer = null): string
     {
         return (string) json_encode([
             'id' => $id,
             'type' => $type,
             'created_at' => '2026-09-30T13:42:19Z',
             'tp_amb' => '2',
+            ...($issuer === null ? [] : ['issuer' => $issuer]),
             'data' => $data,
         ]);
     }
@@ -68,6 +69,28 @@ final class WebhookEventVerifyTest extends FiscalNfeSdkTestCase
         self::assertSame(FiscalNfeSdkNfeStatusEnum::AUTHORIZED, $event->nfe()?->statusEnum());
         self::assertNull($event->invalidation());
         self::assertNull($event->certificate());
+    }
+
+    public function test_envelope_brings_the_issuer(): void
+    {
+        $body = $this->body('invalidation.approved', ['public_id' => '01J9EEEEEEEEEEEEEEEEEEEEEE', 'status' => 'APPROVED'], issuer: ['public_id' => self::ISSUER_ID, 'external_id' => 'tenant_a:issuer:12']);
+
+        $event = $this->verify($this->input($body));
+
+        self::assertTrue($event->isSuccess());
+        self::assertSame(self::ISSUER_ID, $event->issuer?->public_id);
+        self::assertSame('tenant_a:issuer:12', $event->issuer?->external_id);
+    }
+
+    public function test_envelope_without_issuer_keeps_working(): void
+    {
+        $withoutKey = $this->verify($this->input($this->body('nfe.authorized', $this->fixture('nfe_view'))));
+        $withNull = $this->verify($this->input((string) json_encode(['id' => self::ID, 'type' => 'sefaz.circuit_opened', 'created_at' => '2026-09-30T13:42:19Z', 'tp_amb' => '2', 'issuer' => null, 'data' => ['uf' => 'SP']])));
+
+        self::assertTrue($withoutKey->isSuccess());
+        self::assertNull($withoutKey->issuer);
+        self::assertTrue($withNull->isSuccess());
+        self::assertNull($withNull->issuer);
     }
 
     public function test_correction_letter_brings_the_event(): void
