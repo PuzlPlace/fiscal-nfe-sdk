@@ -11,6 +11,7 @@ use Puzl\PzDto\Attributes\Validation\PzMatches;
 use Puzl\PzDto\Attributes\Validation\PzRequired;
 use Puzl\PzDto\Attributes\Validation\PzRequiredWith;
 use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkIssuerCrtEnum;
+use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkIssuerTpRegimeIbsCbsEnum;
 use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkUfEnum;
 use Puzl\FiscalNfeSdk\Support\Attributes\FiscalNfeSdkCnpjCpf;
 use Puzl\FiscalNfeSdk\Support\FiscalNfeSdkInputDto;
@@ -69,6 +70,12 @@ final class FiscalNfeSdkIssuerUpsertDto extends FiscalNfeSdkInputDto
     /** [C21 CRT] Regime tributário. */
     #[PzRequired]
     public ?FiscalNfeSdkIssuerCrtEnum $crt = null;
+
+    /**
+     * [C21a tpRegimeIBSCBS] `REGULAR` no Simples Nacional (CRT 1 ou 2) que apura IBS/CBS pelo regime
+     * regular. As opções pendentes são do Regime Normal (CRT 3). Nos demais casos, não informar.
+     */
+    public ?FiscalNfeSdkIssuerTpRegimeIbsCbsEnum $tp_regime_ibs_cbs = null;
 
     /** Inscrição na SUFRAMA, 8 ou 9 dígitos. */
     #[PzMatches('/^[0-9]{8,9}$/')]

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Puzl\FiscalNfeSdk\Features\Shared\Dtos\Issuer;
 
 use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkIssuerCrtEnum;
+use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkIssuerTpRegimeIbsCbsEnum;
 use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkUfEnum;
 use Puzl\FiscalNfeSdk\Support\FiscalNfeSdkDto;
 use Puzl\PzDto\Attributes\PzDtoAttribute;
@@ -81,6 +82,15 @@ final class FiscalNfeSdkIssuerViewDto extends FiscalNfeSdkDto
      */
     public ?string $crt = null;
 
+    /**
+     * [C21a tpRegimeIBSCBS] Regime de apuração do IBS/CBS (NT 2026.005): 1=Simples Nacional (CRT 1 ou
+     * 2) que apura IBS/CBS pelo regime regular; 2, 3 e 4=Regime Normal (CRT 3) com opção pelo Simples
+     * pendente. NULL = tag omitida.
+     *
+     * Valor de FiscalNfeSdkIssuerTpRegimeIbsCbsEnum; use `tpRegimeIbsCbsEnum()`.
+     */
+    public ?string $tp_regime_ibs_cbs = null;
+
     /** [C22 ISUFEmit] Inscrição do emitente na SUFRAMA (8-9 dígitos) — PL_010. */
     public ?string $isuf_emit = null;
 
@@ -124,6 +134,11 @@ final class FiscalNfeSdkIssuerViewDto extends FiscalNfeSdkDto
     public function crtEnum(): ?FiscalNfeSdkIssuerCrtEnum
     {
         return $this->crt === null ? null : FiscalNfeSdkIssuerCrtEnum::tryFrom($this->crt);
+    }
+
+    public function tpRegimeIbsCbsEnum(): ?FiscalNfeSdkIssuerTpRegimeIbsCbsEnum
+    {
+        return $this->tp_regime_ibs_cbs === null ? null : FiscalNfeSdkIssuerTpRegimeIbsCbsEnum::tryFrom($this->tp_regime_ibs_cbs);
     }
 
     public function ufEnum(): ?FiscalNfeSdkUfEnum

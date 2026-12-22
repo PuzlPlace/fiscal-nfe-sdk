@@ -36,6 +36,9 @@ enum FiscalNfeSdkNfeTpNfDebitoEnum: string
     /** Desenquadramento do Simples Nacional */
     case SIMPLES_DISQUALIFICATION = '08';
 
+    /** Retorno por recusa parcial na entrega */
+    case PARTIAL_DELIVERY_REFUSAL = '09';
+
     /** Rótulo em português, pronto para exibir ao usuário. */
     public function label(): string
     {
@@ -48,6 +51,7 @@ enum FiscalNfeSdkNfeTpNfDebitoEnum: string
             self::ADVANCE_PAYMENT => 'Pagamento antecipado',
             self::INVENTORY_LOSS => 'Perda em estoque',
             self::SIMPLES_DISQUALIFICATION => 'Desenquadramento do Simples Nacional',
+            self::PARTIAL_DELIVERY_REFUSAL => 'Retorno por recusa parcial na entrega',
         };
     }
 }

@@ -252,6 +252,8 @@ final class FiscalNfeSdkNfeItemIbsCbsCreateDto extends FiscalNfeSdkInputDto
 
     public ?FiscalNfeSdkNfeItemGTribCompraGovCreateDto $nfe_item_g_trib_compra_gov = null;
 
+    public ?FiscalNfeSdkNfeItemGTribSnCreateDto $nfe_item_g_trib_sn = null;
+
     public ?FiscalNfeSdkNfeItemGAlczfmCbsCreateDto $nfe_item_g_alczfm_cbs = null;
 
     public ?FiscalNfeSdkNfeItemIbsCbsMonoCreateDto $nfe_item_ibs_cbs_mono = null;

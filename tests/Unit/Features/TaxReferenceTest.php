@@ -97,7 +97,7 @@ final class TaxReferenceTest extends FiscalNfeSdkTestCase
                     'key' => '1',
                     'cbenef' => ['required' => true, 'valid' => false, 'allowed_csts' => ['20', '40'], 'description' => 'Reducao de base'],
                     'special_zone' => ['type' => 'ZFM', 'name' => 'Manaus'],
-                    'parameters' => ['fcp_in_adjusted_mva' => false, 'gov_purchase_reducer' => 0, 'simples_ibs_cbs_from' => '2027-01-04'],
+                    'parameters' => ['fcp_in_adjusted_mva' => false, 'gov_purchase_reducer' => 0, 'simples_ibs_cbs_from' => '2027-03-01', 'new_regime_from' => '2027-03-01', 'pis_cofins_extinct_from' => '2027-03-01'],
                     'warnings' => ['CBENEF_INVALID'],
                 ],
                 ['key' => '2', 'cbenef' => null, 'special_zone' => null, 'parameters' => ['fcp_in_adjusted_mva' => true, 'gov_purchase_reducer' => null, 'simples_ibs_cbs_from' => null], 'warnings' => []],
@@ -123,7 +123,9 @@ final class TaxReferenceTest extends FiscalNfeSdkTestCase
         self::assertSame('Manaus', $first->special_zone?->name);
         self::assertFalse($first->parameters?->fcp_in_adjusted_mva);
         self::assertSame(0.0, $first->parameters?->gov_purchase_reducer);
-        self::assertSame('2027-01-04', $first->parameters?->simples_ibs_cbs_from);
+        self::assertSame('2027-03-01', $first->parameters?->simples_ibs_cbs_from);
+        self::assertSame('2027-03-01', $first->parameters?->new_regime_from);
+        self::assertSame('2027-03-01', $first->parameters?->pis_cofins_extinct_from);
         self::assertSame(['CBENEF_INVALID'], $first->warnings);
 
         $second = $result->items[1];

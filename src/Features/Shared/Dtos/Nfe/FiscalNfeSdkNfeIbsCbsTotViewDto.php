@@ -101,4 +101,10 @@ final class FiscalNfeSdkNfeIbsCbsTotViewDto extends FiscalNfeSdkDto
 
     /** [W59g gEstornoCred/vCBSEstCred] Total CBS estornada. sped-nfe: gEstonoCred_vCBSEstCred. */
     public ?string $g_estorno_cred_v_cbs_est_cred = null;
+
+    /** [W59i gTribSN/vIBSSN] Total do IBS apurado no Simples Nacional. */
+    public ?string $v_ibs_sn = null;
+
+    /** [W59j gTribSN/vCBSSN] Total da CBS apurada no Simples Nacional. */
+    public ?string $v_cbs_sn = null;
 }

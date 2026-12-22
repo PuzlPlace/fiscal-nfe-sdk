@@ -123,6 +123,8 @@ final class FiscalNfeSdkNfeItemIbsCbsViewDto extends FiscalNfeSdkDto
 
     public ?FiscalNfeSdkNfeItemGTribCompraGovViewDto $nfe_item_g_trib_compra_gov = null;
 
+    public ?FiscalNfeSdkNfeItemGTribSnViewDto $nfe_item_g_trib_sn = null;
+
     public ?FiscalNfeSdkNfeItemGAlczfmCbsViewDto $nfe_item_g_alczfm_cbs = null;
 
     public ?FiscalNfeSdkNfeItemIbsCbsMonoViewDto $nfe_item_ibs_cbs_mono = null;

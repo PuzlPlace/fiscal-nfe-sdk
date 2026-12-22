@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Puzl\FiscalNfeSdk\Features\NfeCreate\Dtos;
 
+use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkNfeCAtivSnEnum;
 use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkNfeIndEscalaEnum;
 use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkNfeIndTotEnum;
 use Puzl\FiscalNfeSdk\Enum\FiscalNfeSdkNfeTpCredPresIbsZfmEnum;
 use Puzl\FiscalNfeSdk\Support\Attributes\FiscalNfeSdkDecimal;
 use Puzl\FiscalNfeSdk\Support\FiscalNfeSdkInputDto;
 use Puzl\PzDto\Attributes\PzDtoAttribute;
+use Puzl\PzDto\Attributes\Validation\PzIn;
 use Puzl\PzDto\Attributes\Validation\PzLength;
 use Puzl\PzDto\Attributes\Validation\PzMatches;
 use Puzl\PzDto\Attributes\Validation\PzMax;
@@ -188,11 +190,14 @@ final class FiscalNfeSdkNfeItemCreateDto extends FiscalNfeSdkInputDto
     public ?FiscalNfeSdkNfeIndTotEnum $ind_tot = null;
 
     /**
-     * [I17c indBemMovelUsado] (PL_010) 1=Bem móvel usado adquirido de PF não contribuinte/MEI. NULL =
-     * tag omitida.
+     * [I17c indBemMovelUsado] (PL_010) 1=Bem móvel usado adquirido de PF não contribuinte/MEI; 2=Venda
+     * de bem de capital usado; 3=Revenda de bem de capital usado. NULL = tag omitida.
      */
-    #[PzLength(min: 1, max: 1)]
+    #[PzIn(['1', '2', '3'])]
     public ?string $ind_bem_movel_usado = null;
+
+    /** [I17d cAtivSN] Atividade do item no Simples Nacional (01, 02, 03, 04 ou 90). NULL = tag omitida. */
+    public ?FiscalNfeSdkNfeCAtivSnEnum $c_ativ_sn = null;
 
     /** [I60 xPed] Número do pedido de compra (1-15). */
     #[PzLength(max: 15)]
@@ -290,6 +295,10 @@ final class FiscalNfeSdkNfeItemCreateDto extends FiscalNfeSdkInputDto
     /** @var array<int, FiscalNfeSdkNfeItemGCredCreateDto> */
     #[PzDtoAttribute(FiscalNfeSdkNfeItemGCredCreateDto::class), PzMax(4)]
     public array $nfe_item_g_creds = [];
+
+    /** @var array<int, FiscalNfeSdkNfeItemGPagAntecipadoCreateDto> */
+    #[PzDtoAttribute(FiscalNfeSdkNfeItemGPagAntecipadoCreateDto::class), PzMax(99)]
+    public array $nfe_item_g_pag_antecipados = [];
 
     /** @var array<int, FiscalNfeSdkNfeItemDiCreateDto> */
     #[PzDtoAttribute(FiscalNfeSdkNfeItemDiCreateDto::class), PzMax(100)]

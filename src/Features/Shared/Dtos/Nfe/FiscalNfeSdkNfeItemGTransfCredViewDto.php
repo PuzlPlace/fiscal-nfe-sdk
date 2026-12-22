@@ -15,6 +15,9 @@ use Puzl\FiscalNfeSdk\Support\FiscalNfeSdkDto;
  */
 final class FiscalNfeSdkNfeItemGTransfCredViewDto extends FiscalNfeSdkDto
 {
+    /** [competApur] Competência da apuração do crédito transferido (AAAA-MM). */
+    public ?string $compet_apur = null;
+
     /** [UB107 vIBS] IBS a ser transferido. */
     public ?string $v_ibs = null;
 

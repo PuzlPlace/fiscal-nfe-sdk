@@ -355,14 +355,6 @@
                 "doc": "/** @var array<NfeNfRefCreateDto> */"
             },
             {
-                "name": "nfe_g_pag_antecipados",
-                "type": "array",
-                "nullable": false,
-                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeGPagAntecipadoCreateDto",
-                "enum": null,
-                "doc": "/** @var array<NfeGPagAntecipadoCreateDto> */"
-            },
-            {
                 "name": "nfe_reboques",
                 "type": "array",
                 "nullable": false,
@@ -505,6 +497,14 @@
             },
             {
                 "name": "email",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "c_cib_obra",
                 "type": "string",
                 "nullable": true,
                 "dto": null,
@@ -1486,19 +1486,6 @@
             }
         ]
     },
-    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeGPagAntecipadoCreateDto": {
-        "doc": "/**\n * Grupo `nfe_g_pag_antecipados` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeGPagAntecipadoEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
-        "props": [
-            {
-                "name": "ref_nfe",
-                "type": "string",
-                "nullable": false,
-                "dto": null,
-                "enum": null,
-                "doc": null
-            }
-        ]
-    },
     "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeReboqueCreateDto": {
         "doc": "/**\n * Grupo `nfe_reboques` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeReboqueEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
         "props": [
@@ -2047,6 +2034,14 @@
                 "doc": null
             },
             {
+                "name": "c_ativ_sn",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCAtivSnEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCAtivSnEnum",
+                "doc": null
+            },
+            {
                 "name": "x_ped",
                 "type": "string",
                 "nullable": true,
@@ -2277,6 +2272,14 @@
                 "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGCredCreateDto",
                 "enum": null,
                 "doc": "/** @var array<NfeItemGCredCreateDto> */"
+            },
+            {
+                "name": "nfe_item_g_pag_antecipados",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGPagAntecipadoCreateDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemGPagAntecipadoCreateDto> */"
             },
             {
                 "name": "nfe_item_dis",
@@ -4147,6 +4150,14 @@
                 "doc": null
             },
             {
+                "name": "nfe_item_g_trib_sn",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribSnCreateDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribSnCreateDto",
+                "enum": null,
+                "doc": null
+            },
+            {
                 "name": "nfe_item_g_alczfm_cbs",
                 "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGAlczfmCbsCreateDto",
                 "nullable": true,
@@ -4238,6 +4249,19 @@
             },
             {
                 "name": "v_cred_presumido",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGPagAntecipadoCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_pag_antecipados` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGPagAntecipadoEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "ref_nfe",
                 "type": "string",
                 "nullable": false,
                 "dto": null,
@@ -4662,6 +4686,43 @@
             }
         ]
     },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTribSnCreateDto": {
+        "doc": "/**\n * Grupo `nfe_item_g_trib_sn` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGTribSnEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
+        "props": [
+            {
+                "name": "p_ibs_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_ibs_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "p_cbs_sn",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
+            {
+                "name": "v_cbs_sn",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            }
+        ]
+    },
     "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGAlczfmCbsCreateDto": {
         "doc": "/**\n * Grupo `nfe_item_g_alczfm_cbs` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGAlczfmCbsEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
         "props": [
@@ -5035,6 +5096,14 @@
     "App\\Modules\\Fiscal\\Nfe\\Features\\NfeCreate\\Dtos\\NfeItemGTransfCredCreateDto": {
         "doc": "/**\n * Grupo `nfe_item_g_transf_cred` do payload de emissao (chaves = colunas da tabela).\n *\n * Gerado a partir de `NfeItemGTransfCredEntity` (mesmos nomes, tipos e nulabilidade; sem ids, FKs e datas tecnicas).\n */",
         "props": [
+            {
+                "name": "compet_apur",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": null
+            },
             {
                 "name": "v_ibs",
                 "type": "string",

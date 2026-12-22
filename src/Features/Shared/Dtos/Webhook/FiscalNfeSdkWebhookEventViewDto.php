@@ -45,7 +45,10 @@ final class FiscalNfeSdkWebhookEventViewDto extends FiscalNfeSdkDto
     /** UTC `Y-m-d\TH:i:s\Z`. */
     public ?string $occurred_at = null;
 
-    /** Corpo JSON do webhook (`{id, type, created_at, tp_amb, data}`) — estrutura livre por tipo. */
+    /**
+     * Corpo JSON do webhook (`{id, type, created_at, tp_amb, issuer, data}`) — estrutura livre por
+     * tipo.
+     */
     public array $payload = [];
 
     public ?FiscalNfeSdkWebhookDeliveryViewDto $last_delivery = null;

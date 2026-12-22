@@ -6,6 +6,8 @@ namespace Puzl\FiscalNfeSdk\Features\NfeCreate\Dtos;
 
 use Puzl\FiscalNfeSdk\Support\Attributes\FiscalNfeSdkDecimal;
 use Puzl\FiscalNfeSdk\Support\FiscalNfeSdkInputDto;
+use Puzl\PzDto\Attributes\Validation\PzLength;
+use Puzl\PzDto\Attributes\Validation\PzMatches;
 use Puzl\PzDto\Attributes\Validation\PzRequired;
 
 /**
@@ -20,6 +22,10 @@ use Puzl\PzDto\Attributes\Validation\PzRequired;
  */
 final class FiscalNfeSdkNfeItemGTransfCredCreateDto extends FiscalNfeSdkInputDto
 {
+    /** [competApur] Competência da apuração do crédito transferido (AAAA-MM). */
+    #[PzRequired, PzMatches('/^20[2-9][0-9]-(0[1-9]|1[0-2])$/u'), PzLength(min: 7, max: 7)]
+    public ?string $compet_apur = null;
+
     /**
      * [UB107 vIBS] IBS a ser transferido.
      *

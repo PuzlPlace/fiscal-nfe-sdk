@@ -427,14 +427,6 @@
                 "doc": null
             },
             {
-                "name": "nfe_g_pag_antecipados",
-                "type": "array",
-                "nullable": false,
-                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeGPagAntecipadoViewDto",
-                "enum": null,
-                "doc": "/** @var array<NfeGPagAntecipadoViewDto> */"
-            },
-            {
                 "name": "nfe_total",
                 "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeTotalViewDto",
                 "nullable": true,
@@ -1247,6 +1239,14 @@
                 "doc": null
             },
             {
+                "name": "tp_regime_ibs_cbs",
+                "type": "App\\Modules\\Configuration\\Issuer\\Shared\\Enums\\IssuerTpRegimeIbsCbsEnum",
+                "nullable": true,
+                "dto": null,
+                "enum": "App\\Modules\\Configuration\\Issuer\\Shared\\Enums\\IssuerTpRegimeIbsCbsEnum",
+                "doc": null
+            },
+            {
                 "name": "isuf_emit",
                 "type": "string",
                 "nullable": true,
@@ -1962,7 +1962,7 @@
                 "nullable": false,
                 "dto": null,
                 "enum": null,
-                "doc": "/**\n     * Corpo JSON do webhook (`{id, type, created_at, tp_amb, data}`) — estrutura livre por tipo.\n     *\n     * @var array<string, mixed>\n     */"
+                "doc": "/**\n     * Corpo JSON do webhook (`{id, type, created_at, tp_amb, issuer, data}`) — estrutura livre por tipo.\n     *\n     * @var array<string, mixed>\n     */"
             },
             {
                 "name": "last_delivery",
@@ -2085,6 +2085,14 @@
                 "dto": null,
                 "enum": null,
                 "doc": "/** [E19 email] E-mail do destinatário (1-60; XSD não valida formato). */"
+            },
+            {
+                "name": "c_cib_obra",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [E20 cCIBObra] CNO ou CIB da obra (12 posições). NULL = tag omitida. */"
             },
             {
                 "name": "x_lgr",
@@ -2585,19 +2593,6 @@
             }
         ]
     },
-    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeGPagAntecipadoViewDto": {
-        "doc": "/**\n * `nfe_g_pag_antecipados` na resposta da NF-e: as colunas do grupo (nome da coluna = tag do XML em\n * snake_case), sem `id`, FK, colunas geradas nem timestamps. Mesma estrutura do envio.\n */",
-        "props": [
-            {
-                "name": "ref_nfe",
-                "type": "string",
-                "nullable": false,
-                "dto": null,
-                "enum": null,
-                "doc": "/** [BC02 refNFe] Chave da NF-e (mod 55) de antecipação de pagamento. 44 posições (TChNFe alfanumérica: [0-9]{6}[0-9A-Z]{12}[0-9]{26}). */"
-            }
-        ]
-    },
     "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeTotalViewDto": {
         "doc": "/**\n * `nfe_total` na resposta da NF-e: as colunas do grupo (nome da coluna = tag do XML em\n * snake_case), sem `id`, FK, colunas geradas nem timestamps. Mesma estrutura do envio.\n */",
         "props": [
@@ -2857,7 +2852,7 @@
             {
                 "name": "v_bc_ibs_cbs",
                 "type": "string",
-                "nullable": false,
+                "nullable": true,
                 "dto": null,
                 "enum": null,
                 "doc": "/** [W35 vBCIBSCBS] Total da BC do IBS/CBS. */"
@@ -3037,6 +3032,22 @@
                 "dto": null,
                 "enum": null,
                 "doc": "/** [W59g gEstornoCred/vCBSEstCred] Total CBS estornada. sped-nfe: gEstonoCred_vCBSEstCred. */"
+            },
+            {
+                "name": "v_ibs_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [W59i gTribSN/vIBSSN] Total do IBS apurado no Simples Nacional. */"
+            },
+            {
+                "name": "v_cbs_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [W59j gTribSN/vCBSSN] Total da CBS apurada no Simples Nacional. */"
             }
         ]
     },
@@ -4242,7 +4253,15 @@
                 "nullable": true,
                 "dto": null,
                 "enum": null,
-                "doc": "/** [I17c indBemMovelUsado] (PL_010) 1=Bem móvel usado adquirido de PF não contribuinte/MEI. NULL = tag omitida. */"
+                "doc": "/** [I17c indBemMovelUsado] (PL_010) 1=Bem móvel usado adquirido de PF não contribuinte/MEI; 2=Venda de bem de capital usado; 3=Revenda de bem de capital usado. NULL = tag omitida. */"
+            },
+            {
+                "name": "c_ativ_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [I17d cAtivSN] Atividade do item no Simples Nacional (01, 02, 03, 04 ou 90). NULL = tag omitida. */"
             },
             {
                 "name": "x_ped",
@@ -4355,6 +4374,14 @@
                 "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeItemGCredViewDto",
                 "enum": null,
                 "doc": "/** @var array<NfeItemGCredViewDto> */"
+            },
+            {
+                "name": "nfe_item_g_pag_antecipados",
+                "type": "array",
+                "nullable": false,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeItemGPagAntecipadoViewDto",
+                "enum": null,
+                "doc": "/** @var array<NfeItemGPagAntecipadoViewDto> */"
             },
             {
                 "name": "nfe_item_dis",
@@ -5279,6 +5306,19 @@
                 "dto": null,
                 "enum": null,
                 "doc": "/** [I05j vCredPresumido] Valor do crédito presumido. */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeItemGPagAntecipadoViewDto": {
+        "doc": "/**\n * `nfe_item_g_pag_antecipados` na resposta da NF-e: as colunas do grupo (nome da coluna = tag do XML em\n * snake_case), sem `id`, FK, colunas geradas nem timestamps. Mesma estrutura do envio.\n */",
+        "props": [
+            {
+                "name": "ref_nfe",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [refNFe] Chave da NF-e (mod 55) de antecipação de pagamento. 44 posições (TChNFe alfanumérica: [0-9]{6}[0-9A-Z]{12}[0-9]{26}). */"
             }
         ]
     },
@@ -7277,6 +7317,14 @@
                 "doc": null
             },
             {
+                "name": "nfe_item_g_trib_sn",
+                "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeItemGTribSnViewDto",
+                "nullable": true,
+                "dto": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeItemGTribSnViewDto",
+                "enum": null,
+                "doc": null
+            },
+            {
                 "name": "nfe_item_g_alczfm_cbs",
                 "type": "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeItemGAlczfmCbsViewDto",
                 "nullable": true,
@@ -7601,6 +7649,43 @@
                 "dto": null,
                 "enum": null,
                 "doc": "/** [UB82g vTribCBS] Tributo CBS. */"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeItemGTribSnViewDto": {
+        "doc": "/**\n * `nfe_item_g_trib_sn` na resposta da NF-e: as colunas do grupo (nome da coluna = tag do XML em\n * snake_case), sem `id`, FK, colunas geradas nem timestamps. Mesma estrutura do envio.\n */",
+        "props": [
+            {
+                "name": "p_ibs_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [UB115c pIBSSN] Alíquota efetiva do IBS no Simples Nacional. NULL = grupo gIBSSN omitido. */"
+            },
+            {
+                "name": "v_ibs_sn",
+                "type": "string",
+                "nullable": true,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [UB115d vIBSSN] Valor do IBS no Simples Nacional. */"
+            },
+            {
+                "name": "p_cbs_sn",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [UB115f pCBSSN] Alíquota efetiva da CBS no Simples Nacional. */"
+            },
+            {
+                "name": "v_cbs_sn",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [UB115g vCBSSN] Valor da CBS no Simples Nacional. */"
             }
         ]
     },
@@ -7977,6 +8062,14 @@
     "App\\Modules\\Fiscal\\Nfe\\Features\\NfeFind\\Dtos\\NfeItemGTransfCredViewDto": {
         "doc": "/**\n * `nfe_item_g_transf_cred` na resposta da NF-e: as colunas do grupo (nome da coluna = tag do XML em\n * snake_case), sem `id`, FK, colunas geradas nem timestamps. Mesma estrutura do envio.\n */",
         "props": [
+            {
+                "name": "compet_apur",
+                "type": "string",
+                "nullable": false,
+                "dto": null,
+                "enum": null,
+                "doc": "/** [competApur] Competência da apuração do crédito transferido (AAAA-MM). */"
+            },
             {
                 "name": "v_ibs",
                 "type": "string",

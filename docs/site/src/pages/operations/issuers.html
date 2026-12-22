@@ -16,6 +16,7 @@ $result = FiscalNfeSdk::issuerUpsert(FiscalNfeSdkIssuerUpsertDto::from([
     'x_fant' => 'MINHA LOJA',
     'ie' => '111111111119',                 // ou 'ISENTO'
     'crt' => '3',                           // FiscalNfeSdkIssuerCrtEnum
+    'tp_regime_ibs_cbs' => null,            // FiscalNfeSdkIssuerTpRegimeIbsCbsEnum: '1' = Simples no regime regular
     'x_lgr' => 'Rua Vergueiro', 'nro' => '500', 'x_bairro' => 'Liberdade',
     'c_mun' => '3550308', 'x_mun' => 'Sao Paulo', 'uf' => 'SP', 'cep' => '01504000',
     'fone' => '1133334444',

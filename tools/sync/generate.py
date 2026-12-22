@@ -533,7 +533,11 @@ class InputGen(DtoGen):
         attrs, extra = [], []
         strs = [r for r in rules if isinstance(r, str)]
         enum_rule = next((r for r in rules if isinstance(r, dict) and 'enum' in r), None)
-        required = any(r == 'required' or r.startswith('required_with:') for r in strs)
+        # required_with do grupo pai: o DTO filho só existe com o pai, então é obrigatório. De um
+        # campo irmão (sem o prefixo nfe_ dos grupos): só quando o irmão vem.
+        with_targets = [r[len('required_with:'):].split('.')[-1] for r in strs if r.startswith('required_with:')]
+        siblings = [t for t in with_targets if not t.startswith('nfe_')]
+        required = 'required' in strs or len(with_targets) > len(siblings)
         is_list = p['type'] == 'array'
         decimal = next((DECIMAL.match(r) for r in strs if DECIMAL.match(r)), None)
         is_int = 'integer' in strs
@@ -544,6 +548,8 @@ class InputGen(DtoGen):
 
         if required:
             attrs.append(use('PzRequired'))
+        for sibling in siblings:
+            attrs.append('%s(%s)' % (use('PzRequiredWith'), php_str(sibling)))
 
         handled = {'required', 'nullable', 'string', 'integer', 'numeric', 'array', 'boolean', 'present'}
         mins = [r for r in strs if r.startswith('min:')]

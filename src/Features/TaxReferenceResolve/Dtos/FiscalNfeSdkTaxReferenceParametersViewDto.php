@@ -19,4 +19,10 @@ final class FiscalNfeSdkTaxReferenceParametersViewDto extends FiscalNfeSdkDto
 
     /** Data (`AAAA-MM-DD`) a partir da qual o Simples Nacional destaca IBS/CBS. */
     public ?string $simples_ibs_cbs_from = null;
+
+    /** Data (`AAAA-MM-DD`) em que o IBS, a CBS e o IS passam a somar no total da nota. */
+    public ?string $new_regime_from = null;
+
+    /** Data (`AAAA-MM-DD`) a partir da qual não há mais PIS e COFINS. */
+    public ?string $pis_cofins_extinct_from = null;
 }

@@ -140,10 +140,13 @@ final class FiscalNfeSdkNfeItemViewDto extends FiscalNfeSdkDto
     public ?string $ind_tot = null;
 
     /**
-     * [I17c indBemMovelUsado] (PL_010) 1=Bem móvel usado adquirido de PF não contribuinte/MEI. NULL =
-     * tag omitida.
+     * [I17c indBemMovelUsado] (PL_010) 1=Bem móvel usado adquirido de PF não contribuinte/MEI; 2=Venda
+     * de bem de capital usado; 3=Revenda de bem de capital usado. NULL = tag omitida.
      */
     public ?string $ind_bem_movel_usado = null;
+
+    /** [I17d cAtivSN] Atividade do item no Simples Nacional (01, 02, 03, 04 ou 90). NULL = tag omitida. */
+    public ?string $c_ativ_sn = null;
 
     /** [I60 xPed] Número do pedido de compra (1-15). */
     public ?string $x_ped = null;
@@ -202,6 +205,10 @@ final class FiscalNfeSdkNfeItemViewDto extends FiscalNfeSdkDto
     /** @var array<int, FiscalNfeSdkNfeItemGCredViewDto> */
     #[PzDtoAttribute(FiscalNfeSdkNfeItemGCredViewDto::class)]
     public array $nfe_item_g_creds = [];
+
+    /** @var array<int, FiscalNfeSdkNfeItemGPagAntecipadoViewDto> */
+    #[PzDtoAttribute(FiscalNfeSdkNfeItemGPagAntecipadoViewDto::class)]
+    public array $nfe_item_g_pag_antecipados = [];
 
     /** @var array<int, FiscalNfeSdkNfeItemDiViewDto> */
     #[PzDtoAttribute(FiscalNfeSdkNfeItemDiViewDto::class)]

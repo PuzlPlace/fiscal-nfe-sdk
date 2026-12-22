@@ -94,7 +94,8 @@ final class FiscalNfeSdkNfeCreateDto extends FiscalNfeSdkInputDto
     /**
      * [B25.1 tpNFDebito] (PL_010, finNFe=6) 01=Transf. créditos cooperativas; 02=Anulação crédito
      * saídas imunes/isentas; 03=Débitos de NF não processadas; 04=Multa e juros; 05=Transf. crédito
-     * sucessão; 06=Pagamento antecipado; 07=Perda em estoque; 08=Desenquadramento SN.
+     * sucessão; 06=Pagamento antecipado; 07=Perda em estoque; 08=Desenquadramento SN; 09=Retorno por
+     * recusa parcial.
      */
     public ?FiscalNfeSdkNfeTpNfDebitoEnum $tp_nf_debito = null;
 
@@ -220,10 +221,6 @@ final class FiscalNfeSdkNfeCreateDto extends FiscalNfeSdkInputDto
     /** @var array<int, FiscalNfeSdkNfeNfRefCreateDto> */
     #[PzDtoAttribute(FiscalNfeSdkNfeNfRefCreateDto::class), PzMax(999)]
     public array $nfe_nf_refs = [];
-
-    /** @var array<int, FiscalNfeSdkNfeGPagAntecipadoCreateDto> */
-    #[PzDtoAttribute(FiscalNfeSdkNfeGPagAntecipadoCreateDto::class), PzMax(99)]
-    public array $nfe_g_pag_antecipados = [];
 
     /** @var array<int, FiscalNfeSdkNfeReboqueCreateDto> */
     #[PzDtoAttribute(FiscalNfeSdkNfeReboqueCreateDto::class), PzMax(5)]

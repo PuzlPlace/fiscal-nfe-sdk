@@ -70,6 +70,10 @@ final class FiscalNfeSdkNfeDestCreateDto extends FiscalNfeSdkInputDto
     #[PzLength(max: 60)]
     public ?string $email = null;
 
+    /** [E20 cCIBObra] CNO ou CIB da obra (12 posições). NULL = tag omitida. */
+    #[PzLength(min: 12, max: 12)]
+    public ?string $c_cib_obra = null;
+
     /** [E06 xLgr] Logradouro (2-60). Presente = grupo enderDest informado. */
     #[PzLength(min: 2, max: 60)]
     public ?string $x_lgr = null;

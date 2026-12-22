@@ -42,7 +42,8 @@ final class FiscalNfeSdkIssuerUpsertService
 {
     /** Campos do cadastro, na ordem do DTO (sem as séries, mescladas à parte). */
     private const FIELDS = [
-        'external_id', 'cnpj_cpf', 'x_nome', 'x_fant', 'ie', 'iest', 'im', 'cnae', 'crt', 'isuf_emit',
+        'external_id', 'cnpj_cpf', 'x_nome', 'x_fant', 'ie', 'iest', 'im', 'cnae', 'crt',
+        'tp_regime_ibs_cbs', 'isuf_emit',
         'x_lgr', 'nro', 'x_cpl', 'x_bairro', 'c_mun', 'x_mun', 'uf', 'cep', 'c_pais', 'x_pais', 'fone',
     ];
 

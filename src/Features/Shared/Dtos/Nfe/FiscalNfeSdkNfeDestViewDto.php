@@ -63,6 +63,9 @@ final class FiscalNfeSdkNfeDestViewDto extends FiscalNfeSdkDto
     /** [E19 email] E-mail do destinatário (1-60; XSD não valida formato). */
     public ?string $email = null;
 
+    /** [E20 cCIBObra] CNO ou CIB da obra (12 posições). NULL = tag omitida. */
+    public ?string $c_cib_obra = null;
+
     /** [E06 xLgr] Logradouro (2-60). Presente = grupo enderDest informado. */
     public ?string $x_lgr = null;
 

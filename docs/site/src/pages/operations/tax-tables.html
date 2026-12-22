@@ -48,7 +48,9 @@ $item->cbenef?->valid;                               // false: código inexisten
 $item->cbenef?->allowed_csts;                        // ['20', '40']
 $item->special_zone?->type;                          // ZFM ou ALC (null fora de zona incentivada)
 $item->parameters?->fcp_in_adjusted_mva;             // false
-$item->parameters?->simples_ibs_cbs_from;            // 2027-01-04
+$item->parameters?->simples_ibs_cbs_from;            // 2027-03-01
+$item->parameters?->new_regime_from;                 // 2027-03-01, IBS/CBS/IS somam no total
+$item->parameters?->pis_cofins_extinct_from;         // 2027-03-01
 $item->warnings;                                     // ['IPI_NCM_NOT_FOUND']</pre>
 </div>
 <p>

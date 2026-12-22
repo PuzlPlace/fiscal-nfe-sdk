@@ -67,6 +67,7 @@
     "logo_url": "URL completa do logo (JPEG ou PNG) no armazenamento privado (S3 em produção, chave private/fiscal-nfe/logos/{public_id}/{sha256}.{jpg|png}), sem criptografia. Enviado em base64 no campo logo do POST/PUT do emitente; nunca sai da API. NULL = sem logo.",
     "nro": "[C07 nro] Número (1-60, aceita S/N).",
     "public_id": "Identificador público (ULID) usado nas URLs/respostas da API; o id numérico nunca é exposto.",
+    "tp_regime_ibs_cbs": "[C21a tpRegimeIBSCBS] Regime de apuração do IBS/CBS (NT 2026.005): 1=Simples Nacional (CRT 1 ou 2) que apura IBS/CBS pelo regime regular; 2, 3 e 4=Regime Normal (CRT 3) com opção pelo Simples pendente. NULL = tag omitida.",
     "uf": "[C12 UF] UF do emitente. Sigla TUfEmi (27 UF, sem EX).",
     "x_bairro": "[C09 xBairro] Bairro (2-60).",
     "x_cpl": "[C08 xCpl] Complemento (1-60).",
@@ -115,6 +116,7 @@
     "x_ded": "[ZC11 xDed] Descrição da dedução."
   },
   "nfe_dest": {
+    "c_cib_obra": "[E20 cCIBObra] CNO ou CIB da obra (12 posições). NULL = tag omitida.",
     "c_mun": "[E10 cMun] Município (9999999 = exterior; obrigatório se enderDest). Código IBGE de 7 dígitos.",
     "c_pais": "[E14 cPais] Código do país (BACEN; Brasil=1058).",
     "cep": "[E13 CEP] CEP (opcional). 8 dígitos, sem máscara.",
@@ -248,10 +250,6 @@
     "tp_ente_gov": "[BB02 tpEnteGov] 1=União; 2=Estado; 3=Distrito Federal; 4=Município; 5=Consórcio Público; 6=Comitê Gestor do IBS.",
     "tp_oper_gov": "[BB04 tpOperGov] 1=Fornecimento c/ pagamento posterior; 2=Recebimento c/ fornecimento já realizado; 3=Fornecimento c/ pagamento já realizado; 4=Recebimento c/ fornecimento posterior."
   },
-  "nfe_g_pag_antecipados": {
-    "nfe_id": "FK para nfes (CASCADE: grupo pertence ao documento).",
-    "ref_nfe": "[BC02 refNFe] Chave da NF-e (mod 55) de antecipação de pagamento. 44 posições (TChNFe alfanumérica: [0-9]{6}[0-9A-Z]{12}[0-9]{26})."
-  },
   "nfe_ibs_cbs_tot": {
     "g_cbs_v_cbs": "[W56 gCBS/vCBS] Total da CBS. NULL = grupo gCBS omitido. sped-nfe: gCBS_vCBS.",
     "g_cbs_v_cred_pres": "[W56a gCBS/vCredPres] Total crédito presumido CBS. sped-nfe: gCBS_vCredPres.",
@@ -276,7 +274,9 @@
     "g_mono_v_ibs_mono_ret": "[W59c gMono/vIBSMonoRet] Total da monofasia. NULL = grupo gMono omitido. sped-nfe: gMono_vIBSMonoRet.",
     "g_mono_v_ibs_mono_reten": "[W59a gMono/vIBSMonoReten] Total da monofasia. NULL = grupo gMono omitido. sped-nfe: gMono_vIBSMonoReten.",
     "nfe_id": "FK para nfes (CASCADE: grupo pertence ao documento).",
-    "v_bc_ibs_cbs": "[W35 vBCIBSCBS] Total da BC do IBS/CBS."
+    "v_bc_ibs_cbs": "[W35 vBCIBSCBS] Total da BC do IBS/CBS. NULL = nenhum item com gIBSCBS (nota do Simples só com gTribSN).",
+    "v_cbs_sn": "[W59j gTribSN/vCBSSN] Total da CBS apurada no Simples Nacional. NULL = grupo gTribSN omitido.",
+    "v_ibs_sn": "[W59i gTribSN/vIBSSN] Total do IBS apurado no Simples Nacional. NULL = grupo gTribSN omitido."
   },
   "nfe_inf_adic": {
     "inf_ad_fisco": "[Z02 infAdFisco] Informações de interesse do Fisco (1-2000).",
@@ -427,7 +427,12 @@
     "v_cbs_est_cred": "[UB118 vCBSEstCred] CBS a estornar.",
     "v_ibs_est_cred": "[UB117 vIBSEstCred] IBS a estornar."
   },
+  "nfe_item_g_pag_antecipados": {
+    "nfe_item_id": "FK para nfe_items (CASCADE).",
+    "ref_nfe": "[refNFe] Chave da NF-e (mod 55) de antecipação de pagamento. 44 posições (TChNFe alfanumérica: [0-9]{6}[0-9A-Z]{12}[0-9]{26})."
+  },
   "nfe_item_g_transf_cred": {
+    "compet_apur": "[competApur] Competência da apuração do crédito transferido (AAAA-MM).",
     "nfe_item_ibs_cbs_id": "FK para nfe_item_ibs_cbs (CASCADE).",
     "v_cbs": "[UB108 vCBS] CBS a ser transferida.",
     "v_ibs": "[UB107 vIBS] IBS a ser transferido."
@@ -451,6 +456,13 @@
     "v_trib_reg_cbs": "[UB72d vTribRegCBS] Valor da CBS.",
     "v_trib_reg_ibs_mun": "[UB72b vTribRegIBSMun] Valor do IBS Mun.",
     "v_trib_reg_ibs_uf": "[UB72 vTribRegIBSUF] Valor do IBS UF."
+  },
+  "nfe_item_g_trib_sn": {
+    "nfe_item_ibs_cbs_id": "FK para nfe_item_ibs_cbs (CASCADE).",
+    "p_cbs_sn": "[UB115f gCBSSN/pCBSSN] Alíquota efetiva da CBS.",
+    "p_ibs_sn": "[UB115c gIBSSN/pIBSSN] Alíquota efetiva do IBS. NULL = grupo gIBSSN omitido.",
+    "v_cbs_sn": "[UB115g gCBSSN/vCBSSN] Valor da CBS.",
+    "v_ibs_sn": "[UB115d gIBSSN/vIBSSN] Valor do IBS."
   },
   "nfe_item_ibs_cbs": {
     "c_class_trib": "[UB14 cClassTrib] Classificação tributária (6 dígitos; compatível com o CST — rej. 1024; IndNfe). Validado contra CClassTribEnum (IndNfe=1).",
@@ -732,6 +744,7 @@
     "x_cor": "[J05 xCor] Descrição da cor."
   },
   "nfe_items": {
+    "c_ativ_sn": "[I17d cAtivSN] Atividade do item no Simples Nacional (NT 2026.005). NULL = tag omitida.",
     "c_barra": "[I03a cBarra] Código de barras próprio (não GTIN), 3-30.",
     "c_barra_trib": "[I12a cBarraTrib] Código de barras próprio da unidade tributável (3-30).",
     "c_benef": "[I05f cBenef] Código de benefício fiscal da UF (8 ou 10 caracteres, ou SEM CBENEF).",
@@ -742,7 +755,7 @@
     "cfop": "[I08 CFOP] CFOP (4 dígitos; 1/2/3xxx entrada, 5/6/7xxx saída — coerente com tpNF e idDest).",
     "cnpj_fab": "[I05e CNPJFab] CNPJ do fabricante (escala não relevante; rej. 489). CNPJ alfanumérico (NT 2026.004): [0-9A-Z]{12}[0-9]{2}.",
     "extipi": "[I06 EXTIPI] Código EX da TIPI (2-3 dígitos).",
-    "ind_bem_movel_usado": "[I17c indBemMovelUsado] (PL_010) 1=Bem móvel usado adquirido de PF não contribuinte/MEI. NULL = tag omitida.",
+    "ind_bem_movel_usado": "[I17c indBemMovelUsado] (PL_010) 1=Bem móvel usado adquirido de PF não contribuinte/MEI; 2=Venda de bem de capital usado; 3=Revenda de bem de capital usado. NULL = tag omitida.",
     "ind_escala": "[I05d indEscala] S=Produzido em escala relevante; N=NÃO relevante (exige CNPJFab, rej. 879). Só com CEST.",
     "ind_tot": "[I17b indTot] 0=vProd não compõe vNF; 1=compõe.",
     "inf_ad_prod": "[V01 infAdProd] Informações adicionais do produto (1-500). sped-nfe: taginfAdProd.",
@@ -993,7 +1006,7 @@
     "tp_imp": "[B21 tpImp] 0=Sem DANFE; 1=DANFE retrato; 2=DANFE paisagem; 3=DANFE simplificado. (6 = Simplificado Tipo 2 fora da v1 — doc 05.)",
     "tp_nf": "[B11 tpNF] 0=Entrada; 1=Saída.",
     "tp_nf_credito": "[B25.2 tpNFCredito] (PL_010, finNFe=5) 01=Multa e juros; 02=Crédito presumido IBS ZFM; 03=Retorno por recusa/não localização; 04=Redução de valores; 05=Transf. crédito sucessão; 06=Recusa parcial.",
-    "tp_nf_debito": "[B25.1 tpNFDebito] (PL_010, finNFe=6) 01=Transf. créditos cooperativas; 02=Anulação crédito saídas imunes/isentas; 03=Débitos de NF não processadas; 04=Multa e juros; 05=Transf. crédito sucessão; 06=Pagamento antecipado; 07=Perda em estoque; 08=Desenquadramento SN.",
+    "tp_nf_debito": "[B25.1 tpNFDebito] (PL_010, finNFe=6) 01=Transf. créditos cooperativas; 02=Anulação crédito saídas imunes/isentas; 03=Débitos de NF não processadas; 04=Multa e juros; 05=Transf. crédito sucessão; 06=Pagamento antecipado; 07=Perda em estoque; 08=Desenquadramento SN; 09=Retorno por recusa parcial.",
     "v_troco": "[YA09 vTroco] Valor do troco (ΣvPag − vNF; rej. 869 se incoerente). NULL = tag omitida. sped-nfe: tagpag.",
     "vagao": "[X25a vagao] Identificação do vagão (1-20). sped-nfe: tagvagao.",
     "ver_proc": "[B27 verProc] Versão do aplicativo emissor (1-20).",

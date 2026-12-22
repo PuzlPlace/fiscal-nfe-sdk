@@ -77,6 +77,36 @@
             }
         ]
     },
+    "App\\Modules\\Configuration\\Issuer\\Shared\\Enums\\IssuerTpRegimeIbsCbsEnum": {
+        "backing": "string",
+        "doc": "/**\n * [C21a tpRegimeIBSCBS] Regime de apuracao do IBS/CBS do emitente (NT 2026.005). Fora destes casos, a tag e omitida (NULL).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/issuer_tp_regime_ibs_cbs.php.\n */",
+        "cases": [
+            {
+                "name": "REGULAR",
+                "value": "1",
+                "doc": "/** Simples Nacional com IBS e CBS pelo regime regular */",
+                "title": "Simples Nacional com IBS e CBS pelo regime regular"
+            },
+            {
+                "name": "PENDING_SIMPLES",
+                "value": "2",
+                "doc": "/** Regime Normal com opção pendente pelo Simples Nacional */",
+                "title": "Regime Normal com opção pendente pelo Simples Nacional"
+            },
+            {
+                "name": "PENDING_EXCESS_SUBLIMIT",
+                "value": "3",
+                "doc": "/** Regime Normal com opção pendente pelo Simples Nacional, excesso de sublimite */",
+                "title": "Regime Normal com opção pendente pelo Simples Nacional, excesso de sublimite"
+            },
+            {
+                "name": "PENDING_REGULAR",
+                "value": "4",
+                "doc": "/** Regime Normal com opção pendente pelo Simples Nacional, com IBS e CBS pelo regime regular */",
+                "title": "Regime Normal com opção pendente pelo Simples Nacional, com IBS e CBS pelo regime regular"
+            }
+        ]
+    },
     "App\\Modules\\Fiscal\\Contingency\\Shared\\Enums\\ContingencyModeEnum": {
         "backing": "string",
         "doc": "/**\n * Modalidade de contingencia da NF-e de um periodo (sem coluna; mantido em Cache). A nota\n * carrega o `tp_emis` correspondente (`ContingencyStateDto::$tp_emis`).\n *\n * String-backed: o valor do case e o literal publicado em `POST contingencies`.\n */",
@@ -308,6 +338,42 @@
                 "value": "CONTINGENCY_NOT_TRANSMITTABLE",
                 "doc": "/** Nota em contingencia que a API nao consegue transmitir (sem o XML exato do DANFE, recusada na validacao local ou 468 persistente) */",
                 "title": "Nota em contingencia que a API nao consegue transmitir (sem o XML exato do DANFE, recusada na validacao local ou 468 persistente com o EPEC registrado)"
+            }
+        ]
+    },
+    "App\\Modules\\Fiscal\\Nfe\\Shared\\Enums\\NfeCAtivSnEnum": {
+        "backing": "string",
+        "doc": "/**\n * [I17d cAtivSN] Atividade do item no Simples Nacional (NT 2026.005). Fora do Simples, a tag e omitida (NULL).\n *\n * String-backed: o valor do case e o literal do XML/da coluna (ENUM nativo do MySQL).\n * Rotulos em resources/lang/pt_BR/nfe_c_ativ_sn.php.\n */",
+        "cases": [
+            {
+                "name": "GOODS",
+                "value": "01",
+                "doc": "/** Revenda de mercadorias e venda de mercadorias industrializadas pelo contribuinte (Anexo I) */",
+                "title": "Revenda de mercadorias e venda de mercadorias industrializadas pelo contribuinte (Anexo I)"
+            },
+            {
+                "name": "OTHER_GOODS",
+                "value": "02",
+                "doc": "/** Operações com os demais bens materiais, sem incidência de ICMS (Anexo I) */",
+                "title": "Operações com os demais bens materiais, sem incidência de ICMS (Anexo I)"
+            },
+            {
+                "name": "GOODS_FREE_ZONE",
+                "value": "03",
+                "doc": "/** Venda de mercadorias com industrialização incentivada na Zona Franca de Manaus (Anexo II) */",
+                "title": "Venda de mercadorias com industrialização incentivada na Zona Franca de Manaus (Anexo II)"
+            },
+            {
+                "name": "OTHER_GOODS_FREE_ZONE",
+                "value": "04",
+                "doc": "/** Demais bens materiais com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS (Anexo II) */",
+                "title": "Demais bens materiais com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS (Anexo II)"
+            },
+            {
+                "name": "NOT_TAXABLE",
+                "value": "90",
+                "doc": "/** Operações não tributáveis */",
+                "title": "Operações não tributáveis"
             }
         ]
     },
@@ -2876,6 +2942,12 @@
                 "value": "08",
                 "doc": "/** Desenquadramento do Simples Nacional */",
                 "title": "Desenquadramento do Simples Nacional"
+            },
+            {
+                "name": "PARTIAL_DELIVERY_REFUSAL",
+                "value": "09",
+                "doc": "/** Retorno por recusa parcial na entrega */",
+                "title": "Retorno por recusa parcial na entrega"
             }
         ]
     },
